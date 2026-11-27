@@ -215,10 +215,10 @@
   .about-hero__br { display: none; }
 }
 
-/* Logo tiles float on a soft two-layer shadow instead of a grey outline:
-   a tight layer keeps the edge crisp on white, a wide faint one adds the lift */
+/* Logo tiles: two wide, cool-tinted layers. An even faint glow keeps the tile shape on white,
+   a lower one adds lift. No tight layer, so no outline-like edge */
 :root {
-  --shadow-logo: 0 0 2px rgba(18, 18, 19, 0.08), 0 4px 14px rgba(18, 18, 19, 0.08);
+  --shadow-logo: 0 0 12px rgba(31, 38, 48, 0.05), 0 8px 20px -6px rgba(31, 38, 48, 0.12);
 }
 
 /* ── Work / Education / Award: one row system ──
@@ -310,4 +310,12 @@
   .about-row__body { min-height: 44px; }
   .about-row__line { flex-direction: column; align-items: flex-start; }
   .about-row__line + .about-row__line { margin-top: 8px; }
+}
+
+/* About text colours, three steps: heading > body (--color-text-sub, #424751) > meta.
+   Scoped to the page content so the GNB and footer keep the site black. */
+.about-hero,
+.about-section {
+  --color-text:  #1f2630;  /* headings, names */
+  --color-muted: #646a75;  /* dates (5.4:1 on white) */
 }
