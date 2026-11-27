@@ -1950,7 +1950,11 @@ html.has-cursor .strength-item__btn * {
   .hero__sub       { font-size: clamp(14px, calc(100vw * 15 / 1512), 28px); }
   #work            { padding-top: max(32px, calc(100vw * 32 / 1512)); }
 }
-/* Laptop/PC (1025px+): headline on 3 lines ("turning complex technology" joined), 48px at 1512. Tablet and mobile keep the 4-line break */
+/* Laptop/PC (1025px+): headline on 3 lines (Hi, I'm Lydia a product designer / turning complex technology / into intuitive experiences), 48px at 1512.
+   Tablet and mobile keep the 4-line break */
+@media (max-width: 1024px) {
+  .hero__br--wide { display: none; }
+}
 @media (min-width: 1025px) {
   .hero__br--narrow { display: none; }
   .hero__headline   { font-size: clamp(24px, calc(100vw * 48 / 1512), 72px); }
