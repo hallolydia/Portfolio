@@ -215,6 +215,12 @@
   .about-hero__br { display: none; }
 }
 
+/* Logo tiles float on a soft two-layer shadow instead of a grey outline:
+   a tight layer keeps the edge crisp on white, a wide faint one adds the lift */
+:root {
+  --shadow-logo: 0 0 2px rgba(18, 18, 19, 0.08), 0 4px 14px rgba(18, 18, 19, 0.08);
+}
+
 /* ── Work / Education / Award: one row system ──
    Logo tile · name (17/700, black) · role (15, body gray) · date (14, muted).
    The date uses --color-muted (5.9:1 on white) so it stays readable at 14px. */
@@ -236,9 +242,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--color-border);
   border-radius: 12px;
   background: var(--color-bg);
+  box-shadow: var(--shadow-logo);
 }
 .about-logo img { display: block; height: auto; max-height: 76%; object-fit: contain; }
 /* Logos that are already app-style tiles fill the whole square */
