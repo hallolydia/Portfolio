@@ -124,212 +124,6 @@
   display: block;
 }
 
-/* ── Work Experience ── */
-.about-work-list {
-  display: flex;
-  flex-direction: column;
-}
-
-.about-work-item {
-  display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: 40px;
-  padding-bottom: 24px;
-}
-
-.about-work-item:last-child {
-  padding-bottom: 0;
-}
-
-.about-work-item + .about-work-item {
-  padding-top: 24px;
-  border-top: 1px solid var(--color-line-light);
-}
-
-.about-work-item__header--gap60 {
-  margin-top: 10px;
-}
-
-.about-work-item__left {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.about-work-item__company {
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 21px;
-  letter-spacing: -0.2px;
-  color: var(--color-text);
-}
-
-.about-work-item__company--wrap {
-  line-height: 28px;
-}
-
-.about-work-item__location {
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.4;
-  letter-spacing: -0.16px;
-  color: var(--color-text-sub);
-}
-
-.about-work-item__right {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  max-width: 740px;
-}
-
-.about-work-item__header {
-  display: flex;
-  flex-direction: row;
-  gap: 40px;
-  align-items: flex-start;
-}
-
-.about-work-item__role {
-  font-size: 20px;
-  font-weight: 600;
-  line-height: 28px;
-  letter-spacing: -0.2px;
-  color: var(--color-text);
-  flex: 1;
-}
-
-.about-work-item__date {
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.4;
-  letter-spacing: -0.16px;
-  color: var(--color-text-date);
-  white-space: nowrap;
-}
-
-.about-work-item__desc {
-  position: relative;
-  padding-left: 24px;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: -0.16px;
-  color: var(--color-text-sub);
-}
-
-.about-work-item__desc::before {
-  content: "";
-  position: absolute;
-  left: 10px;
-  top: 10px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: currentColor;
-}
-
-/* ── Education ── */
-#about-education .about-section__inner {
-  gap: 44px;
-}
-
-.about-edu-list {
-  display: flex;
-  flex-direction: column;
-}
-
-.about-edu-item {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding-bottom: 24px;
-}
-
-.about-edu-item:last-child {
-  padding-bottom: 0;
-}
-
-.about-edu-item + .about-edu-item {
-  padding-top: 24px;
-  border-top: 1px solid var(--color-line-light);
-}
-
-.about-edu-item__school {
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1.4;
-  letter-spacing: -0.2px;
-  color: var(--color-text);
-}
-
-.about-edu-item__degree {
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.4;
-  letter-spacing: -0.16px;
-  color: var(--color-text-sub);
-}
-
-/* ── Award ── */
-#about-award {
-  padding-bottom: 240px;
-}
-
-.about-award-list {
-  display: flex;
-  flex-direction: column;
-}
-
-.about-award-item {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding-bottom: 24px;
-}
-
-.about-award-item:last-child {
-  padding-bottom: 0;
-}
-
-.about-award-item + .about-award-item {
-  padding-top: 24px;
-  border-top: 1px solid var(--color-line-light);
-}
-
-.about-award-item__header {
-  display: flex;
-  flex-direction: row;
-  gap: 24px;
-  align-items: flex-start;
-}
-
-.about-award-item__name {
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 21px;
-  letter-spacing: -0.2px;
-  color: var(--color-text);
-  flex: 1;
-}
-
-.about-award-item__date {
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.4;
-  letter-spacing: -0.16px;
-  color: var(--color-text-date);
-  white-space: nowrap;
-}
-
-.about-award-item__desc {
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.4;
-  letter-spacing: -0.16px;
-  color: var(--color-text-sub);
-}
-
 /* ===== Responsive ===== */
 @media (max-width: 768px) {
   .about-hero {
@@ -365,55 +159,20 @@
     font-size: 22px;
     line-height: 30px;
   }
-  .about-work-item,
-  .about-award-item {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-  .about-work-item__company {
-    font-size: 22px;
-  }
-  .about-work-item__role,
-  .about-work-item__desc,
-  .about-award-item__desc,
-  .about-edu-item__degree {
-    font-size: 17px;
-    line-height: 25px;
-  }
-  .about-edu-item__school {
-    font-size: 20px;
-    line-height: 28px;
-  }
-  .about-award-item__name {
-    font-size: 20px;
-    line-height: 24px;
-  }
 }
 
 /* PC: match Play — 64px under the GNB, section titles 20px / 600 with a 20px icon (8px apart, same as Home),
    20px from title to content */
 @media (min-width: 769px) {
   .about-hero              { padding-top: calc(var(--gnb-height) + var(--gnb-top) + 64px); }
-  .about-section__inner,
-  #about-education .about-section__inner { gap: 20px; }
+  .about-section__inner    { gap: 20px; }
   .about-section__title    { font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -0.2px; gap: 8px; }
   .about-section__title-icon { width: 20px; height: 20px; }
 }
 
 /* Type scale on every screen (phones used to run larger): section titles 20 > item names 17 > body 15 > meta 14.
    Hero title matches the hero titles elsewhere: 36px like the case studies on PC, 24px like the home hero on phones. */
-.about-work-item__company,
-.about-edu-item__school,
-.about-award-item__name      { font-size: 17px; line-height: 1.3; }
-.about-work-item__company--wrap { line-height: 1.3; }
-.about-work-item__role       { font-size: 17px; line-height: 1.3; }
-.about-hero__body p,
-.about-work-item__desc,
-.about-edu-item__degree,
-.about-award-item__desc      { font-size: 15px; line-height: 1.5; }
-.about-work-item__location,
-.about-work-item__date,
-.about-award-item__date      { font-size: 14px; }
+.about-hero__body p          { font-size: 15px; line-height: 1.5; }
 .about-section__title        { font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -0.2px; gap: 8px; }
 .about-section__title-icon   { width: 20px; height: 20px; }
 .about-hero__title           { font-size: 36px; line-height: 1.3; letter-spacing: -0.36px; }
@@ -443,15 +202,8 @@
   .about-hero__text                        { gap: 20px; }
   .about-hero__body p + p                  { margin-top: 12px; }
   .about-section                           { padding: 32px 0; }
-  #about-award                             { padding-bottom: 96px; } /* was 240px above the footer */
-  .about-section__inner,
-  #about-education .about-section__inner   { gap: 20px; }
+  .about-section__inner                    { gap: 20px; }
 }
-
-/* Work items: company is the anchor (17/700 black), role steps down (15/500 gray),
-   and the location sits on the company's line instead of under it (wraps if the name is long) */
-.about-work-item__role  { font-size: 15px; font-weight: 500; color: var(--color-muted); line-height: 1.3; }
-.about-work-item__left  { flex-direction: row; flex-wrap: wrap; align-items: baseline; column-gap: 8px; row-gap: 4px; }
 
 /* Hero title: "I believe…" starts the second line on PC; phones let it flow.
    That line is 646px at 36px, 14px wider than the 632px text column, so on PC the title
@@ -461,4 +213,95 @@
 }
 @media (max-width: 768px) {
   .about-hero__br { display: none; }
+}
+
+/* ── Work / Education / Award: one row system ──
+   Logo tile · name (17/700, black) · role (15, body gray) · date (14, muted).
+   The date uses --color-muted (5.9:1 on white) so it stays readable at 14px. */
+.about-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.about-row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  column-gap: 16px;
+  align-items: start;
+}
+.about-logo {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-bg);
+}
+.about-logo img { display: block; height: auto; max-height: 76%; object-fit: contain; }
+/* Logos that are already app-style tiles fill the whole square */
+.about-logo--fill { overflow: hidden; }
+.about-logo--fill img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
+.about-row__body { min-height: 52px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+.about-row__name {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.17px;
+  color: var(--color-text);
+}
+.about-row__line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: 24px;
+}
+.about-row__sub  { font-size: 15px; line-height: 1.5; color: var(--color-text-sub); }
+.about-row__date {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Wide screens: section title sits in a left rail, so titles and entries each share one edge
+   and every date stays close to the role it belongs to */
+@media (min-width: 1025px) {
+  .about-section--list .about-section__inner {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    column-gap: 40px;
+    align-items: start;
+  }
+  .about-section--list .about-section__title { min-height: 28px; }
+}
+.about-section--list { padding: 0; }
+.about-section--list .about-section__inner { padding-top: 0; padding-bottom: 0; }
+.about-section--list::before {
+  content: "";
+  display: block;
+  max-width: 1020px;
+  margin: 0 auto;
+  border-top: 1px solid var(--color-line-light);
+}
+.about-section--list .about-section__inner { margin-top: 48px; margin-bottom: 48px; }
+#about-award { padding-bottom: 80px; }
+
+@media (max-width: 1099px) {
+  .about-section--list::before { margin: 0 40px; }
+}
+/* Phones: smaller tile, date drops under the role so long titles never get squeezed */
+@media (max-width: 768px) {
+  .about-section--list::before { margin: 0 20px; }
+  .about-section--list .about-section__inner { margin-top: 32px; margin-bottom: 32px; }
+  #about-award { padding-bottom: 64px; }
+  .about-list { gap: 24px; }
+  .about-row { grid-template-columns: 44px minmax(0, 1fr); column-gap: 12px; }
+  .about-logo { width: 44px; height: 44px; border-radius: 10px; }
+  .about-row__body { min-height: 44px; }
+  .about-row__line { flex-direction: column; align-items: flex-start; }
+  .about-row__line + .about-row__line { margin-top: 8px; }
 }
