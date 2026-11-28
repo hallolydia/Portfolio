@@ -246,17 +246,17 @@ a.lab-item--motion:hover .lab-item__thumb { opacity: 1; }
   pointer-events: none;
 }
 .lab-item--motion .lab-item__thumb::before {
-  height: 30%;
+  height: 24%;
   z-index: 1;
-  -webkit-backdrop-filter: blur(6px) saturate(1.2);
-  backdrop-filter: blur(6px) saturate(1.2);
+  -webkit-backdrop-filter: blur(4px) saturate(1.15);
+  backdrop-filter: blur(4px) saturate(1.15);
   -webkit-mask-image: linear-gradient(transparent, #000 70%);
   mask-image: linear-gradient(transparent, #000 70%);
 }
 .lab-item--motion .lab-item__thumb::after {
-  height: 54%;
+  height: 48%;
   z-index: 2;
-  background: linear-gradient(180deg, rgba(var(--tint), 0) 0%, rgba(var(--tint), 0.08) 16%, rgba(var(--tint), 0.26) 30%, rgba(var(--tint), 0.5) 42%, rgba(var(--tint), 0.66) 52%, rgba(var(--tint), 0.76) 64%, rgba(var(--tint), 0.83) 78%, rgba(var(--tint), 0.9) 100%);
+  background: linear-gradient(180deg, rgba(var(--tint), 0) 0%, rgba(var(--tint), 0.08) 14%, rgba(var(--tint), 0.27) 26%, rgba(var(--tint), 0.51) 38%, rgba(var(--tint), 0.65) 48%, rgba(var(--tint), 0.73) 62%, rgba(var(--tint), 0.78) 78%, rgba(var(--tint), 0.84) 100%);
 }
 /* hairline inner edge keeps the rounded shape crisp on bright frames */
 .lab-item--motion::after {
