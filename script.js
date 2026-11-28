@@ -132,6 +132,20 @@ if ('ResizeObserver' in window) {
   });
 }
 
+// Project thumbnail videos play only while near the screen, so off-screen ones stop decoding during scroll
+(function () {
+  const videos = document.querySelectorAll('.thumb-scene video');
+  if (!videos.length || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) { e.target.pause(); return; }
+      const p = e.target.play();
+      if (p && p.catch) p.catch(() => {});
+    });
+  }, { rootMargin: '200px 0px' });
+  videos.forEach(v => io.observe(v));
+})();
+
 // Scroll cue — float up + fade out as soon as user starts scrolling
 const scrollCue = document.querySelector('.hero__scroll-cue');
 if (scrollCue) {
@@ -158,9 +172,19 @@ if (heroEmojis.length || heroHeadline) {
     heroEmojis.forEach(el => {
       el.style.transform = `translateY(${(eCur + floatY).toFixed(3)}px)`;
     });
-    requestAnimationFrame(eTick);
+    eRaf = requestAnimationFrame(eTick);
   }
-  requestAnimationFrame(eTick);
+  let eRaf = 0;
+  const hero = heroEmojis.length ? heroEmojis[0].closest('section') : null;
+  if (hero && 'IntersectionObserver' in window) {
+    // the float stops once the hero has scrolled away, so it costs nothing further down the page
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { if (!eRaf) eRaf = requestAnimationFrame(eTick); }
+      else { cancelAnimationFrame(eRaf); eRaf = 0; }
+    }, { rootMargin: '100px 0px' }).observe(hero);
+  } else if (heroEmojis.length) {
+    eRaf = requestAnimationFrame(eTick);
+  }
 
   function hTick() {
     hCur += (hTgt - hCur) * 0.028;
@@ -361,11 +385,16 @@ document.querySelectorAll('.footer__email-btn').forEach(btn => {
     wake();
   }, { passive: true });
 
-  // Content can move under a still pointer while scrolling
+  // Content can move under a still pointer while scrolling. Hit-testing is costly,
+  // so check once the scroll pauses instead of on every scroll frame
+  let scrollIdle = 0;
   window.addEventListener('scroll', () => {
     if (!started) return;
-    setTarget(document.elementFromPoint(tx, ty));
-    setText(textSizeAt(tx, ty));
+    clearTimeout(scrollIdle);
+    scrollIdle = setTimeout(() => {
+      setTarget(document.elementFromPoint(tx, ty));
+      setText(textSizeAt(tx, ty));
+    }, 100);
   }, { passive: true });
 
 
