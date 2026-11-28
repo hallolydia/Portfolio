@@ -247,7 +247,7 @@ document.querySelectorAll('.footer__email-btn').forEach(btn => {
 });
 
 // Custom cursor — 12px dot that follows with a spring (slight overshoot + squash across the motion),
-// morphing into a text bar (height = font size) when over text, and into a ring over clickables. Mouse/trackpad only.
+// morphing into a text bar (height = font size) when over text. Mouse/trackpad only.
 (function initCursor() {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -265,14 +265,10 @@ document.querySelectorAll('.footer__email-btn').forEach(btn => {
 
   const CLICKABLE = 'a[href], button:not(:disabled), [role="button"]:not([aria-disabled="true"]), summary, label[for], input[type="submit"], input[type="button"], .strength-item__btn';
 
-  // Ring over anything clickable; the navigation bar keeps the native hand cursor instead
+  // Over anything clickable the dot hides and the native hand cursor takes over (see styles.css)
   function setTarget(el) {
-    const hit = el && el.closest ? el.closest(CLICKABLE) : null;
-    const inGnb = !!(hit && hit.closest('.gnb'));
-    isLink = !!hit && !inGnb;
+    isLink = !!(el && el.closest && el.closest(CLICKABLE));
     cursor.classList.toggle('is-link', isLink);
-    cursor.classList.toggle('is-gnb', inGnb);
-    if (!isLink) cursor.classList.remove('is-press');
   }
 
   // Over a glyph of text (not links/buttons or big section titles)? Returns its font size, else 0.
@@ -306,7 +302,7 @@ document.querySelectorAll('.footer__email-btn').forEach(btn => {
 
   function render() {
     let t = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
-    if (!isText && !isLink && !reduceMotion) { // the ring stays round, only the dot stretches
+    if (!isText && !reduceMotion) {
       const speed = Math.hypot(vx, vy);
       const s = Math.min(speed / 2600, 0.3);
       if (s > 0.01) {
@@ -368,11 +364,6 @@ document.querySelectorAll('.footer__email-btn').forEach(btn => {
     setText(textSizeAt(tx, ty));
   }, { passive: true });
 
-  window.addEventListener('pointerdown', e => {
-    if (e.pointerType === 'mouse' && isLink) cursor.classList.add('is-press');
-  }, { passive: true });
-  ['pointerup', 'pointercancel', 'blur', 'dragend'].forEach(type =>
-    window.addEventListener(type, () => cursor.classList.remove('is-press'), { passive: true }));
 
   document.addEventListener('mouseleave', () => cursor.classList.remove('is-visible'));
   document.addEventListener('mouseenter', () => { if (started) cursor.classList.add('is-visible'); });
