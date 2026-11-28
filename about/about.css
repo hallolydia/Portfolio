@@ -326,7 +326,7 @@
   #about-beyond .about-section__inner { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
 }
 /* One row that slides: three photos in view plus a faded slice of the next, so it is clear there is more */
-.moments { position: relative; --gap: 32px; --peek: 84px; --card: calc((100% - 16px - 3 * var(--gap) - var(--peek)) / 3); margin: 0 -8px; }
+.moments { position: relative; --gap: 32px; --peek: 84px; --card: calc((100% - 16px - 3 * var(--gap) - var(--peek)) / 3); --edge: 32px; margin: -12px calc(-1 * var(--edge)) 0; }
 .beyond-grid {
   list-style: none;
   display: flex;
@@ -334,15 +334,21 @@
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  scroll-padding: 0 8px;
-  padding: 16px 8px 4px; /* room for the tilt, the hover grow and the shadow inside the scroll box */
+  scroll-padding: 0 var(--edge);
+  padding: 28px var(--edge) 4px; /* room for the tilt, the hover grow and the whole shadow, or the scroll box cuts them off */
+  /* edge fades: only on a side that has more photos that way */
+  --left-edge: #000;
+  --right-edge: #000;
+  --right-from: 100%;
+  -webkit-mask-image: linear-gradient(90deg, var(--left-edge) 0, var(--left-edge) 13px, #000 24px, #000 var(--right-from), var(--right-edge) 100%);
+          mask-image: linear-gradient(90deg, var(--left-edge) 0, var(--left-edge) 13px, #000 24px, #000 var(--right-from), var(--right-edge) 100%);
   scrollbar-width: none;
 }
 .beyond-grid::-webkit-scrollbar { display: none; }
 .beyond-grid li { flex: 0 0 var(--card); scroll-snap-align: start; }
 /* the fade sits on the side that still has photos to show */
-.moments.can-next .beyond-grid { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 130px), rgba(0,0,0,0.18)); mask-image: linear-gradient(90deg, #000 calc(100% - 130px), rgba(0,0,0,0.18)); }
-.moments.can-prev:not(.can-next) .beyond-grid { -webkit-mask-image: linear-gradient(270deg, #000 calc(100% - 130px), rgba(0,0,0,0.18)); mask-image: linear-gradient(270deg, #000 calc(100% - 130px), rgba(0,0,0,0.18)); }
+.moments.can-prev .beyond-grid { --left-edge: transparent; }
+.moments.can-next .beyond-grid { --right-edge: rgba(0,0,0,0.18); --right-from: calc(100% - 154px); }
 /* round arrows, level with the middle of the photos (script.js sets --photo-mid) */
 .moments__arrow {
   position: absolute;
@@ -362,8 +368,8 @@
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 .moments__arrow[hidden] { display: none; }
-.moments__arrow--prev { left: -14px; }
-.moments__arrow--next { right: -14px; }
+.moments__arrow--prev { left: 10px; }
+.moments__arrow--next { right: 10px; }
 .moments__arrow:focus-visible { background: var(--color-text); color: var(--color-bg); }
 @media (hover: hover) {
   .moments__arrow:hover { background: var(--color-text); color: var(--color-bg); }
@@ -400,11 +406,11 @@
 }
 .beyond-card figcaption { margin-top: 20px; font-size: 15px; line-height: 1.5; color: var(--color-text-sub); text-wrap: pretty; }
 @media (max-width: 768px) {
-  .moments { --gap: 20px; --card: 78%; }
+  .moments { --gap: 20px; --card: 78%; --edge: 20px; }
   .moments__arrow { width: 36px; height: 36px; margin-top: -18px; }
-  .moments__arrow--prev { left: -4px; }
-  .moments__arrow--next { right: -4px; }
-  .moments.can-next .beyond-grid, .moments.can-prev:not(.can-next) .beyond-grid { -webkit-mask-image: none; mask-image: none; }
+  .moments__arrow--prev { left: 8px; }
+  .moments__arrow--next { right: 8px; }
+  .beyond-grid { -webkit-mask-image: none; mask-image: none; }
   .beyond-card figcaption { margin-top: 18px; }
   .beyond-card figcaption br { display: none; } /* narrow phone columns wrap on their own */
 }
@@ -419,8 +425,8 @@
     margin-right: calc(-1 * var(--bleed));
   }
   .beyond-grid { padding-right: var(--bleed); }
-  .moments.can-next .beyond-grid { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - var(--bleed)), rgba(0,0,0,0.25)); mask-image: linear-gradient(90deg, #000 calc(100% - var(--bleed)), rgba(0,0,0,0.25)); }
-  .moments.can-prev:not(.can-next) .beyond-grid { -webkit-mask-image: none; mask-image: none; }
+  /* the fade starts past the 4th photo (even when it grows on hover), on the 5th photo's slice */
+  .moments.can-next .beyond-grid { --right-edge: rgba(0,0,0,0.25); --right-from: calc(100% - var(--bleed) + 18px); }
   .moments__arrow--next { right: 0; }
   .beyond-card figcaption { margin-right: -10px; } /* the text may run 10px into the gap, so the longest set line still fits on one line */
 }
