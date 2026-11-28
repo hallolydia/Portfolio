@@ -404,7 +404,7 @@
 @media (prefers-reduced-motion: reduce) {
   .beyond-card__photo, .moments__arrow { transition: none; }
 }
-.beyond-card figcaption { margin-top: 20px; font-size: 15px; line-height: 1.5; color: var(--color-text-sub); text-wrap: pretty; }
+.beyond-card figcaption { margin-top: 20px; font-size: 15px; line-height: 1.5; color: var(--color-muted); text-wrap: pretty; }
 @media (max-width: 768px) {
   .moments { --gap: 20px; --card: 78%; --edge: 20px; }
   .moments__arrow { width: 36px; height: 36px; margin-top: -18px; }
