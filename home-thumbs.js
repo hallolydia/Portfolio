@@ -145,37 +145,86 @@
     window.v9mel = { render, stop: () => { visible = false; }, LOOP };
   })();
 
-  /* 2. MemeCore: today's thumbnail (the owner's own layers and city video) holds the landing page. Then a single
-     recording of memecore.com scrolls through the black circle to the Meme 2.0 cards, and dissolves back. */
+  /* 2. MemeCore. The landing page is today's own thumbnail (its title and city video), never swapped for another picture.
+     Its title lifts away and the black circle grows out of the coin, over that same city. What the circle shows is
+     the recording's own first frame; once the screen is completely dark that same video simply starts playing,
+     so there is no hand-over to see. At the end it dips to dark and the landing page comes back. */
   (() => {
     const card = cards[1], browser = card.querySelector('.tsm-browser');
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    browser.insertAdjacentHTML('beforeend', '<video class="v7-meme" muted playsinline preload="auto" aria-hidden="true" src="assets/images/home-thumbs/meme-scroll-v7.webm"></video>');
-    const video = browser.querySelector('.v7-meme');
-    const HOLD = 5000, REST = 600;                 /* ms: landing page, and the beat while it dissolves back */
-    let visible = false, timer = 0, phase = 'home';
-    const home = () => {
-      phase = 'home'; video.classList.remove('is-on'); clearTimeout(timer);
-      timer = setTimeout(() => { video.pause(); if (video.currentTime) video.currentTime = 0; wait(); }, REST);
+    const src = 'assets/images/home-thumbs/meme-film-v8';
+    browser.insertAdjacentHTML('beforeend', `
+      <i class="v13-dim"></i>
+      <div class="v13-reveal"><video class="v13-film" muted playsinline preload="auto" aria-hidden="true" src="${src}.webm"></video></div>
+      <i class="v13-veil"></i>`);
+    const q = s => browser.querySelector(s);
+    const dim = q('.v13-dim'), reveal = q('.v13-reveal'), film = q('.v13-film'), veil = q('.v13-veil');
+    const title = browser.querySelector('.tsm-browser__title');
+
+    const HOLD = 5000, GROW = 2500, DOWN = 450, UP = 650;                 /* ms */
+    const clamp = x => Math.min(1, Math.max(0, x)), ramp = (t, a, b) => clamp((t - a) / (b - a));
+    const smooth = x => x * x * x * (x * (6 * x - 15) + 10);
+    /* the circle, in the browser frame's own pixels: it starts on the coin and ends centred, covering every corner */
+    const FROM = [240, 188], TO = [237.4, 126], FULL = 285;
+
+    const intro = t => {
+      const lift = smooth(ramp(t, 0, 800));
+      title.style.transform = lift ? `translateY(${-46 * lift}px)` : '';
+      title.style.opacity = lift ? 1 - clamp(lift * 1.25) : '';
+      const g = ramp(t, 550, GROW);
+      const r = g <= 0 ? 0 : FULL * (.2 * smooth(clamp(g / .42)) + .8 * smooth(ramp(g, .34, 1)));   /* a small dot first, then the sweep */
+      const k = smooth(ramp(r, 20, 170));
+      const x = FROM[0] + (TO[0] - FROM[0]) * k, y = FROM[1] + (TO[1] - FROM[1]) * k;
+      reveal.style.visibility = r > 0 ? 'visible' : 'hidden';
+      reveal.style.clipPath = `circle(${r}px at ${x}px ${y}px)`;
+      film.style.opacity = ramp(r, 78, 122);                               /* the circle is empty first, then MEME 2.0 */
+      dim.style.opacity = .52 * ramp(r, 4, 95);
     };
-    const wait = () => { clearTimeout(timer); if (visible) timer = setTimeout(roll, HOLD); };
-    const roll = () => {
-      if (!visible) return;
-      if (video.readyState < 3) { wait(); return; }             /* not loaded yet: stay on the landing page */
-      phase = 'scroll'; video.play().then(() => video.classList.add('is-on')).catch(wait);
+    const reset = () => {
+      title.style.transform = title.style.opacity = '';
+      reveal.style.visibility = 'hidden'; reveal.style.clipPath = ''; dim.style.opacity = 0;
+      film.style.opacity = 0;
     };
-    video.addEventListener('ended', home);
-    video.addEventListener('error', () => { video.classList.remove('is-on'); });
+
+    let phase = 'hold', clock = 0, last = null, visible = false;
+    const to = name => { phase = name; clock = 0; };
+    const step = dt => {
+      clock += dt;
+      if (phase === 'hold') {
+        veil.style.opacity = 0;
+        if (clock >= HOLD && film.readyState >= 3) to('intro');       /* not loaded yet: stay on the landing page */
+      } else if (phase === 'intro') {
+        intro(Math.min(clock, GROW));
+        if (clock >= GROW + 120) {                                          /* fully dark: the same video simply starts */
+          reveal.style.clipPath = 'none'; film.style.opacity = 1; dim.style.opacity = 0;
+          to('film');
+          film.play().catch(() => { reset(); to('hold'); });
+        }
+      } else if (phase === 'film') {
+        if (film.ended) to('down');
+      } else if (phase === 'down') {
+        veil.style.opacity = smooth(ramp(clock, 0, DOWN));
+        if (clock >= DOWN) { reset(); film.pause(); film.currentTime = 0; to('up'); }
+      } else if (phase === 'up') {
+        veil.style.opacity = 1 - smooth(ramp(clock, 80, UP));
+        if (clock >= UP) to('hold');
+      }
+    };
+    const tick = now => {
+      if (!visible) { last = null; return; }
+      if (last !== null) step(Math.min(50, now - last));
+      last = now; requestAnimationFrame(tick);
+    };
+    film.addEventListener('error', () => { reset(); veil.style.opacity = 0; to('hold'); });
+    reset();
     new IntersectionObserver(es => es.forEach(e => {
       const was = visible; visible = e.isIntersecting;
       if (visible === was) return;
-      if (!visible) { clearTimeout(timer); video.pause(); }
-      else if (phase === 'scroll' && !video.ended) video.play().catch(wait);
-      else wait();
+      if (visible) { if (phase === 'film' && !film.ended) film.play().catch(() => {}); requestAnimationFrame(tick); }
+      else film.pause();
     })).observe(card);
-    window.v9meme = { video, state: () => phase };
+    window.v9meme = { video: film, state: () => phase, intro, reset, stop: () => { visible = false; film.pause(); } };
   })();
-
 
   /* 3. SK: both hands start as the artwork's dashed "wear gloves here" outline. "4-1. Heat-resistant" is touched
      and presses in, the outline goes away, and the same hands are left wearing the black heat-resistant gloves. */

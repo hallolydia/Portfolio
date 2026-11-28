@@ -4,9 +4,12 @@
 .v8-sk   { width: max(100cqw, calc(100cqh * 2000 / 1144)); aspect-ratio: 2000 / 1144; }
 #work .v8-sk > img, #work .v8-spot > img { width: 100%; height: 100%; display: block; }
 .v8-sk > span, .v8-spot > span { position: absolute; }
-  /* ---------- MemeCore: the recording dissolves over today's thumbnail only while it scrolls ---------- */
-  #work .thumb-scene .tsm-browser .v7-meme { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity .55s ease; }
-  #work .thumb-scene .tsm-browser .v7-meme.is-on { opacity: 1; }
+  /* ---------- MemeCore: circle reveal over today's thumbnail, then the film from the dark screen on ---------- */
+  .tsm-browser > .v13-dim, .tsm-browser > .v13-veil, .tsm-browser > .v13-reveal { position: absolute; inset: 0; display: block; pointer-events: none; }
+  .tsm-browser > .v13-dim { z-index: 3; background: #09021c; opacity: 0; }
+  .tsm-browser > .v13-reveal { z-index: 4; background: #09021c; visibility: hidden; }
+  #work .thumb-scene .tsm-browser .v13-film { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; }
+  .tsm-browser > .v13-veil { z-index: 6; background: #09021c; opacity: 0; }
 
 /* ---------- touch dot: like the cursor in a Figma prototype ---------- */
 .v9-dot { position: absolute; z-index: 8; display: block; aspect-ratio: 1; border-radius: 50%; margin: 0; opacity: 0; pointer-events: none;
