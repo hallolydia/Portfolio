@@ -1782,7 +1782,9 @@ html.has-cursor * {
   cursor: none !important;
 }
 
-/* Navigation bar only: native hand cursor, the cursor shape hides */
+/* Navigation bar and View All: native hand cursor, the cursor shape hides */
+html.has-cursor .more-btn,
+html.has-cursor .more-btn *,
 html.has-cursor .gnb a[href],
 html.has-cursor .gnb a[href] *,
 html.has-cursor .gnb button,
