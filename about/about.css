@@ -382,6 +382,7 @@
 .beyond-grid li:nth-child(6) { --tilt: 1.5deg;  --tilt-hover: 4deg; }
 .beyond-grid li:nth-child(7) { --tilt: -2deg;   --tilt-hover: -4.5deg; }
 .beyond-grid li:nth-child(8) { --tilt: 2deg;    --tilt-hover: 4.5deg; }
+.beyond-grid li:nth-child(9) { --tilt: -1.5deg; --tilt-hover: -4deg; }
 /* the frame: white edge, soft shadow, slightly askew */
 .beyond-card__photo {
   aspect-ratio: 4 / 3;
