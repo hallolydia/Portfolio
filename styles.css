@@ -1837,7 +1837,9 @@ html.has-cursor .gnb button *,
 html.has-cursor a.lab-item--motion,
 html.has-cursor a.lab-item--motion *,
 html.has-cursor .strength-item__btn,
-html.has-cursor .strength-item__btn * {
+html.has-cursor .strength-item__btn *,
+html.has-cursor .moments__arrow,
+html.has-cursor .moments__arrow * {
   cursor: pointer !important;
 }
 

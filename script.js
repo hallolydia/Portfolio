@@ -243,6 +243,37 @@ document.querySelectorAll('.strength-item__btn').forEach(btn => {
   });
 });
 
+// About "A Few Moments" slider: arrows step one photo; each arrow shows only when there is something that way
+(function () {
+  const box = document.querySelector('.moments');
+  if (!box) return;
+  const track = box.querySelector('.beyond-grid');
+  const prev = box.querySelector('.moments__arrow--prev');
+  const next = box.querySelector('.moments__arrow--next');
+  const smooth = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  function update() {
+    const max = track.scrollWidth - track.clientWidth;
+    const canPrev = track.scrollLeft > 4;
+    const canNext = track.scrollLeft < max - 4;
+    prev.hidden = !canPrev;
+    next.hidden = !canNext;
+    box.classList.toggle('can-prev', canPrev);
+    box.classList.toggle('can-next', canNext);
+    const photo = track.querySelector('.beyond-card__photo');
+    box.style.setProperty('--photo-mid', (photo.offsetTop + photo.offsetHeight / 2) + 'px');
+  }
+  function step(dir) {
+    const [a, b] = track.children;
+    track.scrollBy({ left: dir * (b.offsetLeft - a.offsetLeft), behavior: smooth });
+  }
+  prev.addEventListener('click', () => step(-1));
+  next.addEventListener('click', () => step(1));
+  track.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  window.addEventListener('load', update);
+  update();
+})();
+
 // Email copy button — click anywhere on button to copy & show "Copied!"
 document.querySelectorAll('.footer__email-btn').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -294,7 +325,7 @@ document.querySelectorAll('.footer__email-btn').forEach(btn => {
     const hit = el && el.closest ? el.closest(CLICKABLE) : null;
     const inGnb = !!(hit && hit.closest('.gnb, .more-btn, .footer__social-btn, .about-connect__icons')); // native-hand zones
     // Video cards and My Strength keep the plain dot: their own icon (corner arrow, plus) reacts instead
-    const keepDot = !!(hit && hit.closest('.lab-item--motion, .strength-item__btn'));
+    const keepDot = !!(hit && hit.closest('.lab-item--motion, .strength-item__btn, .moments__arrow'));
     isLink = !!hit && !inGnb && !keepDot;
     cursor.classList.toggle('is-link', isLink);
     cursor.classList.toggle('is-gnb', inGnb);
