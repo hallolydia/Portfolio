@@ -1,29 +1,34 @@
 <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
 <!-- Shared 6s loop for the three hero emoji. Motion lives inside the file; reduced-motion shows a still. -->
 <style>
-.ray  { transform-origin: 40px 40px; animation: turn 2s infinite; }
-.face { transform-origin: 40px 40px; animation: pop 2s infinite; }
+.drift { transform-origin: 40px 40px; animation: drift 6s linear infinite; }
+.ray  { transform-origin: 40px 40px; animation: turn 6s infinite; }
+.face { transform-origin: 40px 40px; animation: pop 6s infinite; }
 .eye  { transform-box: fill-box; transform-origin: center; animation: blink 6s linear infinite; }
+@keyframes drift { from { transform: rotate(0deg); } to { transform: rotate(60deg); } }
 @keyframes turn {
-  0%        { transform: rotate(0deg);   animation-timing-function: cubic-bezier(.5,0,.6,1); }
-  7.2%       { transform: rotate(-5deg);  animation-timing-function: cubic-bezier(.45,0,.25,1); }
-  31.2%       { transform: rotate(68deg);  animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  40.8%       { transform: rotate(56.5deg); animation-timing-function: cubic-bezier(.45,0,.55,1); }
-  49.8%       { transform: rotate(61.5deg); animation-timing-function: ease-in-out; }
-  60%, 100%      { transform: rotate(60deg); }
+  0%, 52%   { transform: rotate(0deg);   animation-timing-function: cubic-bezier(.45,0,.55,1); }
+  55.5%     { transform: rotate(-16deg); animation-timing-function: cubic-bezier(.5,0,.2,1); }
+  66.5%     { transform: rotate(196deg); animation-timing-function: cubic-bezier(.45,0,.55,1); }
+  71.5%     { transform: rotate(171deg); animation-timing-function: cubic-bezier(.45,0,.55,1); }
+  75.5%     { transform: rotate(184deg); animation-timing-function: ease-in-out; }
+  79%, 100% { transform: rotate(180deg); }
 }
 @keyframes pop {
-  0%        { transform: scale(1);    animation-timing-function: ease-in-out; }
-  7.2%       { transform: scale(.955); animation-timing-function: cubic-bezier(.3,0,.3,1); }
-  27.6%       { transform: scale(1.045); animation-timing-function: ease-in-out; }
-  40.8%       { transform: scale(.987); animation-timing-function: ease-in-out; }
-  51.6%, 100% { transform: scale(1); }
+  0%, 52%   { transform: scale(1);     animation-timing-function: ease-in-out; }
+  55.5%     { transform: scale(.92);   animation-timing-function: cubic-bezier(.3,0,.3,1); }
+  63%       { transform: scale(1.1);   animation-timing-function: ease-in-out; }
+  69.5%     { transform: scale(.965);  animation-timing-function: ease-in-out; }
+  75%       { transform: scale(1.025); animation-timing-function: ease-in-out; }
+  79%, 100% { transform: scale(1); }
 }
-@keyframes blink { 0%, 48% { transform: scaleY(1); } 49.2% { transform: scaleY(.12); } 50.7%, 100% { transform: scaleY(1); } }
+@keyframes blink { 0%, 80% { transform: scaleY(1); } 81.3% { transform: scaleY(.12); } 83%, 100% { transform: scaleY(1); } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 </style>
+<g class="drift">
 <g class="ray">
 <path d="M70.863 47.087L76.333 41.617C77.225 40.725 77.225 39.277 76.333 38.385L70.863 32.915C70.285 32.337 70.061 31.497 70.271 30.707L72.273 23.235C72.599 22.015 71.877 20.763 70.657 20.435L63.185 18.433C62.397 18.221 61.781 17.605 61.569 16.817L59.567 9.345C59.241 8.125 57.987 7.403 56.767 7.729L49.295 9.731C48.507 9.943 47.665 9.717 47.087 9.139L41.617 3.669C40.725 2.777 39.277 2.777 38.385 3.669L32.915 9.139C32.337 9.717 31.497 9.941 30.707 9.731L23.235 7.729C22.015 7.403 20.763 8.125 20.435 9.345L18.433 16.817C18.221 17.605 17.605 18.221 16.817 18.433L9.345 20.435C8.125 20.761 7.403 22.015 7.729 23.235L9.731 30.707C9.943 31.495 9.717 32.337 9.139 32.915L3.669 38.385C2.777 39.277 2.777 40.725 3.669 41.617L9.139 47.087C9.717 47.665 9.941 48.505 9.731 49.295L7.729 56.767C7.403 57.987 8.125 59.239 9.345 59.567L16.817 61.569C17.605 61.781 18.221 62.397 18.433 63.185L20.435 70.657C20.761 71.877 22.015 72.599 23.235 72.273L30.707 70.271C31.495 70.059 32.337 70.285 32.915 70.863L38.385 76.333C39.277 77.225 40.725 77.225 41.617 76.333L47.087 70.863C47.665 70.285 48.505 70.061 49.295 70.271L56.767 72.273C57.987 72.599 59.239 71.877 59.567 70.657L61.569 63.185C61.781 62.397 62.397 61.781 63.185 61.569L70.657 59.567C71.877 59.241 72.599 57.987 72.273 56.767L70.271 49.295C70.059 48.507 70.285 47.665 70.863 47.087Z" fill="#121212"/>
+</g>
 </g>
 <g class="face">
 <path d="M39.998 64.6679C53.6207 64.6679 64.664 53.6246 64.664 40.0019C64.664 26.3793 53.6207 15.3359 39.998 15.3359C26.3754 15.3359 15.332 26.3793 15.332 40.0019C15.332 53.6246 26.3754 64.6679 39.998 64.6679Z" fill="#FFCD00"/>
