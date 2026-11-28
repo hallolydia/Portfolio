@@ -265,10 +265,10 @@ document.querySelectorAll('.footer__email-btn').forEach(btn => {
 
   const CLICKABLE = 'a[href], button:not(:disabled), [role="button"]:not([aria-disabled="true"]), summary, label[for], input[type="submit"], input[type="button"], .strength-item__btn';
 
-  // Arrow disc over anything clickable; the navigation bar and View All keep the native hand cursor instead
+  // Arrow disc over anything clickable; the navigation bar, View All and the small social icons keep the native hand cursor instead
   function setTarget(el) {
     const hit = el && el.closest ? el.closest(CLICKABLE) : null;
-    const inGnb = !!(hit && hit.closest('.gnb, .more-btn')); // native-hand zones
+    const inGnb = !!(hit && hit.closest('.gnb, .more-btn, .footer__social-btn, .about-connect__icons')); // native-hand zones
     isLink = !!hit && !inGnb;
     cursor.classList.toggle('is-link', isLink);
     cursor.classList.toggle('is-gnb', inGnb);
