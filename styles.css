@@ -391,6 +391,24 @@ ul { list-style: none; }
   will-change: transform;
 }
 
+/* Waving person: a small squash, then a soft stretch-and-settle as the wave starts, on the same 6s loop as the SVG's own wave.
+   script.js adds .is-synced once the image has loaded so both loops start together */
+.hero__emoji--wave.is-synced {
+  transform-origin: 50% 85%;
+  animation: hero-wave-pop 6s infinite;
+}
+@keyframes hero-wave-pop {
+  0%    { transform: scale(1, 1);         animation-timing-function: cubic-bezier(.4, 0, .6, 1); }
+  1.5%  { transform: scale(1.015, .975);  animation-timing-function: cubic-bezier(.25, 0, .15, 1); }
+  5%    { transform: scale(1.045, 1.065); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  8.5%  { transform: scale(1.008, .996);  animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
+  11.5% { transform: scale(1.02, 1.025);  animation-timing-function: cubic-bezier(.4, 0, .2, 1); }
+  15%, 100% { transform: scale(1, 1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__emoji--wave.is-synced { animation: none; }
+}
+
 .hero__sub {
   font-size: clamp(14px, 1.2vw, 24px);
   font-weight: 400;

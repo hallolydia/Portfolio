@@ -509,3 +509,11 @@ document.querySelectorAll('.footer__email-btn').forEach(btn => {
     if (/behance\.net/.test(href)) { track('Behance', { placement: where }); }
   }, true);
 })();
+
+// Hero waving person: start the CSS pop when the SVG (and its built-in 6s wave) starts, so they stay in step
+(function () {
+  const img = document.querySelector('.hero__emoji--wave');
+  if (!img) return;
+  const sync = () => img.classList.add('is-synced');
+  if (img.complete) sync(); else img.addEventListener('load', sync, { once: true });
+})();
