@@ -258,11 +258,20 @@
   letter-spacing: -0.16px;
   color: var(--color-text);
 }
+/* A second role at the same company sits under one logo */
+.about-row__name--next { margin-top: 16px; }
+.about-row__line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  column-gap: 24px;
+}
 .about-row__sub  { font-size: 15px; line-height: 1.5; color: var(--color-text-sub); }
 .about-row__date {
   font-size: 13px;
   line-height: 1.5;
   color: var(--color-muted);
+  white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
 
@@ -293,8 +302,9 @@
 @media (max-width: 1099px) {
   .about-section--list::before { margin: 0 40px; }
 }
-/* Phones: smaller tile */
+/* Phones: smaller tile, date drops under the line so long text never gets squeezed */
 @media (max-width: 768px) {
+  .about-row__line { flex-direction: column; align-items: flex-start; }
   .about-section--list::before { margin: 0 20px; }
   .about-section--list .about-section__inner { margin-top: 32px; margin-bottom: 32px; }
   #about-award { padding-bottom: 64px; }
