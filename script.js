@@ -247,7 +247,7 @@ document.querySelectorAll('.footer__email-btn').forEach(btn => {
 });
 
 // Custom cursor — 12px dot that follows with a spring (slight overshoot + squash across the motion),
-// morphing into a text bar (height = font size) when over text. Mouse/trackpad only.
+// morphing into a text bar (height = font size) when over text, and a jelly arrow disc over clickables. Mouse/trackpad only.
 (function initCursor() {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -265,10 +265,14 @@ document.querySelectorAll('.footer__email-btn').forEach(btn => {
 
   const CLICKABLE = 'a[href], button:not(:disabled), [role="button"]:not([aria-disabled="true"]), summary, label[for], input[type="submit"], input[type="button"], .strength-item__btn';
 
-  // Over anything clickable the dot hides and the native hand cursor takes over (see styles.css)
+  // Arrow disc over anything clickable; the navigation bar keeps the native hand cursor instead
   function setTarget(el) {
-    isLink = !!(el && el.closest && el.closest(CLICKABLE));
+    const hit = el && el.closest ? el.closest(CLICKABLE) : null;
+    const inGnb = !!(hit && hit.closest('.gnb'));
+    isLink = !!hit && !inGnb;
     cursor.classList.toggle('is-link', isLink);
+    cursor.classList.toggle('is-gnb', inGnb);
+    if (!isLink) cursor.classList.remove('is-press', 'is-pop');
   }
 
   // Over a glyph of text (not links/buttons or big section titles)? Returns its font size, else 0.
@@ -302,7 +306,7 @@ document.querySelectorAll('.footer__email-btn').forEach(btn => {
 
   function render() {
     let t = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
-    if (!isText && !reduceMotion) {
+    if (!isText && !isLink && !reduceMotion) { // the disc has its own jelly motion
       const speed = Math.hypot(vx, vy);
       const s = Math.min(speed / 2600, 0.3);
       if (s > 0.01) {
@@ -364,6 +368,20 @@ document.querySelectorAll('.footer__email-btn').forEach(btn => {
     setText(textSizeAt(tx, ty));
   }, { passive: true });
 
+
+  // Click: squish while held, spring back on release
+  window.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || !isLink) return;
+    cursor.classList.remove('is-pop');
+    cursor.classList.add('is-press');
+  }, { passive: true });
+  function release() {
+    if (!cursor.classList.contains('is-press')) return;
+    cursor.classList.remove('is-press');
+    cursor.classList.add('is-pop'); // stays until the pointer leaves, so the pop-in does not replay
+  }
+  ['pointerup', 'pointercancel', 'dragend'].forEach(type => window.addEventListener(type, release, { passive: true }));
+  window.addEventListener('blur', release);
 
   document.addEventListener('mouseleave', () => cursor.classList.remove('is-visible'));
   document.addEventListener('mouseenter', () => { if (started) cursor.classList.add('is-visible'); });

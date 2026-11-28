@@ -1782,22 +1782,15 @@ html.has-cursor * {
   cursor: none !important;
 }
 
-/* Anything clickable shows the native hand cursor so it reads as clickable; the dot hides */
-html.has-cursor a[href],
-html.has-cursor a[href] *,
-html.has-cursor button:not(:disabled),
-html.has-cursor button:not(:disabled) *,
-html.has-cursor [role="button"]:not([aria-disabled="true"]),
-html.has-cursor [role="button"]:not([aria-disabled="true"]) *,
-html.has-cursor summary,
-html.has-cursor summary *,
-html.has-cursor label[for],
-html.has-cursor input[type="submit"],
-html.has-cursor input[type="button"] {
+/* Navigation bar only: native hand cursor, the cursor shape hides */
+html.has-cursor .gnb a[href],
+html.has-cursor .gnb a[href] *,
+html.has-cursor .gnb button,
+html.has-cursor .gnb button * {
   cursor: pointer !important;
 }
 
-.cursor.is-link { opacity: 0 !important; }
+.cursor.is-gnb { opacity: 0 !important; }
 
 .cursor {
   position: fixed;
@@ -1830,6 +1823,76 @@ html.has-cursor input[type="button"] {
 .cursor.is-text .cursor__shape {
   width: 2px;
   height: var(--cursor-text-h, 20px);
+}
+
+/* Anything clickable: the dot pops into a see-through grey disc with a white arrow.
+   Size changes at once and `scale` does the motion, so the jelly squash and stretch stays crisp */
+.cursor__shape::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: center / 26px 26px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12h15'/%3E%3Cpath d='m13 5.5 6.5 6.5-6.5 6.5'/%3E%3C/svg%3E");
+  opacity: 0;
+}
+
+.cursor.is-link .cursor__shape {
+  width: 56px;
+  height: 56px;
+  background: rgba(40, 42, 50, 0.58);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 18px rgba(18, 18, 19, 0.18);
+  transition: none;
+  animation: cursor-jelly 0.55s linear both;
+}
+
+.cursor.is-link .cursor__shape::after {
+  opacity: 1;
+  animation: cursor-arrow 0.45s cubic-bezier(0.34, 1.8, 0.64, 1) both;
+}
+
+/* in: shoots out wide, wobbles tall then wide, settles round */
+@keyframes cursor-jelly {
+  0%   { scale: 0.22 0.22; }
+  28%  { scale: 1.24 1.06; }
+  46%  { scale: 0.88 1.12; }
+  63%  { scale: 1.09 0.93; }
+  79%  { scale: 0.96 1.04; }
+  90%  { scale: 1.02 0.99; }
+  100% { scale: 1 1; }
+}
+
+@keyframes cursor-arrow {
+  from { transform: translateX(-12px) scale(0.5); }
+  to   { transform: none; }
+}
+
+/* press: squishes down and bulges sideways */
+.cursor.is-link.is-press .cursor__shape {
+  animation: cursor-squish 0.16s cubic-bezier(0.3, 0.7, 0.4, 1) both;
+  background: rgba(40, 42, 50, 0.74);
+}
+
+@keyframes cursor-squish {
+  from { scale: 1 1; }
+  to   { scale: 0.84 0.7; }
+}
+
+/* release: springs back with a wobble */
+.cursor.is-link.is-pop .cursor__shape { animation: cursor-pop 0.5s linear both; }
+
+@keyframes cursor-pop {
+  0%   { scale: 0.84 0.7; }
+  24%  { scale: 1.2 1.26; }
+  44%  { scale: 0.9 0.86; }
+  62%  { scale: 1.08 1.1; }
+  80%  { scale: 0.97 0.96; }
+  100% { scale: 1 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor .cursor__shape,
+  .cursor .cursor__shape::after { animation: none !important; transition: none; }
 }
 
 /* ===== What's Next — next two projects at the bottom of each case study ===== */
