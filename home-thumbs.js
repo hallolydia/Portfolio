@@ -24,14 +24,14 @@
     cam.querySelectorAll('video').forEach(v => v.play().catch(() => {}));
     const art = n => `assets/images/home-thumbs/${n}.webp`;
     const live = phone.querySelector('.tsl-front__video'); live.poster = art('mel-woman-poster'); live.preload = 'auto';
-    ['mel-tooltip', 'mel-3-modes', 'mel-detail', 'mel-restaurant-clean', 'mel-detail-btn.png'].forEach(n => { new Image().src = n.includes('.') ? `assets/images/home-thumbs/${n}` : art(n); });
+    ['mel-tooltip', 'mel-3-modes', 'mel-detail-v2', 'mel-restaurant-clean', 'mel-detail-btn.png'].forEach(n => { new Image().src = n.includes('.') ? `assets/images/home-thumbs/${n}` : art(n); });
     phone.insertAdjacentHTML('beforeend', `
       <i class="v9-m v9-dim"></i>
       <img class="v9-m v9-tip" src="${art('mel-tooltip')}" alt="">
       <p class="v9-m v9-hi">Hi there!</p>
       <div class="v9-m v9-modes"><img src="${art('mel-3-modes')}" alt=""><b class="v9-card" style="background-image:url(${art('mel-3-modes')})"></b></div>
       <div class="v9-m v9-rest"><img src="${art('mel-restaurant-clean')}" alt=""></div>
-      <div class="v9-m v9-detail"><img src="${art('mel-detail')}" alt=""><img class="v9-go" src="assets/images/home-thumbs/mel-detail-btn.png" alt=""></div>
+      <div class="v9-m v9-detail"><img src="${art('mel-detail-v2')}" alt=""><img class="v9-go" src="assets/images/home-thumbs/mel-detail-btn.png" alt=""></div>
       <p class="v9-m v9-cap"><span>Do you like cream or tomato</span><br><span>sauce better?</span></p>
       <i class="v9-m v9-veil"></i>
       <i class="v9-m v9-dot"></i>`);
