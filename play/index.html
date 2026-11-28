@@ -39,6 +39,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
   <link rel="stylesheet" href="../play/lab.css" />
+  <link rel="preload" as="image" href="../assets/videos/play/little-detective-v2.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="../assets/videos/play/adobe-creative-cloud-v2.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="../assets/videos/play/food-festival-v2.webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="../assets/videos/play/little-detective-labels.webp" />
 </head>
 <body>
 
@@ -74,8 +78,8 @@
       <h2 class="lab-category__title">3D Motion Graphics</h2>
       <div class="lab-gallery">
 
-        <a href="https://www.behance.net/gallery/79114687/Little-Detective" class="lab-item" target="_blank" rel="noopener">
-          <div class="lab-item__thumb" style="background:#1a1a2e;">
+        <a href="https://www.behance.net/gallery/79114687/Little-Detective" class="lab-item lab-item--motion lab-item--detective" target="_blank" rel="noopener">
+          <div class="lab-item__thumb">
             <video class="lab-item__video" autoplay muted loop playsinline preload="metadata" poster="../assets/videos/play/little-detective-v2.webp" width="1014" height="640" aria-label="Little Detective">
               <source src="../assets/videos/play/little-detective-v2.webm" type="video/webm">
             </video>
@@ -87,8 +91,8 @@
           </div>
         </a>
 
-        <a href="https://www.behance.net/gallery/94445735/Adobe-Creative-Cloud" class="lab-item" target="_blank" rel="noopener">
-          <div class="lab-item__thumb" style="background:linear-gradient(135deg,#b44fff,#ff6bde);">
+        <a href="https://www.behance.net/gallery/94445735/Adobe-Creative-Cloud" class="lab-item lab-item--motion lab-item--adobe" target="_blank" rel="noopener">
+          <div class="lab-item__thumb">
             <video class="lab-item__video" autoplay muted loop playsinline preload="metadata" poster="../assets/videos/play/adobe-creative-cloud-v2.webp" width="1014" height="640" aria-label="Adobe Creative Cloud">
               <source src="../assets/videos/play/adobe-creative-cloud-v2.webm" type="video/webm">
             </video>
@@ -99,8 +103,8 @@
           </div>
         </a>
 
-        <a href="https://www.behance.net/gallery/83513157/Food-Festival" class="lab-item" target="_blank" rel="noopener">
-          <div class="lab-item__thumb" style="background:linear-gradient(135deg,#ff8c00,#ffb347);">
+        <a href="https://www.behance.net/gallery/83513157/Food-Festival" class="lab-item lab-item--motion lab-item--food" target="_blank" rel="noopener">
+          <div class="lab-item__thumb">
             <video class="lab-item__video" autoplay muted loop playsinline preload="metadata" poster="../assets/videos/play/food-festival-v2.webp" width="1014" height="640" aria-label="Food Festival">
               <source src="../assets/videos/play/food-festival-v2.webm" type="video/webm">
             </video>
@@ -119,36 +123,36 @@
       <h2 class="lab-category__title">Graphic Design &amp; Marketing</h2>
       <!-- Rows 1-3: 3-column grid -->
       <div class="lab-gallery lab-gallery--natural">
-        <div class="lab-item"><div class="lab-item__thumb"><img src="../assets/images/img-graphic-jomool1.png" alt="" style="width:100%;height:auto;display:block;"></div></div>
-        <div class="lab-item"><div class="lab-item__thumb"><img src="../assets/images/img-graphic-jomool2.png" alt="" style="width:100%;height:auto;display:block;"></div></div>
-        <div class="lab-item"><div class="lab-item__thumb"><img src="../assets/images/img-graphic-jomool3.png" alt="" style="width:100%;height:auto;display:block;"></div></div>
-        <div class="lab-item"><div class="lab-item__thumb"><img src="../assets/images/img-lab-line2-1.png" alt="" style="width:100%;height:auto;display:block;"></div></div>
-        <div class="lab-item"><div class="lab-item__thumb"><img src="../assets/images/img-lab-line2-2.png" alt="" style="width:100%;height:auto;display:block;"></div></div>
-        <div class="lab-item"><div class="lab-item__thumb"><img src="../assets/images/img-lab-line2-3.png" alt="" style="width:100%;height:auto;display:block;"></div></div>
-        <div class="lab-item"><div class="lab-item__thumb"><img src="../assets/images/img-lab-line3-1.png" alt="" style="width:100%;height:auto;display:block;"></div></div>
-        <div class="lab-item"><div class="lab-item__thumb"><img src="../assets/images/img-lab-line3-2.png" alt="" style="width:100%;height:auto;display:block;"></div></div>
-        <div class="lab-item"><div class="lab-item__thumb"><img src="../assets/images/img-lab-line3-3.png" alt="" style="width:100%;height:auto;display:block;"></div></div>
+        <div class="lab-item"><div class="lab-item__thumb"><img width="1280" height="720" loading="lazy" decoding="async" src="../assets/images/play/graphic-jomool1.webp" alt="" style="width:100%;height:auto;display:block;"></div></div>
+        <div class="lab-item"><div class="lab-item__thumb"><img width="1280" height="720" loading="lazy" decoding="async" src="../assets/images/play/graphic-jomool2.webp" alt="" style="width:100%;height:auto;display:block;"></div></div>
+        <div class="lab-item"><div class="lab-item__thumb"><img width="1280" height="720" loading="lazy" decoding="async" src="../assets/images/play/graphic-jomool3.webp" alt="" style="width:100%;height:auto;display:block;"></div></div>
+        <div class="lab-item"><div class="lab-item__thumb"><img width="1014" height="700" loading="lazy" decoding="async" src="../assets/images/play/lab-line2-1.webp" alt="" style="width:100%;height:auto;display:block;"></div></div>
+        <div class="lab-item"><div class="lab-item__thumb"><img width="1014" height="700" loading="lazy" decoding="async" src="../assets/images/play/lab-line2-2.webp" alt="" style="width:100%;height:auto;display:block;"></div></div>
+        <div class="lab-item"><div class="lab-item__thumb"><img width="1014" height="700" loading="lazy" decoding="async" src="../assets/images/play/lab-line2-3.webp" alt="" style="width:100%;height:auto;display:block;"></div></div>
+        <div class="lab-item"><div class="lab-item__thumb"><img width="1014" height="1014" loading="lazy" decoding="async" src="../assets/images/play/lab-line3-1.webp" alt="" style="width:100%;height:auto;display:block;"></div></div>
+        <div class="lab-item"><div class="lab-item__thumb"><img width="1014" height="1014" loading="lazy" decoding="async" src="../assets/images/play/lab-line3-2.webp" alt="" style="width:100%;height:auto;display:block;"></div></div>
+        <div class="lab-item"><div class="lab-item__thumb"><img width="1014" height="1014" loading="lazy" decoding="async" src="../assets/images/play/lab-line3-3.webp" alt="" style="width:100%;height:auto;display:block;"></div></div>
       </div>
       <!-- Row 4: 2 items, proportional widths (1:1 + 16:9) -->
       <div class="lab-row-flex">
-        <div class="lab-item" style="flex:1000"><div class="lab-item__thumb" style="aspect-ratio:1/1"><img src="../assets/images/img-lab-line4-1.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
-        <div class="lab-item" style="flex:1775"><div class="lab-item__thumb" style="aspect-ratio:2032/1144"><img src="../assets/images/img-lab-line4-2.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
+        <div class="lab-item" style="flex:1000"><div class="lab-item__thumb" style="aspect-ratio:1/1"><img width="1089" height="1089" loading="lazy" decoding="async" src="../assets/images/play/lab-line4-1.webp" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
+        <div class="lab-item" style="flex:1775"><div class="lab-item__thumb" style="aspect-ratio:2032/1144"><img width="1600" height="901" loading="lazy" decoding="async" src="../assets/images/play/lab-line4-2.webp" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
       </div>
       <!-- Row 5: 2 equal items (both 16:9) -->
       <div class="lab-row-flex">
-        <div class="lab-item" style="flex:1"><div class="lab-item__thumb" style="aspect-ratio:1560/877"><img src="../assets/images/img-lab-line5-1.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
-        <div class="lab-item" style="flex:1"><div class="lab-item__thumb" style="aspect-ratio:1560/875"><img src="../assets/images/img-lab-line5-2.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
+        <div class="lab-item" style="flex:1"><div class="lab-item__thumb" style="aspect-ratio:1560/877"><img width="1560" height="877" loading="lazy" decoding="async" src="../assets/images/play/lab-line5-1.webp" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
+        <div class="lab-item" style="flex:1"><div class="lab-item__thumb" style="aspect-ratio:1560/875"><img width="1560" height="875" loading="lazy" decoding="async" src="../assets/images/play/lab-line5-2.webp" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
       </div>
       <!-- Row 6: 2 equal items (both 16:9) -->
       <div class="lab-row-flex">
-        <div class="lab-item" style="flex:1"><div class="lab-item__thumb" style="aspect-ratio:1567/877"><img src="../assets/images/img-lab-line6-1.webp" alt="" width="1567" height="877" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
-        <div class="lab-item" style="flex:1"><div class="lab-item__thumb" style="aspect-ratio:1567/877"><img src="../assets/images/img-lab-line6-2.webp" alt="" width="1567" height="877" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
+        <div class="lab-item" style="flex:1"><div class="lab-item__thumb" style="aspect-ratio:1567/877"><img width="1567" height="877" loading="lazy" decoding="async" src="../assets/images/img-lab-line6-1.webp" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
+        <div class="lab-item" style="flex:1"><div class="lab-item__thumb" style="aspect-ratio:1567/877"><img width="1567" height="877" loading="lazy" decoding="async" src="../assets/images/img-lab-line6-2.webp" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
       </div>
       <!-- Row 7: 3-column grid -->
       <div class="lab-gallery lab-gallery--natural lab-gallery--follow">
-        <div class="lab-item"><div class="lab-item__thumb"><img src="../assets/images/img-lab-line7-1.webp" alt="" width="1014" height="682" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;"></div></div>
-        <div class="lab-item"><div class="lab-item__thumb"><img src="../assets/images/img-lab-line7-2.webp" alt="" width="1014" height="682" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;"></div></div>
-        <div class="lab-item"><div class="lab-item__thumb"><img src="../assets/images/img-lab-line7-3.webp" alt="" width="1014" height="682" loading="lazy" decoding="async" style="width:100%;height:auto;display:block;"></div></div>
+        <div class="lab-item"><div class="lab-item__thumb"><img width="1014" height="682" loading="lazy" decoding="async" src="../assets/images/img-lab-line7-1.webp" alt="" style="width:100%;height:auto;display:block;"></div></div>
+        <div class="lab-item"><div class="lab-item__thumb"><img width="1014" height="682" loading="lazy" decoding="async" src="../assets/images/img-lab-line7-2.webp" alt="" style="width:100%;height:auto;display:block;"></div></div>
+        <div class="lab-item"><div class="lab-item__thumb"><img width="1014" height="682" loading="lazy" decoding="async" src="../assets/images/img-lab-line7-3.webp" alt="" style="width:100%;height:auto;display:block;"></div></div>
       </div>
     </section>
 
