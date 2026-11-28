@@ -233,7 +233,7 @@
 .about-row {
   display: grid;
   grid-template-columns: 52px minmax(0, 1fr);
-  column-gap: 16px;
+  column-gap: 20px;
   align-items: start;
 }
 .about-logo {
@@ -305,7 +305,7 @@
   .about-section--list .about-section__inner { margin-top: 32px; margin-bottom: 32px; }
   #about-award { padding-bottom: 64px; }
   .about-list { gap: 24px; }
-  .about-row { grid-template-columns: 44px minmax(0, 1fr); column-gap: 12px; }
+  .about-row { grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; }
   .about-logo { width: 44px; height: 44px; border-radius: 10px; }
   .about-row__body { min-height: 44px; }
   .about-row__line { flex-direction: column; align-items: flex-start; }
