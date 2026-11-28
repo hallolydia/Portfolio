@@ -247,7 +247,7 @@ document.querySelectorAll('.footer__email-btn').forEach(btn => {
 });
 
 // Custom cursor — 12px dot that follows with a spring (slight overshoot + squash across the motion),
-// morphing into a text bar (height = font size) when over text. Mouse/trackpad only.
+// morphing into a text bar (height = font size) when over text, and into a ring over clickables. Mouse/trackpad only.
 (function initCursor() {
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -261,7 +261,19 @@ document.querySelectorAll('.footer__email-btn').forEach(btn => {
   const STIFFNESS = 600; // spring pull toward the pointer
   const DAMPING   = 24;  // < critical → bouncy overshoot that settles quickly
   let tx = 0, ty = 0, x = 0, y = 0, vx = 0, vy = 0;
-  let isText = false, started = false, raf = 0, last = 0;
+  let isText = false, isLink = false, started = false, raf = 0, last = 0;
+
+  const CLICKABLE = 'a[href], button:not(:disabled), [role="button"]:not([aria-disabled="true"]), summary, label[for], input[type="submit"], input[type="button"], .strength-item__btn';
+
+  // Ring over anything clickable; the navigation bar keeps the native hand cursor instead
+  function setTarget(el) {
+    const hit = el && el.closest ? el.closest(CLICKABLE) : null;
+    const inGnb = !!(hit && hit.closest('.gnb'));
+    isLink = !!hit && !inGnb;
+    cursor.classList.toggle('is-link', isLink);
+    cursor.classList.toggle('is-gnb', inGnb);
+    if (!isLink) cursor.classList.remove('is-press');
+  }
 
   // Over a glyph of text (not links/buttons or big section titles)? Returns its font size, else 0.
   function textSizeAt(px, py) {
@@ -294,7 +306,7 @@ document.querySelectorAll('.footer__email-btn').forEach(btn => {
 
   function render() {
     let t = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
-    if (!isText && !reduceMotion) {
+    if (!isText && !isLink && !reduceMotion) { // the ring stays round, only the dot stretches
       const speed = Math.hypot(vx, vy);
       const s = Math.min(speed / 2600, 0.3);
       if (s > 0.01) {
@@ -344,13 +356,23 @@ document.querySelectorAll('.footer__email-btn').forEach(btn => {
       document.documentElement.classList.add('has-cursor');
     }
     cursor.classList.add('is-visible');
-    cursor.classList.toggle('is-link', !!(e.target.closest && e.target.closest('a[href], .strength-item__btn')));
+    setTarget(e.target);
     setText(textSizeAt(tx, ty));
     wake();
   }, { passive: true });
 
   // Content can move under a still pointer while scrolling
-  window.addEventListener('scroll', () => { if (started) setText(textSizeAt(tx, ty)); }, { passive: true });
+  window.addEventListener('scroll', () => {
+    if (!started) return;
+    setTarget(document.elementFromPoint(tx, ty));
+    setText(textSizeAt(tx, ty));
+  }, { passive: true });
+
+  window.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' && isLink) cursor.classList.add('is-press');
+  }, { passive: true });
+  ['pointerup', 'pointercancel', 'blur', 'dragend'].forEach(type =>
+    window.addEventListener(type, () => cursor.classList.remove('is-press'), { passive: true }));
 
   document.addEventListener('mouseleave', () => cursor.classList.remove('is-visible'));
   document.addEventListener('mouseenter', () => { if (started) cursor.classList.add('is-visible'); });
