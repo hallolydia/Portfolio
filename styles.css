@@ -1831,13 +1831,13 @@ html.has-cursor .gnb button * {
   content: "";
   position: absolute;
   inset: 0;
-  background: center / 26px 26px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12h15'/%3E%3Cpath d='m13 5.5 6.5 6.5-6.5 6.5'/%3E%3C/svg%3E");
+  background: center / 18px 18px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12h15'/%3E%3Cpath d='m13 5.5 6.5 6.5-6.5 6.5'/%3E%3C/svg%3E");
   opacity: 0;
 }
 
 .cursor.is-link .cursor__shape {
-  width: 56px;
-  height: 56px;
+  width: 40px;
+  height: 40px;
   background: rgba(40, 42, 50, 0.58);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
@@ -1853,7 +1853,7 @@ html.has-cursor .gnb button * {
 
 /* in: shoots out wide, wobbles tall then wide, settles round */
 @keyframes cursor-jelly {
-  0%   { scale: 0.22 0.22; }
+  0%   { scale: 0.3 0.3; }
   28%  { scale: 1.24 1.06; }
   46%  { scale: 0.88 1.12; }
   63%  { scale: 1.09 0.93; }
@@ -1863,7 +1863,7 @@ html.has-cursor .gnb button * {
 }
 
 @keyframes cursor-arrow {
-  from { transform: translateX(-12px) scale(0.5); }
+  from { transform: translateX(-9px) scale(0.5); }
   to   { transform: none; }
 }
 
