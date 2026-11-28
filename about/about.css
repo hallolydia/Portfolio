@@ -317,10 +317,14 @@
   --color-muted: #646a75;  /* dates (5.4:1 on white) */
 }
 
-/* No rule between the intro and Connect: "say hi!" leads straight into the links */
-#about-connect::before { display: none; }
+/* No rule between the intro and the section that follows it (Beyond Design) */
+#about-beyond::before { display: none; }
 
 /* ── Beyond Design: four thumbnails, each with a short description ── */
+/* Photos sit under the title at full width, not beside it like the logo lists */
+@media (min-width: 1025px) {
+  #about-beyond .about-section__inner { grid-template-columns: minmax(0, 1fr); row-gap: 20px; }
+}
 .beyond-grid { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 16px; }
 .beyond-card__thumb {
   aspect-ratio: 4 / 5;
