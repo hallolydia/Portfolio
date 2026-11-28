@@ -247,9 +247,6 @@
   box-shadow: var(--shadow-logo);
 }
 .about-logo img { display: block; height: auto; max-height: 76%; object-fit: contain; }
-/* Logos that are already app-style tiles fill the whole square */
-.about-logo--fill { overflow: hidden; }
-.about-logo--fill img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
 .about-row__body { min-height: 44px; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
 .about-row__name {
   font-size: 16px;
@@ -258,8 +255,6 @@
   letter-spacing: -0.16px;
   color: var(--color-text);
 }
-/* A second role at the same company sits under one logo */
-.about-row__name--next { margin-top: 16px; }
 .about-row__line {
   display: flex;
   justify-content: space-between;
