@@ -436,3 +436,15 @@
   .about-hero__inner { grid-template-columns: minmax(0, 655px) 340px; }
   .about-hero__photo { width: 340px; height: 448px; }
 }
+
+/* PC: let the A Few Moments photos peek above the fold, so people can tell there is more below.
+   The gap under the intro goes from 88px to 48px and the portrait is a bit shorter (cropped at the bottom) */
+@media (min-width: 769px) {
+  .about-hero { padding-bottom: 16px; }
+  #about-beyond .about-section__inner { margin-top: 32px; }
+  .about-hero__photo { height: 380px; }
+}
+@media (min-width: 1150px) {
+  .about-hero__photo { height: 392px; }
+}
+
