@@ -36,6 +36,13 @@ a.lab-item--motion:hover .lab-item__video { transform: scale(1.06); }
   object-fit: cover;
   display: block;
   pointer-events: none;
+  /* The Ae ribbon ends 97px short of the 1014px artwork (9.566%). Shift the overlay so the ribbon's right edge
+     lines up with the corner arrow, which sits 20px in from the card edge (16px on phones) */
+  --arrow-inset: 20px;
+  translate: calc(9.566% - var(--arrow-inset)) 0;
+}
+@media (max-width: 768px) {
+  .lab-item__thumb img.lab-item__labels { --arrow-inset: 16px; }
 }
 
 /* ── Motion cards: title inside the thumbnail ──
