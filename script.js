@@ -293,7 +293,8 @@ document.querySelectorAll('.footer__email-btn').forEach(btn => {
   function setTarget(el) {
     const hit = el && el.closest ? el.closest(CLICKABLE) : null;
     const inGnb = !!(hit && hit.closest('.gnb, .more-btn, .footer__social-btn, .about-connect__icons')); // native-hand zones
-    const keepDot = !!(hit && hit.closest('.lab-item--motion')); // video cards keep the plain dot (their corner arrow already says "click")
+    // Video cards and My Strength keep the plain dot: their own icon (corner arrow, plus) reacts instead
+    const keepDot = !!(hit && hit.closest('.lab-item--motion, .strength-item__btn'));
     isLink = !!hit && !inGnb && !keepDot;
     cursor.classList.toggle('is-link', isLink);
     cursor.classList.toggle('is-gnb', inGnb);

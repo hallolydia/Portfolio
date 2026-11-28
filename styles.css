@@ -645,6 +645,32 @@ ul { list-style: none; }
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
+/* Hover / keyboard focus: a soft round backdrop pops in behind the + (and ×), so the icon itself says "click" */
+.strength-item__plus::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 52px;
+  height: 52px;
+  margin: -26px 0 0 -26px;
+  border-radius: 50%;
+  background: var(--color-bg-alt);
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.strength-item__btn:focus-visible .strength-item__plus::before { opacity: 1; transform: none; }
+@media (hover: hover) {
+  .strength-item__btn:hover .strength-item__plus::before { opacity: 1; transform: none; }
+}
+@media (max-width: 768px) {
+  .strength-item__plus::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .strength-item__plus::before { transition: none; }
+}
+
 /* + visible by default */
 .strength-item__icon--plus {
   opacity: 1;
@@ -1799,7 +1825,12 @@ html.has-cursor .more-btn *,
 html.has-cursor .gnb a[href],
 html.has-cursor .gnb a[href] *,
 html.has-cursor .gnb button,
-html.has-cursor .gnb button * {
+html.has-cursor .gnb button *,
+/* video cards and My Strength: the hand shows together with the dot */
+html.has-cursor a.lab-item--motion,
+html.has-cursor a.lab-item--motion *,
+html.has-cursor .strength-item__btn,
+html.has-cursor .strength-item__btn * {
   cursor: pointer !important;
 }
 
