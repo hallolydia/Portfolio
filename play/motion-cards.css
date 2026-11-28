@@ -125,14 +125,11 @@ a.lab-item--motion:hover .lab-item__thumb { opacity: 1; }
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   text-shadow: none;
-  transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 .lab-item--motion .lab-item__arrow svg { width: 15px; height: 15px; }
-a.lab-item--motion:focus-visible .lab-item__arrow { background: #fff; color: #121213; } /* keyboard keeps it, there is no arrow cursor then */
-/* With a mouse, the arrow cursor takes over, so the corner arrow steps aside. Touch screens always show it */
-@media (hover: hover) and (pointer: fine) {
-  a.lab-item--motion:hover .lab-item__arrow { opacity: 0; transform: scale(0.7); }
-}
+a.lab-item--motion:hover .lab-item__arrow,
+a.lab-item--motion:focus-visible .lab-item__arrow { background: #fff; color: #121213; }
 @media (max-width: 768px) {
   .lab-item--motion .lab-item__info { left: 16px; right: 16px; bottom: 13px; gap: 2px; }
   .lab-item--motion .tag { font-size: 10px; }
