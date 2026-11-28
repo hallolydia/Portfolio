@@ -233,7 +233,7 @@ a.lab-item:hover .lab-item__thumb img {
 
 /* 2 x 2 group: every tile the same 1014:640 shape */
 .lab-main .lab-gallery--pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.lab-gallery--pairs .lab-item__thumb { aspect-ratio: auto; height: 100%; }
+.lab-main .lab-gallery--pairs .lab-item__thumb { aspect-ratio: auto; width: 100%; height: 100%; }
 .lab-gallery--pairs .lab-item { aspect-ratio: 1014 / 640; min-height: 0; }
 .lab-gallery--pairs .lab-item:not(.lab-item--motion) .lab-item__thumb img { width: 100%; height: 100% !important; object-fit: cover; }
 @media (max-width: 768px) {
