@@ -398,14 +398,14 @@
 @media (prefers-reduced-motion: reduce) {
   .beyond-card__photo, .moments__arrow { transition: none; }
 }
-.beyond-card figcaption { margin-top: 14px; font-size: 14px; line-height: 1.5; color: var(--color-text-sub); text-wrap: pretty; }
+.beyond-card figcaption { margin-top: 20px; font-size: 15px; line-height: 1.5; color: var(--color-text-sub); text-wrap: pretty; }
 @media (max-width: 768px) {
   .moments { --gap: 20px; --card: 78%; }
   .moments__arrow { width: 36px; height: 36px; margin-top: -18px; }
   .moments__arrow--prev { left: -4px; }
   .moments__arrow--next { right: -4px; }
   .moments.can-next .beyond-grid, .moments.can-prev:not(.can-next) .beyond-grid { -webkit-mask-image: none; mask-image: none; }
-  .beyond-card figcaption { margin-top: 12px; }
+  .beyond-card figcaption { margin-top: 18px; }
   .beyond-card figcaption br { display: none; } /* narrow phone columns wrap on their own */
 }
 
@@ -422,7 +422,7 @@
   .moments.can-next .beyond-grid { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - var(--bleed)), rgba(0,0,0,0.25)); mask-image: linear-gradient(90deg, #000 calc(100% - var(--bleed)), rgba(0,0,0,0.25)); }
   .moments.can-prev:not(.can-next) .beyond-grid { -webkit-mask-image: none; mask-image: none; }
   .moments__arrow--next { right: 0; }
-  .beyond-card figcaption { font-size: 12.4px; } /* keeps each caption to its two set lines at this width */
+  .beyond-card figcaption { margin-right: -10px; } /* the text may run 10px into the gap, so the longest set line still fits on one line */
 }
 
 /* Wide desktops: the text column and photo grow with the wider page, so the space between them stays balanced */
