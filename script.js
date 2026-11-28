@@ -293,7 +293,8 @@ document.querySelectorAll('.footer__email-btn').forEach(btn => {
   function setTarget(el) {
     const hit = el && el.closest ? el.closest(CLICKABLE) : null;
     const inGnb = !!(hit && hit.closest('.gnb, .more-btn, .footer__social-btn, .about-connect__icons')); // native-hand zones
-    isLink = !!hit && !inGnb;
+    const keepDot = !!(hit && hit.closest('.lab-item--motion')); // video cards keep the plain dot (their corner arrow already says "click")
+    isLink = !!hit && !inGnb && !keepDot;
     cursor.classList.toggle('is-link', isLink);
     cursor.classList.toggle('is-gnb', inGnb);
     if (!isLink) cursor.classList.remove('is-press', 'is-pop');
