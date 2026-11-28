@@ -57,7 +57,7 @@ a.lab-item--motion:hover .lab-item__thumb { opacity: 1; }
   pointer-events: none;
 }
 .lab-item--motion .lab-item__thumb::before {
-  height: 30%;
+  height: 18%;
   z-index: 1;
   -webkit-backdrop-filter: blur(3px) saturate(1.12);
   backdrop-filter: blur(3px) saturate(1.12);
@@ -65,10 +65,10 @@ a.lab-item--motion:hover .lab-item__thumb { opacity: 1; }
   mask-image: linear-gradient(transparent 0%, rgba(0,0,0,0.12) 25%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.75) 75%, #000 100%);
 }
 .lab-item--motion .lab-item__thumb::after {
-  height: 64%;
+  height: 32%;
   z-index: 2;
-  /* long, eased ramp: darkest at the bottom, thinning out gradually upward with no visible band */
-  background: linear-gradient(180deg, rgba(var(--tint), 0) 0%, rgba(var(--tint), 0.02) 10%, rgba(var(--tint), 0.08) 20%, rgba(var(--tint), 0.19) 30%, rgba(var(--tint), 0.34) 40%, rgba(var(--tint), 0.5) 50%, rgba(var(--tint), 0.64) 60%, rgba(var(--tint), 0.74) 70%, rgba(var(--tint), 0.8) 80%, rgba(var(--tint), 0.84) 90%, rgba(var(--tint), 0.86) 100%);
+  /* eased ramp kept inside the bottom third, so more of the artwork stays clear */
+  background: linear-gradient(180deg, rgba(var(--tint), 0) 0%, rgba(var(--tint), 0.1) 6%, rgba(var(--tint), 0.34) 12%, rgba(var(--tint), 0.58) 18%, rgba(var(--tint), 0.74) 25%, rgba(var(--tint), 0.83) 40%, rgba(var(--tint), 0.88) 65%, rgba(var(--tint), 0.91) 100%);
 }
 /* hairline inner edge keeps the rounded shape crisp on bright frames */
 .lab-item--motion::after {
@@ -100,7 +100,7 @@ a.lab-item--motion:hover .lab-item__thumb { opacity: 1; }
   line-height: 1.4;
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(255, 255, 255, 0.96);
   text-shadow: 0 1px 8px rgba(var(--tint), 0.55);
 }
 .lab-item--motion .lab-item__title,
@@ -131,6 +131,8 @@ a.lab-item--motion:hover .lab-item__arrow,
 a.lab-item--motion:focus-visible .lab-item__arrow { background: #fff; color: #121213; }
 @media (max-width: 768px) {
   .lab-item--motion .lab-item__info { left: 16px; right: 16px; bottom: 13px; gap: 2px; }
+  /* phone cards are shorter, so the same 32% has to darken a little sooner behind the text */
+  .lab-item--motion .lab-item__thumb::after { background: linear-gradient(180deg, rgba(var(--tint), 0) 0%, rgba(var(--tint), 0.12) 5%, rgba(var(--tint), 0.4) 10%, rgba(var(--tint), 0.64) 15%, rgba(var(--tint), 0.77) 21%, rgba(var(--tint), 0.85) 35%, rgba(var(--tint), 0.89) 65%, rgba(var(--tint), 0.92) 100%); }
   .lab-item--motion .tag { font-size: 10px; }
   .lab-item--motion .lab-item__arrow { width: 28px; height: 28px; }
 }

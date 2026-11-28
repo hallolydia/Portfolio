@@ -210,3 +210,23 @@ a.lab-item:hover .lab-item__thumb img {
     gap: 80px;
   }
 }
+
+/* Category titles are not shown, but stay readable by screen readers */
+.lab-category__title.lab-category__title--hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* One continuous gallery: the same 20px between every tile and between the groups (all screen sizes) */
+.lab-main,
+.lab-main .lab-gallery,
+.lab-main .lab-row-flex { gap: 20px; }
+.lab-main .lab-row-flex,
+.lab-main .lab-gallery--follow { margin-top: 20px; }
+/* the second group sits right under the first, with no extra space from the hidden titles */
+.lab-main .lab-category { gap: 0; margin: 0; padding: 0; }
