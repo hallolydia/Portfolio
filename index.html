@@ -38,6 +38,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="play/motion-cards.css" />
 </head>
 <body>
 
@@ -94,7 +95,7 @@
   <section class="section" id="work">
     <div class="section__inner">
       <div class="section__header">
-        <h2 class="section__title">Featured Work<img src="assets/images/img-light.svg" class="section__title-icon" width="60" height="60" alt="" aria-hidden="true"></h2>
+        <h2 class="section__title">Featured Work</h2>
       </div>
       <div class="work-grid">
 
@@ -283,11 +284,57 @@
   <!-- Work dwell — holds gray bg during transition before Strength slides in -->
   <div class="work-dwell" aria-hidden="true"></div>
 
+  <!-- More Work (its own section, same padding as the others) -->
+  <section class="section" id="more-projects">
+    <div class="section__inner">
+      <div class="section__header section__header--more">
+        <h2 class="section__title" id="more-projects-title">More Work</h2>
+        <a class="more-btn" href="play/" aria-describedby="more-projects-title">View All<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a>
+      </div>
+      <div class="motion-grid">
+        <a href="https://www.behance.net/gallery/79114687/Little-Detective" class="lab-item lab-item--motion lab-item--detective" target="_blank" rel="noopener">
+          <div class="lab-item__thumb">
+            <video class="lab-item__video" muted loop playsinline preload="none" poster="assets/videos/play/little-detective-v2.webp" width="1014" height="640" aria-label="Little Detective">
+              <source src="assets/videos/play/little-detective-v2.webm" type="video/webm">
+            </video>
+            <img class="lab-item__labels" src="assets/videos/play/little-detective-labels.webp" alt="" width="1014" height="640">
+          </div>
+          <div class="lab-item__info">
+            <span class="tag">Character Animation</span>
+            <p class="lab-item__title">Little Detective <span class="lab-item__arrow"><svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M9.33333 8C8.59695 8 8 8.59695 8 9.33333C8 10.0697 8.59695 10.6667 9.33333 10.6667H19.4477L8.39052 21.7239C7.86983 22.2446 7.86983 23.0888 8.39052 23.6095C8.91122 24.1302 9.75544 24.1302 10.2761 23.6095L21.3333 12.5523V22.6667C21.3333 23.403 21.9303 24 22.6667 24C23.403 24 24 23.403 24 22.6667V9.33333C24 8.59695 23.403 8 22.6667 8H9.33333Z" fill="currentColor"/></svg></span></p>
+          </div>
+        </a>
+        <a href="https://www.behance.net/gallery/94445735/Adobe-Creative-Cloud" class="lab-item lab-item--motion lab-item--adobe" target="_blank" rel="noopener">
+          <div class="lab-item__thumb">
+            <video class="lab-item__video" muted loop playsinline preload="none" poster="assets/videos/play/adobe-creative-cloud-v2.webp" width="1014" height="640" aria-label="Adobe Creative Cloud">
+              <source src="assets/videos/play/adobe-creative-cloud-v2.webm" type="video/webm">
+            </video>
+          </div>
+          <div class="lab-item__info">
+            <span class="tag">Brand Video</span>
+            <p class="lab-item__title">Adobe Creative Cloud <span class="lab-item__arrow"><svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M9.33333 8C8.59695 8 8 8.59695 8 9.33333C8 10.0697 8.59695 10.6667 9.33333 10.6667H19.4477L8.39052 21.7239C7.86983 22.2446 7.86983 23.0888 8.39052 23.6095C8.91122 24.1302 9.75544 24.1302 10.2761 23.6095L21.3333 12.5523V22.6667C21.3333 23.403 21.9303 24 22.6667 24C23.403 24 24 23.403 24 22.6667V9.33333C24 8.59695 23.403 8 22.6667 8H9.33333Z" fill="currentColor"/></svg></span></p>
+          </div>
+        </a>
+        <a href="https://www.behance.net/gallery/83513157/Food-Festival" class="lab-item lab-item--motion lab-item--food" target="_blank" rel="noopener">
+          <div class="lab-item__thumb">
+            <video class="lab-item__video" muted loop playsinline preload="none" poster="assets/videos/play/food-festival-v2.webp" width="1014" height="640" aria-label="Food Festival">
+              <source src="assets/videos/play/food-festival-v2.webm" type="video/webm">
+            </video>
+          </div>
+          <div class="lab-item__info">
+            <span class="tag">Concept Video</span>
+            <p class="lab-item__title">Food Festival <span class="lab-item__arrow"><svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M9.33333 8C8.59695 8 8 8.59695 8 9.33333C8 10.0697 8.59695 10.6667 9.33333 10.6667H19.4477L8.39052 21.7239C7.86983 22.2446 7.86983 23.0888 8.39052 23.6095C8.91122 24.1302 9.75544 24.1302 10.2761 23.6095L21.3333 12.5523V22.6667C21.3333 23.403 21.9303 24 22.6667 24C23.403 24 24 23.403 24 22.6667V9.33333C24 8.59695 23.403 8 22.6667 8H9.33333Z" fill="currentColor"/></svg></span></p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- My Strength -->
   <section class="section" id="strength">
     <div class="section__inner">
       <div class="section__header">
-        <h2 class="section__title">My Strength<img src="assets/images/img-strength.svg" class="section__title-icon" width="81" height="81" alt="" aria-hidden="true"></h2>
+        <h2 class="section__title">My Strength</h2>
       </div>
       <div class="strength-list">
 
@@ -390,5 +437,6 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="play/motion-cards.js"></script>
 </body>
 </html>

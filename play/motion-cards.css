@@ -1,0 +1,139 @@
+/* Motion cards, shared by Home (More Projects) and Play */
+
+/* ── Base ── */
+.lab-item--motion { display: block; position: relative; container-type: inline-size; text-decoration: none; color: inherit; }
+.lab-item--motion .lab-item__thumb {
+  aspect-ratio: 16 / 10;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #EEEEEF;
+}
+.lab-item--motion .lab-item__info { display: flex; flex-direction: column; align-items: flex-start; }
+.lab-item--motion .lab-item__title {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.lab-item--motion .lab-item__arrow { display: inline-flex; align-items: center; flex-shrink: 0; }
+a.lab-item--motion:hover .lab-item__video { transform: scale(1.06); }
+
+/* Looping clips; the tool labels stay fixed on top */
+.lab-item__video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.lab-item__thumb:has(.lab-item__labels) { position: relative; }
+.lab-item__thumb img.lab-item__labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ── Motion cards: title inside the thumbnail ──
+   Bottom of the clip = soft progressive blur + a tint taken from each artwork (never flat black, so colours stay clean).
+   The blur also calms busy detail behind the text (e.g. the "LITTLE DETECTIVE" nameplate). */
+.lab-item--motion { position: relative; container-type: inline-size; }
+.lab-item--detective { --tint: 22, 8, 34; }
+.lab-item--adobe     { --tint: 3, 34, 72; }
+.lab-item--food      { --tint: 128, 30, 0; }
+a.lab-item--motion:hover .lab-item__thumb { opacity: 1; }
+.lab-item--motion .lab-item__thumb { position: relative; isolation: isolate; transform: translateZ(0); }
+.lab-item--motion .lab-item__thumb::before,
+.lab-item--motion .lab-item__thumb::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+.lab-item--motion .lab-item__thumb::before {
+  height: 20%;
+  z-index: 1;
+  -webkit-backdrop-filter: blur(4px) saturate(1.15);
+  backdrop-filter: blur(4px) saturate(1.15);
+  -webkit-mask-image: linear-gradient(transparent, #000 70%);
+  mask-image: linear-gradient(transparent, #000 70%);
+}
+.lab-item--motion .lab-item__thumb::after {
+  height: 40%;
+  z-index: 2;
+  background: linear-gradient(180deg, rgba(var(--tint), 0) 0%, rgba(var(--tint), 0.1) 10%, rgba(var(--tint), 0.32) 20%, rgba(var(--tint), 0.55) 28%, rgba(var(--tint), 0.68) 36%, rgba(var(--tint), 0.75) 50%, rgba(var(--tint), 0.8) 72%, rgba(var(--tint), 0.85) 100%);
+}
+/* hairline inner edge keeps the rounded shape crisp on bright frames */
+.lab-item--motion::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+  z-index: 4;
+}
+.lab-item--motion .lab-item__info {
+  position: absolute;
+  z-index: 3;
+  left: 20px;
+  right: 20px;
+  bottom: 17px;
+  margin: 0;
+  gap: 3px;
+}
+.lab-item--motion .tag {
+  padding: 0;
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.86);
+  text-shadow: 0 1px 8px rgba(var(--tint), 0.55);
+}
+.lab-item--motion .lab-item__title,
+.lab-item--motion .lab-item__arrow { color: #fff; }
+.lab-item--motion .lab-item__title {
+  width: 100%;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: clamp(16px, 5cqw, 21px);
+  line-height: 1.3;
+  text-shadow: 0 1px 12px rgba(var(--tint), 0.55);
+}
+/* arrow sits in a small glass circle at the right edge: one clear "opens elsewhere" cue */
+.lab-item--motion .lab-item__arrow {
+  width: 30px;
+  height: 30px;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  text-shadow: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.lab-item--motion .lab-item__arrow svg { width: 15px; height: 15px; }
+a.lab-item--motion:hover .lab-item__arrow,
+a.lab-item--motion:focus-visible .lab-item__arrow { background: #fff; color: #121213; }
+@media (max-width: 768px) {
+  .lab-item--motion .lab-item__info { left: 16px; right: 16px; bottom: 13px; gap: 2px; }
+  .lab-item--motion .tag { font-size: 10px; }
+  .lab-item--motion .lab-item__arrow { width: 28px; height: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab-item--motion .lab-item__arrow { transition: none; }
+}
+
+/* ── Home grid: same columns and gaps as Play ── */
+.motion-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+@media (max-width: 1024px) { .motion-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 768px)  { .motion-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; } }

@@ -515,7 +515,7 @@ ul { list-style: none; }
 }
 
 /* ===== My Strength ===== */
-#strength {
+#strength, #more-projects {
   background: #ffffff;
   padding: 80px 0 120px;
   position: relative;
@@ -526,11 +526,11 @@ ul { list-style: none; }
   font-weight: 500;
 }
 
-#strength .section__title {
+#strength .section__title, #more-projects .section__title {
   font-weight: 600;
 }
 
-#strength .section__title {
+#strength .section__title, #more-projects .section__title {
   margin-bottom: 32px;
 }
 
@@ -1690,7 +1690,7 @@ ul { list-style: none; }
   /* Hero height keeps Featured Work in the first screen */
   .hero               { min-height: calc(70svh + 56px); }
   #work,
-  #strength           { padding-top: 40px; }
+  #strength, #more-projects           { padding-top: 40px; }
 
   .work-grid,
   .all-work-grid      { grid-template-columns: 1fr; gap: 32px; }
@@ -1718,11 +1718,11 @@ ul { list-style: none; }
   /* Section titles: 90px desktop size overflowed the phone width */
   .section__title     { font-size: 40px; gap: 8px; }
   #work .section__title,
-  #strength .section__title { font-size: 36px; }
+  #strength .section__title, #more-projects .section__title { font-size: 36px; }
   .section__header    { margin-bottom: 32px; }
   #work .section__title-icon     { width: 0.667em; height: auto; }
   #strength .section__title-icon { width: 0.9em; height: auto; }
-  #strength .section__title      { margin-bottom: 0; }
+  #strength .section__title, #more-projects .section__title      { margin-bottom: 0; }
   .strength-item__name { font-size: 22px; }
 
   /* Strength rows: chip drops under the name so the row fits the phone width */
@@ -1906,7 +1906,7 @@ html.has-cursor .strength-item__btn * {
 @media (min-width: 1025px) {
   #hero .hero__inner,
   #work .section__inner,
-  #strength .section__inner {
+  #strength .section__inner, #more-projects .section__inner {
     max-width: none;
     padding-left: 104px;
     padding-right: 104px;
@@ -1927,7 +1927,7 @@ html.has-cursor .strength-item__btn * {
 /* Home PC: section titles 90 → 48px (below the ~52px hero), one weight, icons at the same ratio */
 @media (min-width: 769px) {
   #work .section__title,
-  #strength .section__title { font-size: 48px; font-weight: 600; line-height: 1.3; letter-spacing: -0.48px; }
+  #strength .section__title, #more-projects .section__title { font-size: 48px; font-weight: 600; line-height: 1.3; letter-spacing: -0.48px; }
   #work .section__title-icon     { width: 32px; height: 32px; }
   #strength .section__title-icon { width: 43px; height: 43px; }
 }
@@ -1935,7 +1935,7 @@ html.has-cursor .strength-item__btn * {
 /* Home PC: My Strength title → first item text = 60px, same as Featured Work title → thumbnails
    (title 0 + header 4 + item padding-top 56) */
 @media (min-width: 769px) {
-  #strength .section__title  { margin-bottom: 0; }
+  #strength .section__title, #more-projects .section__title  { margin-bottom: 0; }
   #strength .section__header { margin-bottom: 4px; }
 }
 
@@ -1968,12 +1968,12 @@ html.has-cursor .strength-item__btn * {
    My Strength top padding = Featured Work top padding */
 @media (min-width: 769px) {
   #work .section__title,
-  #strength .section__title      { font-size: 20px; font-weight: 600; letter-spacing: -0.2px; line-height: 1.3; gap: 8px; }
+  #strength .section__title, #more-projects .section__title      { font-size: 20px; font-weight: 600; letter-spacing: -0.2px; line-height: 1.3; gap: 8px; }
   #work .section__title-icon     { width: 16px; height: 16px; }
   #strength .section__title-icon { width: 20px; height: 20px; }
   #work .section__header         { margin-bottom: 20px; }
   #strength .section__header     { margin-bottom: -4px; } /* + first item's 56px top padding = 52px */
-  #strength                      { padding-top: max(32px, calc(100vw * 32 / 1512)); }
+  #strength, #more-projects                      { padding-top: max(32px, calc(100vw * 32 / 1512)); }
 }
 
 /* Logo hover: "Lydia" rolls up and a second "Lydia" rolls in (same motion as the LinkedIn button).
@@ -2031,7 +2031,7 @@ html.has-cursor .strength-item__btn * {
 
   /* 16px labels so they read smaller than the 20px card titles (PC keeps the same contrast: 20 vs 28) */
   #work .section__title,
-  #strength .section__title      { font-size: 16px; font-weight: 600; letter-spacing: -0.16px; line-height: 1.3; gap: 6px; }
+  #strength .section__title, #more-projects .section__title      { font-size: 16px; font-weight: 600; letter-spacing: -0.16px; line-height: 1.3; gap: 6px; }
   #work .section__title-icon     { width: 13px; height: 13px; }
   #strength .section__title-icon { width: 16px; height: 16px; }
   #work .section__header,
@@ -2052,4 +2052,30 @@ html.has-cursor .strength-item__btn * {
 
   /* MemeCore thumbnail: no 0.8 shrink any more (the frame is no longer cropped); same 1.1 browser as other screens */
   .tsm-browser { transform: translateX(-50%) scale(1.1); transform-origin: 50% 0; }
+}
+
+/* Home: More Work header. Title like the other sections, "View All" pill on the right → Play */
+#more-projects .section__header--more { align-items: center; gap: 16px; margin: 0 0 20px; }
+.more-btn {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 18px;
+  border: 1px solid var(--color-text);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-text);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.more-btn svg { transition: transform 0.2s ease; }
+.more-btn:hover,
+.more-btn:focus-visible { background: var(--color-text); color: var(--color-bg); }
+.more-btn:hover svg,
+.more-btn:focus-visible svg { transform: translateX(2px); }
+@media (prefers-reduced-motion: reduce) {
+  .more-btn, .more-btn svg { transition: none; }
 }
