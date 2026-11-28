@@ -154,37 +154,13 @@ if (scrollCue) {
   }, { passive: true });
 }
 
-// Hero parallax — SVG idle float + scroll parallax, headline/sub scroll only
-const heroEmojis   = document.querySelectorAll('.hero__emoji');
+// Hero parallax: headline and sub move with scroll (the emoji animate inside their own SVG files)
 const heroHeadline = document.querySelector('.hero__headline');
 const heroSub      = document.querySelector('.hero__sub');
 
-if (heroEmojis.length || heroHeadline) {
-  let eCur = 0, eTgt = 0;
+if (heroHeadline) {
   let hCur = 0, hTgt = 0, hRaf = null;
   let sCur = 0, sTgt = 0, sRaf = null;
-
-  // Emoji: persistent loop — idle gravity float (sine) layered on top of scroll parallax
-  function eTick(ts) {
-    const t = ts / 1000;
-    eCur += (eTgt - eCur) * 0.05;
-    const floatY = Math.sin(t * 0.2 * Math.PI * 2) * 2.5;
-    heroEmojis.forEach(el => {
-      el.style.transform = `translateY(${(eCur + floatY).toFixed(3)}px)`;
-    });
-    eRaf = requestAnimationFrame(eTick);
-  }
-  let eRaf = 0;
-  const hero = heroEmojis.length ? heroEmojis[0].closest('section') : null;
-  if (hero && 'IntersectionObserver' in window) {
-    // the float stops once the hero has scrolled away, so it costs nothing further down the page
-    new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) { if (!eRaf) eRaf = requestAnimationFrame(eTick); }
-      else { cancelAnimationFrame(eRaf); eRaf = 0; }
-    }, { rootMargin: '100px 0px' }).observe(hero);
-  } else if (heroEmojis.length) {
-    eRaf = requestAnimationFrame(eTick);
-  }
 
   function hTick() {
     hCur += (hTgt - hCur) * 0.028;
@@ -203,8 +179,6 @@ if (heroEmojis.length || heroHeadline) {
   window.addEventListener('scroll', () => {
     const sy  = window.scrollY;
     const vh6 = window.innerHeight * 0.6;
-
-    eTgt = -Math.min(Math.max(sy, 0) / vh6, 1) * 10;
 
     if (heroHeadline) {
       hTgt = -Math.min(Math.max(sy, 0) / vh6, 1) * 92;

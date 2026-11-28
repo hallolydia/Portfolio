@@ -735,7 +735,7 @@ ul { list-style: none; }
 }
 
 .strength-item__body-text {
-  font-size: clamp(15px, 1.2vw, 18px);
+  font-size: 15px;
   line-height: 1.6;
   letter-spacing: 0;
   color: #121213;
