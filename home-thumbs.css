@@ -10,6 +10,11 @@
   .tsm-browser > .v13-reveal { z-index: 4; background: #09021c; visibility: hidden; }
   #work .thumb-scene .tsm-browser .v13-film { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; }
   .tsm-browser > .v13-veil { z-index: 6; background: #09021c; opacity: 0; }
+  /* the push into the city: it grows from the bottom of the frame (above the stray rows at the foot of the video) and passes under the navigation */
+  .tsm-browser.v14 > .tsm-browser__header { position: relative; z-index: 2; }
+  .tsm-browser.v14 > .tsm-browser__main { overflow: visible; background: transparent; }
+  .tsm-browser.v14 .tsm-browser__title { position: relative; z-index: 1; transform-origin: 50% 0; }
+  .tsm-browser.v14 .tsm-browser__video { transform-origin: 50% 124.6px; will-change: transform; }
 
 /* ---------- touch dot: like the cursor in a Figma prototype ---------- */
 .v9-dot { position: absolute; z-index: 8; display: block; aspect-ratio: 1; border-radius: 50%; margin: 0; opacity: 0; pointer-events: none;

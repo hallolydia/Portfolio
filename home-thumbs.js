@@ -146,9 +146,10 @@
   })();
 
   /* 2. MemeCore. The landing page is today's own thumbnail (its title and city video), never swapped for another picture.
-     Its title lifts away and the black circle grows out of the coin, over that same city. What the circle shows is
-     the recording's own first frame; once the screen is completely dark that same video simply starts playing,
-     so there is no hand-over to see. At the end it dips to dark and the landing page comes back. */
+     As on memecore.com, the camera pushes into that city (anchored at the bottom) while the title shrinks and rises,
+     which brings the coin to the middle of the screen. The black circle grows out of the coin, over that same city.
+     What the circle shows is the recording's own first frame; once the screen is completely dark that same video
+     simply starts playing. At the end it dips to dark and the landing page comes back. */
   (() => {
     const card = cards[1], browser = card.querySelector('.tsm-browser');
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -160,28 +161,37 @@
     const q = s => browser.querySelector(s);
     const dim = q('.v13-dim'), reveal = q('.v13-reveal'), film = q('.v13-film'), veil = q('.v13-veil');
     const title = browser.querySelector('.tsm-browser__title');
+    const city = browser.querySelector('.tsm-browser__video');
+    browser.querySelector('.tsm-browser__header').src = 'assets/images/home-thumbs/meme-nav.webp';
+    browser.classList.add('v14');
 
-    const HOLD = 5000, GROW = 2500, DOWN = 450, UP = 650;                 /* ms */
+    const HOLD = 5000, ZOOM = 2300, OPEN = 1900, GROW = OPEN + 1850, DOWN = 450, UP = 650;      /* ms */
     const clamp = x => Math.min(1, Math.max(0, x)), ramp = (t, a, b) => clamp((t - a) / (b - a));
     const smooth = x => x * x * x * (x * (6 * x - 15) + 10);
-    /* the circle, in the browser frame's own pixels: it starts on the coin and ends centred, covering every corner */
-    const FROM = [240, 188], TO = [237.4, 126], FULL = 285;
+    const glide = x => x * x * (3 - 2 * x);                              /* steady, like a scroll */
+    /* in the browser frame's own pixels. At 2x the coin sits in the middle of the screen, so the circle and the words are centred */
+    const ZOOMED = 2, BASE = 245, TO = [237.4, 126], FULL = 285;
+    const coin = s => [237.4 + 2.6 * s, BASE - 57 * s];
 
     const intro = t => {
-      const lift = smooth(ramp(t, 0, 800));
-      title.style.transform = lift ? `translateY(${-46 * lift}px)` : '';
-      title.style.opacity = lift ? 1 - clamp(lift * 1.25) : '';
-      const g = ramp(t, 550, GROW);
+      const z = glide(ramp(t, 0, ZOOM));
+      const s = Math.pow(ZOOMED, z);                                     /* equal steps feel equally fast */
+      city.style.transform = z ? `translate(-50%, -50%) scale(${s})` : '';
+      /* the title gets smaller and leaves upwards, gone before the city reaches it */
+      const lift = glide(ramp(t, 0, 900));
+      title.style.transform = lift ? `translateY(${-30 * lift}px) scale(${1 - .38 * lift})` : '';
+      title.style.opacity = lift ? 1 - glide(ramp(t, 100, 650)) : '';
+      const g = ramp(t, OPEN, GROW);
       const r = g <= 0 ? 0 : FULL * (.2 * smooth(clamp(g / .42)) + .8 * smooth(ramp(g, .34, 1)));   /* a small dot first, then the sweep */
-      const k = smooth(ramp(r, 20, 170));
-      const x = FROM[0] + (TO[0] - FROM[0]) * k, y = FROM[1] + (TO[1] - FROM[1]) * k;
+      const k = smooth(ramp(r, 20, 170)), from = coin(s);
+      const x = from[0] + (TO[0] - from[0]) * k, y = from[1] + (TO[1] - from[1]) * k;
       reveal.style.visibility = r > 0 ? 'visible' : 'hidden';
       reveal.style.clipPath = `circle(${r}px at ${x}px ${y}px)`;
       film.style.opacity = ramp(r, 78, 122);                               /* the circle is empty first, then MEME 2.0 */
       dim.style.opacity = .52 * ramp(r, 4, 95);
     };
     const reset = () => {
-      title.style.transform = title.style.opacity = '';
+      title.style.transform = title.style.opacity = city.style.transform = '';
       reveal.style.visibility = 'hidden'; reveal.style.clipPath = ''; dim.style.opacity = 0;
       film.style.opacity = 0;
     };
