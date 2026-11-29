@@ -160,6 +160,10 @@
       <i class="v13-veil"></i>`);
     const q = s => browser.querySelector(s);
     const dim = q('.v13-dim'), reveal = q('.v13-reveal'), film = q('.v13-film'), veil = q('.v13-veil');
+    /* coloured light behind the frame: quiet on the landing page, it blooms as the screen turns dark, then settles back */
+    const scene = card.querySelector('.thumb-scene--memecore');
+    scene.insertAdjacentHTML('afterbegin', '<div class="v15-light" aria-hidden="true"><i></i><i></i><i></i></div><i class="v15-grain" aria-hidden="true"></i>');
+    const light = scene.querySelector('.v15-light');
     const title = browser.querySelector('.tsm-browser__title');
     const city = browser.querySelector('.tsm-browser__video');
     browser.querySelector('.tsm-browser__header').src = 'assets/images/home-thumbs/meme-nav.webp';
@@ -189,11 +193,13 @@
       reveal.style.clipPath = `circle(${r}px at ${x}px ${y}px)`;
       film.style.opacity = ramp(r, 78, 122);                               /* the circle is empty first, then MEME 2.0 */
       dim.style.opacity = .52 * ramp(r, 4, 95);
+      light.classList.toggle('is-lit', t >= OPEN - 250);
     };
     const reset = () => {
       title.style.transform = title.style.opacity = city.style.transform = '';
       reveal.style.visibility = 'hidden'; reveal.style.clipPath = ''; dim.style.opacity = 0;
       film.style.opacity = 0;
+      light.classList.remove('is-lit');
     };
 
     let phase = 'hold', clock = 0, last = null, visible = false;

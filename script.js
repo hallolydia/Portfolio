@@ -335,6 +335,95 @@ document.querySelectorAll('.footer__email-btn').forEach(btn => {
     return 0;
   }
 
+  // White ring, only where the whole backdrop is so dark (black, navy) that the dot would disappear.
+  // Reads what is really painted under the pointer: background colours, gradients, image and video pixels.
+  const DARK_BELOW = 0.05;   // relative luminance
+  const pixel = document.createElement('canvas');
+  pixel.width = pixel.height = 1;
+  const pen = pixel.getContext('2d', { willReadFrequently: true });
+
+  function mediaColor(el, px, py, cs) {
+    const w = el.videoWidth || el.naturalWidth || el.width, h = el.videoHeight || el.naturalHeight || el.height;
+    const r = el.getBoundingClientRect();
+    if (!w || !h || !r.width || !r.height) return null;
+    let kx = r.width / w, ky = r.height / h;
+    if (cs.objectFit === 'cover') kx = ky = Math.max(kx, ky);
+    if (cs.objectFit === 'contain') kx = ky = Math.min(kx, ky);
+    const [ox, oy] = cs.objectPosition.split(' ').map(v => v.endsWith('%') ? parseFloat(v) / 100 : 0.5);
+    const sx = (px - r.left - (r.width - w * kx) * ox) / kx, sy = (py - r.top - (r.height - h * ky) * oy) / ky;
+    if (sx < 0 || sy < 0 || sx >= w || sy >= h) return null;
+    try {
+      pen.clearRect(0, 0, 1, 1);
+      pen.drawImage(el, Math.floor(sx), Math.floor(sy), 1, 1, 0, 0, 1, 1);
+      const d = pen.getImageData(0, 0, 1, 1).data;
+      return [d[0], d[1], d[2], d[3] / 255];
+    } catch (e) { return null; }   // cross-origin or not decoded yet
+  }
+
+  const rgbaList = str => (str.match(/rgba?\([^)]+\)/g) || []).map(c => {
+    const n = c.match(/[\d.]+/g).map(Number);
+    return [n[0], n[1], n[2], n.length > 3 ? n[3] : 1];
+  });
+
+  function layersOf(el, px, py, cs) {
+    const out = [];
+    if (el.tagName === 'IMG' || el.tagName === 'VIDEO' || el.tagName === 'CANVAS') {
+      const c = mediaColor(el, px, py, cs);
+      if (c) out.push(c);
+    }
+    if (cs.backgroundImage.includes('gradient(')) {   // average of the opaque-ish stops is enough to tell dark from not
+      const stops = rgbaList(cs.backgroundImage);
+      const weight = stops.reduce((a, c) => a + c[3], 0);
+      if (weight) out.push([0, 1, 2].map(i => stops.reduce((a, c) => a + c[i] * c[3], 0) / weight).concat(weight / stops.length));
+    }
+    const base = rgbaList(cs.backgroundColor)[0];
+    if (base) out.push(base);
+    return out;
+  }
+
+  function opacityOf(el) {
+    let o = 1;
+    for (let n = el; n && n.nodeType === 1 && o > 0.02; n = n.parentElement) o *= parseFloat(getComputedStyle(n).opacity);
+    return o;
+  }
+
+  function isDarkPoint(px, py) {
+    const rgb = [0, 0, 0];
+    let left = 1;   // how much of what is underneath still shows through
+    for (const el of document.elementsFromPoint(px, py)) {
+      if (cursor.contains(el)) continue;
+      const cs = getComputedStyle(el);
+      if (cs.visibility === 'hidden') continue;
+      const layers = layersOf(el, px, py, cs);
+      if (!layers.length) continue;
+      const o = opacityOf(el);
+      for (const c of layers) {
+        const a = c[3] * o * left;
+        for (let i = 0; i < 3; i++) rgb[i] += c[i] * a;
+        left -= a;
+      }
+      if (left < 0.05) break;
+    }
+    const lin = rgb.map(v => { const u = (v + 255 * left) / 255; return u <= 0.04045 ? u / 12.92 : Math.pow((u + 0.055) / 1.055, 2.4); });
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2] < DARK_BELOW;
+  }
+
+  let toneAt = 0, toneTimer = 0;
+  function checkTone() {
+    toneAt = performance.now(); toneTimer = 0;
+    if (!started || isLink || !cursor.classList.contains('is-visible')) return;
+    const root = document.documentElement;
+    root.classList.add('cursor-probe');   // lets the hit test see overlays that ignore the pointer
+    // the surroundings, not one pixel: a small dark detail inside a picture must not switch the ring on
+    const dark = [[0, 0], [-16, 0], [16, 0], [0, -16], [0, 16]].filter(([dx, dy]) => isDarkPoint(tx + dx, ty + dy)).length >= 4;
+    root.classList.remove('cursor-probe');
+    cursor.classList.toggle('is-dark', dark);
+  }
+  function queueTone() {
+    if (!toneTimer) toneTimer = setTimeout(checkTone, Math.max(0, 90 - (performance.now() - toneAt)));
+  }
+  setInterval(() => { if (!document.hidden) queueTone(); }, 250);   // videos change under a resting pointer
+
   function render() {
     let t = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
     if (!isText && !isLink && !reduceMotion) { // the disc has its own jelly motion
@@ -389,6 +478,7 @@ document.querySelectorAll('.footer__email-btn').forEach(btn => {
     cursor.classList.add('is-visible');
     setTarget(e.target);
     setText(textSizeAt(tx, ty));
+    queueTone();
     wake();
   }, { passive: true });
 

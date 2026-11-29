@@ -10,6 +10,22 @@
   .tsm-browser > .v13-reveal { z-index: 4; background: #09021c; visibility: hidden; }
   #work .thumb-scene .tsm-browser .v13-film { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; }
   .tsm-browser > .v13-veil { z-index: 6; background: #09021c; opacity: 0; }
+  /* coloured light on today's navy. Only opacity and transform move, so it stays smooth */
+  .thumb-scene--memecore { --tsm-light-violet: 148, 62, 255; --tsm-light-blue: 28, 112, 255; --tsm-light-pink: 255, 52, 176; }
+  .v15-light { position: absolute; inset: 0; overflow: hidden; pointer-events: none; opacity: .3; transition: opacity 1.8s cubic-bezier(.45, 0, .25, 1); }
+  .v15-light.is-lit { opacity: 1; }
+  .v15-light > i { position: absolute; display: block; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; will-change: transform; }
+  .v15-light > i:nth-child(1) { left: 90%; top: 4%; width: 82%; animation: v15-drift-a 11s ease-in-out infinite alternate;
+    background: radial-gradient(closest-side, rgba(var(--tsm-light-violet), .95), rgba(var(--tsm-light-violet), .5) 45%, rgba(var(--tsm-light-violet), 0)); }
+  .v15-light > i:nth-child(2) { left: 2%; top: 74%; width: 78%; animation: v15-drift-b 13s ease-in-out infinite alternate;
+    background: radial-gradient(closest-side, rgba(var(--tsm-light-blue), .95), rgba(var(--tsm-light-blue), .48) 45%, rgba(var(--tsm-light-blue), 0)); }
+  .v15-light > i:nth-child(3) { left: 101%; top: 92%; width: 58%; animation: v15-drift-c 9s ease-in-out infinite alternate;
+    background: radial-gradient(closest-side, rgba(var(--tsm-light-pink), .85), rgba(var(--tsm-light-pink), .38) 48%, rgba(var(--tsm-light-pink), 0)); }
+  @keyframes v15-drift-a { from { transform: translate(0, 0) scale(1); } to { transform: translate(-24%, 14%) scale(1.14); } }
+  @keyframes v15-drift-b { from { transform: translate(0, 0) scale(1); } to { transform: translate(14%, -34%) scale(1.1); } }
+  @keyframes v15-drift-c { from { transform: translate(0, 0) scale(.9); } to { transform: translate(-6%, -42%) scale(1.2); } }
+  /* still film grain over the background only: the logo and the website sit above it and stay crisp */
+  .v15-grain { position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: overlay; background: url("assets/images/home-thumbs/grain.webp?v=2") 0 0 / 160px 160px; }
   /* the push into the city: it grows from the bottom of the frame (above the stray rows at the foot of the video) and passes under the navigation */
   .tsm-browser.v14 > .tsm-browser__header { position: relative; z-index: 2; }
   .tsm-browser.v14 > .tsm-browser__main { overflow: visible; background: transparent; }
