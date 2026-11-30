@@ -40,6 +40,22 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="play/motion-cards.css?v=8" />
   <link rel="stylesheet" href="home-thumbs.css?v=6">
+  <!-- Hero intro (home-intro.js): hide the copy only when it is about to play: first time this visit, at the top, motion allowed -->
+  <style>
+    html.intro-pending .hero__headline, html.intro-pending .hero__sub { visibility: hidden; }
+    .hi { display: inline-block; white-space: nowrap; transform-origin: 0 55%; }
+    .hi-w { display: inline-block; }
+  </style>
+  <script>
+    (function () {
+      try {
+        if (sessionStorage.getItem('heroIntro') || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches || !document.documentElement.animate) return;
+      } catch (e) { return; }
+      var root = document.documentElement;
+      root.classList.add('intro-pending');
+      setTimeout(function () { root.classList.remove('intro-pending'); }, 3000);   /* never leave the page blank */
+    })();
+  </script>
 </head>
 <body>
 
@@ -439,6 +455,7 @@
   </footer>
 
   <script src="script.js"></script>
+  <script src="home-intro.js?v=1"></script>
   <script src="play/motion-cards.js"></script>
 <script src="home-thumbs.js?v=10"></script>
 </body>
