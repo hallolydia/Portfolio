@@ -150,11 +150,12 @@
      which brings the coin to the middle of the screen. The black circle grows out of the coin, over that same city.
      What the circle shows is the recording's own first frame; once the screen is completely dark that same video
      simply starts playing: Meme 2.0, a tap on "Buy $M", a quiet arrival at "Listed Exchanges", a camera push and
-     one big coin burst. While the coins fly it dissolves straight back into the landing page. */
+     one big coin burst. The camera snaps back and the endless white turns out to be the site's rounded card; the card
+     lifts away into the full exchange layout, which dissolves into the landing page. */
   (() => {
     const card = cards[1], browser = card.querySelector('.tsm-browser');
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const src = 'assets/images/home-thumbs/meme-film-v11';
+    const src = 'assets/images/home-thumbs/meme-film-v14';
     browser.insertAdjacentHTML('beforeend', `
       <i class="v13-dim"></i>
       <div class="v13-reveal"><video class="v13-film" muted playsinline preload="auto" aria-hidden="true" src="${src}.webm"></video></div>
@@ -166,8 +167,8 @@
     scene.insertAdjacentHTML('afterbegin', '<div class="v15-light" aria-hidden="true"><i></i><i></i><i></i></div><i class="v15-grain" aria-hidden="true"></i>');
     const light = scene.querySelector('.v15-light'), dot = q('.v15-dot');
     /* the real tap on "Buy $M", on the film's own clock (s); x, y are the button in the browser frame's pixels.
-       The dissolve back starts while the coins of the burst are still flying */
-    const BUY = { press: 4.95, release: 5.19, x: 327.8, y: 11 }, DISSOLVE = 7.75;
+       The dissolve back starts after a short look at the full layout, coins still falling */
+    const BUY = { press: 2.9, release: 3.143, x: 327.8, y: 11 }, DISSOLVE = 7.78;
     const tap = c => {
       const near = smooth(ramp(c, BUY.press - .5, BUY.press - .1));          /* the touch glides in, presses, lifts away */
       const press = ramp(c, BUY.press - .07, BUY.press) * (1 - ramp(c, BUY.release, BUY.release + .12));
@@ -180,22 +181,23 @@
     browser.querySelector('.tsm-browser__header').src = 'assets/images/home-thumbs/meme-nav.webp';
     browser.classList.add('v14');
 
-    const HOLD = 5000, ZOOM = 2300, OPEN = 1900, GROW = OPEN + 1850, BACK = 900;      /* ms */
+    const HOLD = 3000, ZOOM = 1500, OPEN = 1150, GROW = OPEN + 1300, BACK = 550;      /* ms */
     const clamp = x => Math.min(1, Math.max(0, x)), ramp = (t, a, b) => clamp((t - a) / (b - a));
     const smooth = x => x * x * x * (x * (6 * x - 15) + 10);
     const glide = x => x * x * (3 - 2 * x);                              /* steady, like a scroll */
+    const punch = x => x < .5 ? 4 * x * x * x : 1 - 4 * (1 - x) ** 3;    /* gathers, rushes, lands */
     /* in the browser frame's own pixels. At 2x the coin sits in the middle of the screen, so the circle and the words are centred */
     const ZOOMED = 2, BASE = 245, TO = [237.4, 126], FULL = 285;
     const coin = s => [237.4 + 2.6 * s, BASE - 57 * s];
 
     const intro = t => {
-      const z = glide(ramp(t, 0, ZOOM));
+      const z = punch(ramp(t, 0, ZOOM));
       const s = Math.pow(ZOOMED, z);                                     /* equal steps feel equally fast */
       city.style.transform = z ? `translate(-50%, -50%) scale(${s})` : '';
       /* the title gets smaller and leaves upwards, gone before the city reaches it */
-      const lift = glide(ramp(t, 0, 900));
+      const lift = glide(ramp(t, 0, 600));
       title.style.transform = lift ? `translateY(${-30 * lift}px) scale(${1 - .38 * lift})` : '';
-      title.style.opacity = lift ? 1 - glide(ramp(t, 100, 650)) : '';
+      title.style.opacity = lift ? 1 - glide(ramp(t, 60, 440)) : '';
       const g = ramp(t, OPEN, GROW);
       const r = g <= 0 ? 0 : FULL * (.2 * smooth(clamp(g / .42)) + .8 * smooth(ramp(g, .34, 1)));   /* a small dot first, then the sweep */
       const k = smooth(ramp(r, 20, 170)), from = coin(s);
@@ -223,7 +225,7 @@
         if (clock >= HOLD && film.readyState >= 3) to('intro');       /* not loaded yet: stay on the landing page */
       } else if (phase === 'intro') {
         intro(Math.min(clock, GROW));
-        if (clock >= GROW + 120) {                                          /* fully dark: the same video simply starts */
+        if (clock >= GROW + 60) {                                          /* fully dark: the same video simply starts */
           reveal.style.clipPath = 'none'; film.style.opacity = 1; dim.style.opacity = 0;
           to('film');
           film.play().catch(() => { reset(); to('hold'); });
@@ -233,7 +235,7 @@
         tap(c);
         light.classList.toggle('is-lit', c < BUY.release);             /* bright only while Meme 2.0 is explained */
         if (c >= DISSOLVE || film.ended) { landing(); dot.style.opacity = 0; to('back'); }
-      } else if (phase === 'back') {                                        /* the burst dissolves straight into the landing page */
+      } else if (phase === 'back') {                                        /* the layout dissolves into the landing page */
         reveal.style.opacity = 1 - smooth(ramp(clock, 0, BACK));
         if (clock >= BACK) { reset(); film.pause(); film.currentTime = 0; to('hold'); }
       }
