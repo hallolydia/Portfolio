@@ -45,6 +45,7 @@
     html.intro-pending .hero__headline, html.intro-pending .hero__sub { visibility: hidden; }
     .hi { display: inline-block; white-space: nowrap; transform-origin: 0 55%; }
     .hi-w { display: inline-block; }
+    html.intro-playing .hero__emoji--wave { transform: none !important; }   /* its own squash waits, so only one thing moves */
   </style>
   <script>
     (function () {
@@ -455,7 +456,7 @@
   </footer>
 
   <script src="script.js"></script>
-  <script src="home-intro.js?v=1"></script>
+  <script src="home-intro.js?v=3"></script>
   <script src="play/motion-cards.js"></script>
 <script src="home-thumbs.js?v=10"></script>
 </body>
