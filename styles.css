@@ -741,7 +741,7 @@ ul { list-style: none; }
 .strength-item__divider {
   border: none;
   border-top: 1px solid var(--color-divider);
-  margin: 0 0 60px;
+  margin: 0 0 32px;
   display: block;
   height: 0;
   opacity: 0;
@@ -2101,8 +2101,12 @@ html.cursor-probe body * { pointer-events: auto !important; }
   .hero__sub       { font-size: clamp(14px, calc(100vw * 15 / 1512), 28px); margin-bottom: 1.4em; }  /* the copy is one line shorter than before: this keeps how much of Featured Work peeks in */
   #work            { padding-top: max(32px, calc(100vw * 32 / 1512)); }
 }
-/* Phone widths where the supporting text wraps to one line more than the old copy did: give that line back, so Featured Work peeks in as much as before */
-@media (min-width: 326px) and (max-width: 328.98px), (min-width: 378px) and (max-width: 402.98px), (min-width: 550px) and (max-width: 562.98px) {
+/* Common iPhone widths (390, 393, 402px): set the supporting text a hair smaller so it stays on 3 lines; the line height is unchanged */
+@media (min-width: 378px) and (max-width: 402.98px) {
+  .hero__sub       { font-size: 13.25px; letter-spacing: -0.02em; line-height: 19.6px; }
+}
+/* The few other narrow widths where it still wraps to one line more than the old copy did: give that line back, so Featured Work peeks in as much as before */
+@media (min-width: 326px) and (max-width: 328.98px), (min-width: 550px) and (max-width: 562.98px) {
   .hero__sub       { margin-bottom: -1.4em; }
 }
 /* Laptop/PC (1025px+): headline on 3 lines (Hi, I'm Lydia a product designer / turning complex technology / into intuitive experiences), 48px at 1512.
