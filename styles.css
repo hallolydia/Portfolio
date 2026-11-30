@@ -2098,8 +2098,12 @@ html.cursor-probe body * { pointer-events: auto !important; }
   .hero__inner     { padding-top: max(72px, calc(100vw * 72 / 1512)); padding-bottom: max(132px, calc(100vw * 132 / 1512)); }
   .hero__copy      { margin-bottom: 0; padding-top: 0; }
   .hero__headline  { font-size: clamp(24px, calc(100vw * 44 / 1512), 72px); font-weight: 700; margin-bottom: max(24px, calc(100vw * 24 / 1512)); }
-  .hero__sub       { font-size: clamp(14px, calc(100vw * 15 / 1512), 28px); }
+  .hero__sub       { font-size: clamp(14px, calc(100vw * 15 / 1512), 28px); margin-bottom: 1.4em; }  /* the copy is one line shorter than before: this keeps how much of Featured Work peeks in */
   #work            { padding-top: max(32px, calc(100vw * 32 / 1512)); }
+}
+/* Phone widths where the supporting text wraps to one line more than the old copy did: give that line back, so Featured Work peeks in as much as before */
+@media (min-width: 326px) and (max-width: 328.98px), (min-width: 378px) and (max-width: 402.98px), (min-width: 550px) and (max-width: 562.98px) {
+  .hero__sub       { margin-bottom: -1.4em; }
 }
 /* Laptop/PC (1025px+): headline on 3 lines (Hi, I'm Lydia a product designer / turning complex technology / into intuitive experiences), 48px at 1512.
    Tablet and mobile keep the 4-line break */
