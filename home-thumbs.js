@@ -180,6 +180,8 @@
     const city = browser.querySelector('.tsm-browser__video');
     browser.querySelector('.tsm-browser__header').src = 'assets/images/home-thumbs/meme-nav.webp';
     browser.classList.add('v14');
+    browser.insertAdjacentHTML('afterend', '<i class="tsm-browser v15-edge" aria-hidden="true"></i>');
+    browser.nextElementSibling.style.height = getComputedStyle(browser).height;   /* the narrow-screen scaling hangs from the bottom */
 
     const HOLD = 3000, ZOOM = 1500, OPEN = 1150, GROW = OPEN + 1300, BACK = 550;      /* ms */
     const clamp = x => Math.min(1, Math.max(0, x)), ramp = (t, a, b) => clamp((t - a) / (b - a));

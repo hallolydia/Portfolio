@@ -40,6 +40,10 @@
   .tsm-browser.v14 > .tsm-browser__main { overflow: visible; background: transparent; }
   .tsm-browser.v14 .tsm-browser__title { position: relative; z-index: 1; transform-origin: 50% 0; }
   .tsm-browser.v14 .tsm-browser__video { transform-origin: 50% 124.6px; will-change: transform; }
+  /* the frame's edge falls between screen pixels, so the layers underneath showed as a 1px speckled line. An empty twin of the
+     frame sits on top of it (same place and scaling) and draws one stroke of the frame colour straddling that edge */
+  .thumb-scene--memecore .tsm-browser.v15-edge { overflow: visible; background: none; box-shadow: none; pointer-events: none; }
+  .v15-edge::after { content: ""; position: absolute; inset: -1px; border: 2px solid var(--ts-frame); border-bottom: 0; border-radius: 13px 13px 0 0; }
 
 /* ---------- touch dot: like the cursor in a Figma prototype ---------- */
 .v9-dot { position: absolute; z-index: 8; display: block; aspect-ratio: 1; border-radius: 50%; margin: 0; opacity: 0; pointer-events: none;
