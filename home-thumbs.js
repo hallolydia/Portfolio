@@ -155,7 +155,7 @@
   (() => {
     const card = cards[1], browser = card.querySelector('.tsm-browser');
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const src = 'assets/images/home-thumbs/meme-film-v14';
+    const src = 'assets/images/home-thumbs/meme-film-v15';
     browser.insertAdjacentHTML('beforeend', `
       <i class="v13-dim"></i>
       <div class="v13-reveal"><video class="v13-film" muted playsinline preload="auto" aria-hidden="true" src="${src}.webm"></video></div>
