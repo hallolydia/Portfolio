@@ -2186,7 +2186,7 @@ html.cursor-probe body * { pointer-events: auto !important; }
 @media (max-width: 768px) {
   .hero__inner { padding: 68px 20px 156px; }
   /* Bold, and as large as the phone allows while the headline stays on its 4 designed lines (≈24px at 375, 26px at 430) */
-  .hero__headline { margin-bottom: 20px; font-size: clamp(22px, calc((100vw - 40px) * 0.072), 26px); font-weight: 700; }
+  .hero__headline { margin-bottom: 20px; font-size: clamp(22px, calc((100vw - 40px) * 0.071), 26px); font-weight: 700; }
 
   /* 16px labels so they read smaller than the 20px card titles (PC keeps the same contrast: 20 vs 28) */
   #work .section__title,
