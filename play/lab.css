@@ -228,10 +228,16 @@ a.lab-item:hover .lab-item__thumb img {
 .lab-main .lab-gallery--trio .lab-item__thumb { aspect-ratio: auto; width: 100%; height: 100%; }
 .lab-gallery--trio .lab-item { aspect-ratio: 1014 / 640; min-height: 0; }
 .lab-gallery--trio .lab-item:not(.lab-item--motion) .lab-item__thumb img { width: 100%; height: 100% !important; object-fit: cover; }
+/* Video rows of two: same 1014:640 shape, same 20px gaps */
+.lab-main .lab-gallery--duo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.lab-main .lab-gallery--duo .lab-item__thumb { aspect-ratio: auto; width: 100%; height: 100%; }
+.lab-gallery--duo .lab-item { aspect-ratio: 1014 / 640; min-height: 0; }
+.lab-gallery--duo .lab-item:not(.lab-item--motion) .lab-item__thumb img { width: 100%; height: 100% !important; object-fit: cover; }
 @media (max-width: 1024px) {
   .lab-main .lab-gallery--trio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 768px) {
+  .lab-main .lab-gallery--duo { grid-template-columns: minmax(0, 1fr); }
   .lab-main .lab-gallery--trio { grid-template-columns: minmax(0, 1fr); }
 }
 
