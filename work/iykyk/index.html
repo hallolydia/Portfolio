@@ -50,7 +50,7 @@
 .v2 .cs-hero__title{font-size:56px;line-height:1.05;letter-spacing:-1.6px;margin:0 0 16px;max-width:none}
 .v2 .v2-lead{font-size:22px;line-height:1.45;letter-spacing:-.3px;color:var(--color-text);max-width:760px;margin:0 0 6px;font-weight:600}
 .v2 .v2-sub{font-size:18px;line-height:1.5;color:var(--color-muted);max-width:760px;margin:0}
-.v2 .v2-stage{margin:36px 0 0;border-radius:20px;overflow:hidden;background:#D4FF3A;aspect-ratio:2226/1504;position:relative}
+.v2 .v2-stage{max-width:1080px;margin:36px 0 0;border-radius:20px;overflow:hidden;background:#D4FF3A;aspect-ratio:2226/1504;position:relative}
 .v2 .v2-stage video{width:100%;height:100%;object-fit:cover;display:block}
 .v2 .v2-meta{display:flex;flex-wrap:wrap;gap:8px 28px;padding:22px 0 0;font-size:14px;line-height:1.5;color:var(--color-muted)}
 .v2 .v2-meta b{color:var(--color-text);font-weight:700;margin-right:6px;letter-spacing:.04em;font-size:12px;text-transform:uppercase}
@@ -138,6 +138,14 @@
  .v2 .v2-dec{grid-template-columns:1fr;gap:24px;padding:36px 0}.v2 .v2-dec:nth-child(even) .v2-dec__txt{order:0}
  .v2 .v2-dec__vis--lime{padding:20px}.v2 .v2-dec__h{font-size:26px}
 }
+
+/* type scale, one set of sizes for the whole page: title 22 / body 17 / label 13 */
+.v2 .v2-dec__h,.v2 .v2-tile h4,.v2 .v2-col h3,.v2 .v2-jr__row h4,.v2 .v2-fix__row h3{font-size:22px;line-height:1.3;letter-spacing:-.3px;font-weight:700;margin:0 0 10px}
+.v2 .v2-sub,.v2 .v2-dec__p,.v2 .v2-tile p,.v2 .v2-jr__row p:not(.v2-jr__n),.v2 .v2-col li,.v2 .v2-note,.v2 .v2-fix__row p{font-size:17px;line-height:1.6}
+.v2 .v2-lead{font-size:22px}
+.v2 .v2-quote{font-size:21px;line-height:1.45;font-weight:600;letter-spacing:-.2px}
+.v2 .v2-h3{font-size:28px;line-height:1.25}
+@media (max-width:768px){.v2 .v2-dec__h,.v2 .v2-tile h4,.v2 .v2-col h3,.v2 .v2-jr__row h4,.v2 .v2-fix__row h3{font-size:20px}.v2 .v2-sub,.v2 .v2-dec__p,.v2 .v2-tile p,.v2 .v2-jr__row p:not(.v2-jr__n),.v2 .v2-col li,.v2 .v2-note,.v2 .v2-fix__row p{font-size:16px}.v2 .v2-lead{font-size:19px}.v2 .v2-quote{font-size:18px}.v2 .v2-h3{font-size:22px}}
 </style>
 </head>
 <body class="iykyk-page v2">
@@ -170,7 +178,7 @@
       <div class="cs-hero__tags"><span class="tag tag--primary">Product Design</span><span class="tag">AI</span><span class="tag">Chrome Extension</span></div>
       <h1 class="cs-hero__title">IYKYK</h1>
       <p class="v2-lead">I understand every word and still don't get the joke.</p>
-      <p class="v2-sub">A personal project for two problems I live with as a foreigner: cultural context I miss, and not knowing when to use AI.</p>
+      <p class="v2-sub">A personal project for two problems I live with as a foreigner living in the US: the sports, politics, and jokes everyone around me gets, and not knowing when to use AI.</p>
       <div class="v2-stage">
         <video autoplay muted loop playsinline preload="auto" poster="../../assets/videos/iykyk/demo-own-poster.webp" aria-label="IYKYK underlining phrases in an Instagram comment and opening cards that explain them">
           <source src="../../assets/videos/iykyk/demo-own.webm" type="video/webm">
@@ -198,11 +206,11 @@
       <p class="v2-eyebrow">Problem</p>
       <h2 class="v2-h2">The problem isn't English. It's context I can't search for.</h2>
       <p class="v2-sub">The jokes sit on memes, old TV shows, sports and celebrities that people raised in the U.S. just know. You can't search for something you don't know you're missing. I could ask ChatGPT, but by the time I copy the comment, switch apps and type a question, I've already scrolled past.</p>
-      <blockquote class="v2-quote">"Rory and..Logan?" "Rory and Logan!" "Rory and NOT LOGAN?" EXACTLY THE ROLLERCOASTER I WILL NOT GET OVER.</blockquote>
-      <p class="v2-cap">A comment on a Gilmore Girls reel. I understood only the last sentence.</p>
+      <blockquote class="v2-quote">"im a 43 year old manchild that lives in a Connecticut town nothing like stars hollow but I made a meme for Gilmore girls fans that know ppl who eat lunch if your interested also im the modern day Luke surpriseeeee"</blockquote>
+      <p class="v2-cap">A real comment on a Gilmore Girls reel on Instagram. I know every word. I still don't know what "Stars Hollow" or "modern day Luke" means.</p>
       <div class="v2-ba">
-        <figure><img src="../../assets/images/iykyk/r-before.webp" alt="Instagram comments on a Gilmore Girls reel, with no marks" loading="lazy"><figcaption>What I see</figcaption></figure>
-        <figure><img src="../../assets/images/iykyk/r-after.webp" alt="The same comments with lime marks on the phrases a reader raised outside the U.S. would miss" loading="lazy"><figcaption>With IYKYK</figcaption></figure>
+        <figure><img src="../../assets/images/iykyk/r-before-real.webp" alt="Instagram comments on a Gilmore Girls reel, with no marks" loading="lazy"><figcaption>What I see</figcaption></figure>
+        <figure><img src="../../assets/images/iykyk/r-after-real.webp" alt="The same comments with lime marks on the phrases a reader raised outside the U.S. would miss" loading="lazy"><figcaption>With IYKYK</figcaption></figure>
       </div>
     </section>
 
@@ -212,7 +220,7 @@
       <div class="v2-comps">
         <div class="v2-comp">
           <div class="v2-comp__txt"><p class="v2-dec__n">01 · THE MARK</p><h3 class="v2-dec__h">One underline, on the phrase the joke hangs on</h3><p class="v2-dec__p">The comment stays as it is, and a small lime mark sits on the one phrase I would miss. I still read the sentence myself, which a translation or an overlay would take away. I cap it at one or two a comment. If everything is underlined, nobody trusts the mark.</p></div>
-          <div class="v2-comp__vis"><img src="../../assets/images/iykyk/c-mark.webp" alt="A real Instagram comment with one lime underline on the phrase modern day Luke" loading="lazy"></div>
+          <div class="v2-comp__vis"><img src="../../assets/images/iykyk/c-mark-real.webp" alt="A real Instagram comment with one lime underline on the phrase modern day Luke" loading="lazy"></div>
         </div>
         <div class="v2-comp">
           <div class="v2-comp__txt"><p class="v2-dec__n">02 · THE CARD</p><h3 class="v2-dec__h">A card that answers one question</h3><p class="v2-dec__p">A tag says what kind of question it answers. Then the phrase, a short answer, and "Where it comes from" behind More. I explain the reference, not the words, because the words were never the problem. When the AI isn't sure, the card says Needs checking, since a confident wrong answer teaches the wrong thing.</p></div>
@@ -220,7 +228,7 @@
         </div>
         <div class="v2-comp">
           <div class="v2-comp__txt"><p class="v2-dec__n">03 · ASK IYKYK</p><h3 class="v2-dec__h">When the AI misses, I take over</h3><p class="v2-dec__p">Select any English words in a comment and a small lime sticker appears next to them. Press it and you get the same kind of card. My test says the AI finds about 73% of the phrases I didn't get, so about a quarter slips through. Only the reader knows what they didn't get, so the miss became a button instead of something to hide. The first time, a tip says "Missed one? Highlight it."</p></div>
-          <div class="v2-comp__vis"><img src="../../assets/images/iykyk/c-ask.webp" alt="The word manchild selected in a comment with the Ask IYKYK sticker next to it" loading="lazy"></div>
+          <div class="v2-comp__vis"><img src="../../assets/images/iykyk/c-ask-real.webp" alt="The word manchild selected in a comment with the Ask IYKYK sticker next to it" loading="lazy"></div>
         </div>
         <div class="v2-comp">
           <div class="v2-comp__txt"><p class="v2-dec__n">04 · THREE ANSWERS</p><h3 class="v2-dec__h">Got it, I knew this, Still confused</h3><p class="v2-dec__p">Got it saves the phrase to Now you know. I knew this hides it from now on, and a button decides that, not a guess. Still confused tells the product the explanation didn't work, and the card answers "Noted. I'll do better on this one." That way it gets quieter the more I use it.</p></div>
