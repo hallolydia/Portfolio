@@ -1,0 +1,121 @@
+/* IYKYK case study: hero and overview follow the same grid as the other case studies. */
+.iykyk-page .cs-hero {
+  padding: 64px 0 80px;
+}
+
+/* Same top spacing rules as the other case studies (see cs-nav.css) */
+@media (min-width: 769px) and (max-width: 1399px) {
+  .iykyk-page .cs-hero { padding-top: 76px; }
+}
+@media (min-width: 1400px) and (max-width: 1679px) {
+  .iykyk-page .cs-hero { padding-top: calc(64px / 0.875); }
+}
+
+/* Opened inside the portfolio dialog (?modal=1): no Back bar, no footer, room for the close button */
+html.is-modal .cs-side,
+html.is-modal .footer { display: none !important; }
+html.is-modal .iykyk-page .cs-hero { padding-top: 72px; }
+html.is-modal .iykyk-page .cs-body { padding-bottom: 80px; }
+
+.iykyk-page .cs-hero__inner {
+  max-width: 1360px;
+  padding: 0 40px;
+}
+
+.iykyk-page .cs-hero__tags {
+  margin-bottom: 16px;
+}
+
+.iykyk-page .cs-hero__tags .tag {
+  padding: 1px 9px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+  letter-spacing: -0.28px;
+}
+
+.iykyk-page .cs-hero__title {
+  max-width: 1200px;
+  margin-bottom: 28px;
+  font-size: 36px;
+  line-height: 50.4px;
+  letter-spacing: -0.36px;
+}
+
+.iykyk-page .cs-hero__summary {
+  max-width: 1200px;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 25.2px;
+  color: var(--color-text);
+}
+
+.iykyk-page .cs-cover-wrap {
+  margin: 60px 0 0;
+}
+
+.iykyk-page .cs-cover {
+  aspect-ratio: 1280 / 520;
+  border-radius: 20px;
+}
+
+.iykyk-page .cs-overview {
+  padding: 40px 0 100px;
+}
+
+.iykyk-page .cs-overview__col {
+  width: 230px;
+  align-items: center;
+}
+
+.iykyk-page .cs-overview__col:first-child {
+  align-items: flex-start;
+}
+
+/* Body uses the same 1360px frame as the hero (content width 1280px) */
+.iykyk-page .cs-body {
+  max-width: 1360px;
+  padding: 0 40px 120px;
+}
+
+/* Three extension panels side by side */
+.iykyk-panels {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.iykyk-panels img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+@media (max-width: 1280px) {
+  .iykyk-page .cs-overview__box {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+  }
+  .iykyk-page .cs-overview__divider { display: none; }
+  .iykyk-page .cs-overview__col { width: auto; align-items: flex-start; }
+}
+
+@media (max-width: 768px) {
+  .iykyk-page .cs-hero__inner { padding: 0 20px; }
+  .iykyk-page .cs-body { padding: 0 20px 80px; }
+  .iykyk-page .cs-cover-wrap { padding: 0; }
+  .iykyk-page .cs-overview__box { grid-template-columns: 1fr; }
+  .iykyk-page .cs-overview__item { white-space: normal; }
+
+  /* Phone type scale */
+  .iykyk-page .cs-hero__title { font-size: 28px; line-height: 1.3; }
+  .iykyk-page .cs-hero__summary { font-size: 16px; line-height: 1.5; }
+  .iykyk-page .cs-cover { border-radius: 16px; }
+
+  .iykyk-panels { grid-template-columns: 1fr; gap: 16px; }
+  .iykyk-page .cs-stats { grid-template-columns: 1fr; }
+}

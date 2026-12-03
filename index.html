@@ -3,7 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lydia Oh — Designer</title>
+  <title>Lydia Oh — Product Designer</title>
+  <meta name="description" content="Lydia Oh is a product designer who uses AI to take products from design to launch. 5+ years across AI, crypto, and enterprise. HCI master's student at UT Austin." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Lydia Oh — Product Designer" />
+  <meta property="og:description" content="I use AI to take products from design to launch, balancing user needs and business goals." />
+  <meta property="og:image" content="https://lydia-oh.com/assets/images/og-home.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/favicon.ico?v=2" sizes="32x32">
   <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
@@ -38,7 +46,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="play/motion-cards.css?v=8" />
+  <link rel="stylesheet" href="play/motion-cards.css?v=15" />
+  <link rel="stylesheet" href="play/case-modal.css?v=1" />
   <link rel="stylesheet" href="home-thumbs.css?v=6">
 </head>
 <body>
@@ -224,7 +233,7 @@
           <a href="work/sk/" class="work-card__link">
             <div class="work-card__media">
               <div class="work-card__thumb">
-                <img src="/assets/images/thumb-work-sk-hmi.webp" alt="SK on HMI 교육 시뮬레이션 썸네일" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" loading="lazy" decoding="async">
+                <img src="/assets/images/thumb-work-sk-hmi.webp" alt="SK on HMI factory training simulator thumbnail" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" loading="lazy" decoding="async">
               </div>
             </div>
             <div class="work-card__content">
@@ -243,7 +252,7 @@
           <a href="work/spot/" class="work-card__link">
             <div class="work-card__media">
               <div class="work-card__thumb">
-                <img src="/assets/images/thumb-work-spot.webp" alt="SPOT 야구장 좌석뷰 공유 앱 썸네일" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" loading="lazy" decoding="async">
+                <img src="/assets/images/thumb-work-spot.webp" alt="SPOT baseball seat view sharing app thumbnail" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" loading="lazy" decoding="async">
               </div>
             </div>
             <div class="work-card__content">
@@ -262,7 +271,7 @@
           <a href="work/security-collab/" class="work-card__link">
             <div class="work-card__media">
               <div class="work-card__thumb">
-                <img src="/assets/images/thumb-work-inss-disabled.webp" alt="INSS 다기관 협업 스케줄링 서비스 썸네일" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" loading="lazy" decoding="async">
+                <img src="/assets/images/thumb-work-inss-disabled.webp" alt="INSS multi-agency scheduling service thumbnail" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;" loading="lazy" decoding="async">
               </div>
             </div>
             <div class="work-card__content">
@@ -293,6 +302,17 @@
         <a class="more-btn" href="play/" aria-describedby="more-projects-title">View All<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="13 6 19 12 13 18"/></svg></a>
       </div>
       <div class="motion-grid">
+        <a href="work/iykyk/" class="lab-item lab-item--motion lab-item--iykyk" data-case-modal="IYKYK case study">
+          <div class="lab-item__thumb">
+            <video class="lab-item__video" muted loop playsinline preload="none" poster="assets/videos/play/iykyk-v13.webp" width="1014" height="640" aria-label="IYKYK underlining a phrase in a comment and opening a card that explains it">
+              <source src="assets/videos/play/iykyk-v13.webm" type="video/webm">
+            </video>
+          </div>
+          <div class="lab-item__info">
+            <span class="tag">AI Product</span>
+            <p class="lab-item__title">IYKYK (If You Know You Know) <span class="lab-item__arrow"><svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M9.33333 8C8.59695 8 8 8.59695 8 9.33333C8 10.0697 8.59695 10.6667 9.33333 10.6667H19.4477L8.39052 21.7239C7.86983 22.2446 7.86983 23.0888 8.39052 23.6095C8.91122 24.1302 9.75544 24.1302 10.2761 23.6095L21.3333 12.5523V22.6667C21.3333 23.403 21.9303 24 22.6667 24C23.403 24 24 23.403 24 22.6667V9.33333C24 8.59695 23.403 8 22.6667 8H9.33333Z" fill="currentColor"/></svg></span></p>
+          </div>
+        </a>
         <a href="https://www.behance.net/gallery/79114687/Little-Detective" class="lab-item lab-item--motion lab-item--detective" target="_blank" rel="noopener">
           <div class="lab-item__thumb">
             <video class="lab-item__video" muted loop playsinline preload="none" poster="assets/videos/play/little-detective-v2.webp" width="1014" height="640" aria-label="Little Detective">
@@ -314,17 +334,6 @@
           <div class="lab-item__info">
             <span class="tag">Brand Video</span>
             <p class="lab-item__title">Adobe Creative Cloud <span class="lab-item__arrow"><svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M9.33333 8C8.59695 8 8 8.59695 8 9.33333C8 10.0697 8.59695 10.6667 9.33333 10.6667H19.4477L8.39052 21.7239C7.86983 22.2446 7.86983 23.0888 8.39052 23.6095C8.91122 24.1302 9.75544 24.1302 10.2761 23.6095L21.3333 12.5523V22.6667C21.3333 23.403 21.9303 24 22.6667 24C23.403 24 24 23.403 24 22.6667V9.33333C24 8.59695 23.403 8 22.6667 8H9.33333Z" fill="currentColor"/></svg></span></p>
-          </div>
-        </a>
-        <a href="https://www.behance.net/gallery/83513157/Food-Festival" class="lab-item lab-item--motion lab-item--food" target="_blank" rel="noopener">
-          <div class="lab-item__thumb">
-            <video class="lab-item__video" muted loop playsinline preload="none" poster="assets/videos/play/food-festival-v2.webp" width="1014" height="640" aria-label="Food Festival">
-              <source src="assets/videos/play/food-festival-v2.webm" type="video/webm">
-            </video>
-          </div>
-          <div class="lab-item__info">
-            <span class="tag">Concept Video</span>
-            <p class="lab-item__title">Food Festival <span class="lab-item__arrow"><svg width="22" height="22" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M9.33333 8C8.59695 8 8 8.59695 8 9.33333C8 10.0697 8.59695 10.6667 9.33333 10.6667H19.4477L8.39052 21.7239C7.86983 22.2446 7.86983 23.0888 8.39052 23.6095C8.91122 24.1302 9.75544 24.1302 10.2761 23.6095L21.3333 12.5523V22.6667C21.3333 23.403 21.9303 24 22.6667 24C23.403 24 24 23.403 24 22.6667V9.33333C24 8.59695 23.403 8 22.6667 8H9.33333Z" fill="currentColor"/></svg></span></p>
           </div>
         </a>
       </div>
@@ -393,7 +402,7 @@
           <div class="strength-item__body">
             <div class="strength-item__body-inner">
               <hr class="strength-item__divider">
-              <p class="strength-item__body-text">I designed and scaled an <strong>AI-native workflow across the organization</strong>. <br>By introducing vibe coding between designers and developers, <br>I <strong>reduced project delivery time from 1 month to 5 days</strong>. I later created a framework to expand this approach <br>across cross-functional teams and drive the adoption of AI-native ways of working.</p>
+              <p class="strength-item__body-text">I designed and scaled an <strong>AI-native workflow across the organization</strong>. <br>By introducing AI-assisted coding between designers and developers, <br>I <strong>reduced project delivery time from 1 month to 5 days</strong>. I later created a framework to expand this approach <br>across cross-functional teams and drive the adoption of AI-native ways of working.</p>
               <img class="strength-item__body-img" src="assets/images/strength/strength-3.webp" width="1380" height="1080" alt="" loading="lazy" decoding="async">
             </div>
           </div>
@@ -439,6 +448,7 @@
 
   <script src="script.js"></script>
   <script src="play/motion-cards.js"></script>
+  <script src="play/case-modal.js"></script>
 <script src="home-thumbs.js?v=10"></script>
 </body>
 </html>
