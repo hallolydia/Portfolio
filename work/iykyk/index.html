@@ -117,8 +117,8 @@
 .v2 .v2-ba img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06)}
 .v2 .v2-ba figcaption{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--color-muted);margin-top:14px}
 .v2 .v2-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 28px;margin-top:28px}
-.v2 .v2-tile__vis{margin-bottom:28px;background:#F4F4F4;border-radius:22px;padding:28px 28px 0;height:430px;overflow:hidden;display:flex;justify-content:center;align-items:flex-start}
-.v2 .v2-tile__vis img{display:block;width:100%;max-width:440px;height:auto;border-radius:14px 14px 0 0;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.07)}
+.v2 .v2-tile__vis{margin-bottom:28px;background:#F4F4F4;border-radius:22px;padding:28px;height:560px;overflow:hidden;display:flex;justify-content:center;align-items:center}
+.v2 .v2-tile__vis img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.07)}
 .v2 .v2-tile h4{font-size:22px;line-height:1.3;letter-spacing:-.4px;margin:22px 0 8px;font-weight:700}
 .v2 .v2-tile p{font-size:16px;line-height:1.55;color:var(--color-muted);margin:0;max-width:520px}
 .v2 .v2-fix__row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,4fr);gap:32px;padding:32px 0;border-top:1.5px solid var(--color-border)}
@@ -126,7 +126,7 @@
 .v2 .v2-fix__row p{font-size:16px;line-height:1.55;color:var(--color-muted);margin:0}
 .v2 .v2-fix__row p.v2-fix__k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#2B3300;background:#EEF9C6;border-radius:99px;padding:3px 10px;margin:0 0 10px}
 .v2 .v2-fix__row p.v2-fix__k--open{background:#FFF4D6;color:#7a5600}
-@media (max-width:1000px){.v2 .v2-tiles{grid-template-columns:1fr}.v2 .v2-tile__vis{height:380px}.v2 .v2-fix__row{grid-template-columns:1fr;gap:12px}.v2 .v2-ba{gap:12px}}
+@media (max-width:1000px){.v2 .v2-tiles{grid-template-columns:1fr}.v2 .v2-tile__vis{height:520px}.v2 .v2-fix__row{grid-template-columns:1fr;gap:12px}.v2 .v2-ba{gap:12px}}
 @media (max-width:1280px){.v2 .v2-dec{gap:36px}.v2 .v2-stat b{font-size:64px}}
 @media (max-width:768px){
  .v2 .cs-hero__inner,.v2 .v2-wrap{padding:0 20px}
@@ -237,10 +237,10 @@
       </div>
       <h3 class="v2-h3">The details that make it for someone raised outside the US</h3>
       <div class="v2-tiles">
-        <div class="v2-tile"><div class="v2-tile__vis"><img src="../../assets/images/iykyk/r-country.webp" alt="The first screen asking Where did you grow up, with country chips" loading="lazy"></div><h4>It asks where I grew up first</h4><p>What is obvious to people raised in the US depends on where you grew up, not on your English. So the first screen asks, up to three places, and every card is written for that reader. It stays in this browser, and I can change it any time.</p></div>
-        <div class="v2-tile"><div class="v2-tile__vis"><img src="../../assets/images/iykyk/r-lang.webp" alt="The panel set to explain for someone raised in Korea, with the English and Korean toggle and a card in Korean" loading="lazy"></div><h4>It explains in the language I think in</h4><p>A toggle at the top of the panel switches the cards between English and Korean, and says "Translating to Korean…" while it works. The reference stays American. Only the language I read it in changes.</p></div>
-        <div class="v2-tile"><div class="v2-tile__vis"><img src="../../assets/images/iykyk/r-check.webp" alt="A card with an amber Needs checking tag and a decoded emoji gesture" loading="lazy"></div><h4>Some of the culture is a gesture, not a word</h4><p>Cards decode emoji too. Here the 👌 is a happy "perfect" gesture about the Rory and Logan pairing. When the AI is less sure, the amber Needs checking tag says so.</p></div>
-        <div class="v2-tile"><div class="v2-tile__vis"><img src="../../assets/images/iykyk/r-now.webp" alt="The Now you know list with saved explanations, a source link and a Remove button" loading="lazy"></div><h4>A list of what I learned, with the source</h4><p>Everything I pressed Got it on lands here, with a link to the source and a Remove button. It is where the product shows me what it taught me.</p></div>
+        <div class="v2-tile"><div class="v2-tile__vis"><img src="../../assets/images/iykyk/r-country-real.webp" alt="The first screen asking Where did you grow up, with country chips" loading="lazy"></div><h4>It asks where I grew up first</h4><p>What is obvious to people raised in the US depends on where you grew up, not on your English. So the first screen asks, up to three places, and every card is written for that reader. It stays in this browser, and I can change it any time.</p></div>
+        <div class="v2-tile"><div class="v2-tile__vis"><img src="../../assets/images/iykyk/r-lang-real.webp" alt="The panel set to explain for someone raised in Korea, with the English and Korean toggle and a card in Korean" loading="lazy"></div><h4>It explains in the language I think in</h4><p>A toggle at the top of the panel switches the cards between English and Korean, and says "Translating to Korean…" while it works. The reference stays American. Only the language I read it in changes.</p></div>
+        <div class="v2-tile"><div class="v2-tile__vis"><img src="../../assets/images/iykyk/r-check-real.webp" alt="A card with an amber Needs checking tag and a decoded emoji gesture" loading="lazy"></div><h4>Some of the culture is a gesture, not a word</h4><p>Cards decode emoji too. Here the 👌 is a happy "perfect" gesture about the Rory and Logan pairing. When the AI is less sure, the amber Needs checking tag says so.</p></div>
+        <div class="v2-tile"><div class="v2-tile__vis"><img src="../../assets/images/iykyk/r-now-real.webp" alt="The Now you know list with saved explanations, a source link and a Remove button" loading="lazy"></div><h4>A list of what I learned, with the source</h4><p>Everything I pressed Got it on lands here, with a link to the source and a Remove button. It is where the product shows me what it taught me.</p></div>
       </div>
     </section>
 
