@@ -398,6 +398,25 @@
   body > .cs-body { zoom: 0.875; }
 }
 
+/* Overview on desktop: no vertical dividers; columns size to their text and the gaps between them are equal.
+   body prefix and :nth-child(n) outrank each page's own overview rules, which load after this file. */
+@media (min-width: 1025px) {
+  body :is(.mc-overview__box, .mg-overview__box, .sk-overview__box, .sp-overview__box, .cs-overview__box) {
+    display: flex;
+    justify-content: space-between;
+    column-gap: 48px;
+    height: auto;
+  }
+  body :is(.mc-overview__divider, .mg-overview__divider, .sk-overview__divider, .sp-overview__divider, .cs-overview__divider) {
+    display: none;
+  }
+  body :is(.mc-overview__col, .mg-overview__col, .sk-overview__col, .sp-overview__col, .cs-overview__col):nth-child(n) {
+    width: auto;
+    flex: none;
+    align-items: flex-start;
+  }
+}
+
 /* Phone: overview as a 2-column grid, label above a left-aligned value; lists (What I did) span both columns.
    body prefix outranks each page's own overview rules, which load after this file. */
 @media (max-width: 768px) {
