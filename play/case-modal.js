@@ -25,6 +25,9 @@
     closeBtn = modal.querySelector('.case-modal__close');
     modal.querySelector('.case-modal__dim').addEventListener('click', close);
     closeBtn.addEventListener('click', close);
+    // This page's cursor hides only while the pointer is over the page inside the dialog (that page draws its own)
+    frame.addEventListener('mouseenter', function () { document.documentElement.classList.add('case-modal-in-frame'); });
+    frame.addEventListener('mouseleave', function () { document.documentElement.classList.remove('case-modal-in-frame'); });
   }
 
   function open(link) {
@@ -56,6 +59,7 @@
     if (!modal || !modal.classList.contains('is-open')) return;
     modal.classList.remove('is-open');
     document.documentElement.classList.remove('case-modal-open');
+    document.documentElement.classList.remove('case-modal-in-frame');
     inerted.forEach(function (el) { el.inert = false; });
     inerted = [];
     document.documentElement.style.overflow = '';
