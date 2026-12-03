@@ -46,6 +46,8 @@
   <style>
 /* IYKYK v2 draft: screens first, short copy */
 .v2 .cs-hero{padding:64px 0 0}
+/* the shared 87.5% zoom shrinks only the hero; keep it the same scale as the body so both start at the same left edge */
+@media (min-width:769px) and (max-width:1679px){body > section.cs-hero{zoom:1}}
 .v2 .cs-hero__inner,.v2 .v2-wrap{max-width:1360px;padding:0 40px;margin:0 auto}
 .v2 .cs-hero__title{font-size:56px;line-height:1.05;letter-spacing:-1.6px;margin:0 0 16px;max-width:none}
 .v2 .v2-lead{font-size:22px;line-height:1.45;letter-spacing:-.3px;color:var(--color-text);max-width:760px;margin:0 0 6px;font-weight:600}
@@ -123,7 +125,7 @@
 .v2 .v2-tile__vis img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.07)}
 .v2 .v2-tile h4{font-size:22px;line-height:1.3;letter-spacing:-.4px;margin:22px 0 8px;font-weight:700}
 .v2 .v2-tile p{font-size:16px;line-height:1.55;color:var(--color-muted);margin:0;max-width:520px}
-.v2 .v2-fix__row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,4fr);gap:32px;padding:32px 0;border-top:1.5px solid var(--color-border)}
+.v2 .v2-fix__row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px;padding:32px 0;border-top:1.5px solid var(--color-border)}
 .v2 .v2-fix__row h3{font-size:22px;line-height:1.3;letter-spacing:-.4px;margin:0;font-weight:700}
 .v2 .v2-fix__row p{font-size:16px;line-height:1.55;color:var(--color-muted);margin:0}
 .v2 .v2-fix__row p.v2-fix__k{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#2B3300;background:#EEF9C6;border-radius:99px;padding:3px 10px;margin:0 0 10px}
@@ -200,21 +202,21 @@
     <section class="v2-sec">
       <p class="v2-eyebrow">Context</p>
       <h2 class="v2-h2">When should I ask AI, and when should I just read?</h2>
-      <p class="v2-sub">I moved from Seoul and read English comments every day. Two problems kept showing up. I miss the culture the jokes sit on, and I never knew at which moment AI is worth the effort.</p>
-      <p class="v2-sub" style="margin-top:14px">AI makes adding a feature too easy. So the design work was deciding what IYKYK does not do, and where AI stays out.</p>
+      <p class="v2-sub">I moved from Seoul and read English comments every day. I miss the culture the jokes sit on, and I never knew when AI is worth the effort.</p>
+      <p class="v2-sub" style="margin-top:14px">AI makes adding a feature too easy, so the design work was deciding what IYKYK does not do.</p>
     </section>
 
     <section class="v2-sec">
       <p class="v2-eyebrow">Problem</p>
       <h2 class="v2-h2">The problem isn't English. It's context I can't search for.</h2>
-      <p class="v2-sub">The jokes sit on memes, old TV shows, sports and celebrities that people raised in the U.S. just know. You can't search for something you don't know you're missing. I could ask ChatGPT, but by the time I copy the comment, switch apps and type a question, I've already scrolled past.</p>
+      <p class="v2-sub">Jokes sit on memes, old TV shows and sports that people raised in the U.S. just know. You can't search for what you don't know you're missing, and by the time I copy a comment and ask ChatGPT, I've scrolled past.</p>
       <blockquote class="v2-quote">"im a 43 year old manchild that lives in a Connecticut town nothing like stars hollow but I made a meme for Gilmore girls fans that know ppl who eat lunch if your interested also im the modern day Luke surpriseeeee"</blockquote>
       <p class="v2-cap">A real comment on a Gilmore Girls reel on Instagram. I know every word. I still don't know what "Stars Hollow" or "modern day Luke" means.</p>
       <div class="v2-ba">
         <figure><img src="../../assets/images/iykyk/r-before-real.webp" alt="Instagram comments on a Gilmore Girls reel, with no marks" loading="lazy"><figcaption>What I see</figcaption></figure>
         <figure><img src="../../assets/images/iykyk/r-after-real.webp" alt="The same comments with lime marks on the phrases a reader raised outside the U.S. would miss" loading="lazy"><figcaption>With IYKYK</figcaption></figure>
       </div>
-      <p class="v2-cap" style="margin:20px 0 0;max-width:860px">Lime means the AI is confident about a phrase. Amber with a dashed underline is a marker I chose to show when I judge the AI's accuracy to be low. Those cards carry a "Needs checking" tag, so I know to double check them.</p>
+      <p class="v2-cap" style="margin:20px 0 0;max-width:860px">Lime means the AI is confident about a phrase. Amber with a dashed underline marks phrases where I judge its accuracy to be low, and those cards say "Needs checking."</p>
     </section>
 
     <section class="v2-sec">
@@ -222,28 +224,26 @@
       <h2 class="v2-h2">Four pieces, and the reason each one exists.</h2>
       <div class="v2-comps">
         <div class="v2-comp">
-          <div class="v2-comp__txt"><p class="v2-dec__n">01 · THE MARK</p><h3 class="v2-dec__h">One underline, on the phrase the joke hangs on</h3><p class="v2-dec__p">The comment stays as it is, and a small lime mark sits on the one phrase I would miss. I still read the sentence myself, which a translation or an overlay would take away. I cap it at one or two a comment. If everything is underlined, nobody trusts the mark.</p></div>
+          <div class="v2-comp__txt"><p class="v2-dec__n">01 · THE MARK</p><h3 class="v2-dec__h">One underline, on the phrase the joke hangs on</h3><p class="v2-dec__p">The comment stays as it is, and a small lime mark sits on the one phrase I would miss. I still read the sentence myself. I cap it at one or two a comment, because if everything is underlined, nobody trusts the mark.</p></div>
           <div class="v2-comp__vis"><img src="../../assets/images/iykyk/c-mark-real.webp" alt="A real Instagram comment with one lime underline on the phrase modern day Luke" loading="lazy"></div>
         </div>
         <div class="v2-comp">
-          <div class="v2-comp__txt"><p class="v2-dec__n">02 · THE CARD</p><h3 class="v2-dec__h">A card that answers one question</h3><p class="v2-dec__p">A tag says what kind of question it answers. Then the phrase, a short answer, and "Where it comes from" behind More. I explain the reference, not the words, because the words were never the problem. When the AI isn't sure, the card says Needs checking, since a confident wrong answer teaches the wrong thing.</p></div>
+          <div class="v2-comp__txt"><p class="v2-dec__n">02 · THE CARD</p><h3 class="v2-dec__h">A card that answers one question</h3><p class="v2-dec__p">A tag says what kind of question it answers, then the phrase and a short answer, with "Where it comes from" behind More. I explain the reference, not the words. When the AI isn't sure, it says so, since a confident wrong answer teaches the wrong thing.</p></div>
           <div class="v2-comp__vis v2-comp__vis--pair"><img src="../../assets/images/iykyk/c-card-real.webp" alt="An IYKYK card explaining the Dean comment, with Got it and I knew this buttons" loading="lazy"><img src="../../assets/images/iykyk/c-card-more-real.webp" alt="The same card opened to show where the reference comes from" loading="lazy"></div>
         </div>
         <div class="v2-comp">
-          <div class="v2-comp__txt"><p class="v2-dec__n">03 · ASK IYKYK</p><h3 class="v2-dec__h">When the AI misses, I take over</h3><p class="v2-dec__p">Select any English words in a comment and a small lime sticker appears next to them. Press it and you get the same kind of card. My test says the AI finds about 73% of the phrases I didn't get, so about a quarter slips through. Only the reader knows what they didn't get, so the miss became a button instead of something to hide. The first time, a tip says "Missed one? Highlight it."</p></div>
+          <div class="v2-comp__txt"><p class="v2-dec__n">03 · ASK IYKYK</p><h3 class="v2-dec__h">When the AI misses, I take over</h3><p class="v2-dec__p">Select any English words in a comment and a small lime sticker appears. Press it and you get the same kind of card. My test says the AI finds about 73% of the phrases I didn't get, so about a quarter slips through. Only the reader knows what they missed, so the miss became a button instead of something to hide.</p></div>
           <div class="v2-comp__vis"><img src="../../assets/images/iykyk/c-ask-real.webp" alt="The lime sticker that reads Missed one? Highlight it. in the IYKYK panel" loading="lazy"></div>
         </div>
         <div class="v2-comp">
-          <div class="v2-comp__txt"><p class="v2-dec__n">04 · THREE ANSWERS</p><h3 class="v2-dec__h">Got it, I knew this, Still confused</h3><p class="v2-dec__p">Got it saves the phrase to Now you know. I knew this hides it from now on, and a button decides that, not a guess. Still confused tells the product the explanation didn't work, and the card answers "Noted. I'll do better on this one." That way it gets quieter the more I use it.</p></div>
+          <div class="v2-comp__txt"><p class="v2-dec__n">04 · THREE ANSWERS</p><h3 class="v2-dec__h">Got it, I knew this, Still confused</h3><p class="v2-dec__p">Got it saves the phrase to Now you know. I knew this hides it from now on, and a button decides that, not a guess. Still confused tells the product the explanation didn't work, so it gets quieter the more I use it.</p></div>
           <div class="v2-comp__vis v2-comp__vis--pair"><video autoplay muted loop playsinline preload="auto" poster="../../assets/videos/iykyk/got-it-poster.webp" aria-label="Pressing Got it on a card: the card dims, says Added to Now you know with an Undo link, and a Now you know sticker pops up"><source src="../../assets/videos/iykyk/got-it.webm" type="video/webm"></video><img src="../../assets/images/iykyk/c-now-real.webp" alt="The Now you know list in the side panel" loading="lazy"></div>
         </div>
       </div>
       <h3 class="v2-h3">The details that make it for someone raised outside the US</h3>
       <div class="v2-tiles">
-        <div class="v2-tile"><div class="v2-tile__vis"><img src="../../assets/images/iykyk/r-country-real.webp" alt="The first screen asking Where did you grow up, with country chips" loading="lazy"></div><h4>It asks where I grew up first</h4><p>What is obvious to people raised in the US depends on where you grew up, not on your English. So the first screen asks, up to three places, and every card is written for that reader. It stays in this browser, and I can change it any time.</p></div>
-        <div class="v2-tile"><div class="v2-tile__vis"><img src="../../assets/images/iykyk/r-lang-real.webp" alt="The panel set to explain for someone raised in Korea, with the English and Korean toggle and a card in Korean" loading="lazy"></div><h4>It explains in the language I think in</h4><p>A toggle at the top of the panel switches the cards between English and Korean, and says "Translating to Korean…" while it works. The reference stays American. Only the language I read it in changes.</p></div>
-        <div class="v2-tile"><div class="v2-tile__vis"><img src="../../assets/images/iykyk/r-check-real.webp" alt="A card with an amber Needs checking tag and a decoded emoji gesture" loading="lazy"></div><h4>Some of the culture is a gesture, not a word</h4><p>Cards decode emoji too. Here the 👌 is a happy "perfect" gesture about the Rory and Logan pairing. When the AI is less sure, the amber Needs checking tag says so.</p></div>
-        <div class="v2-tile"><div class="v2-tile__vis"><img src="../../assets/images/iykyk/r-now-real.webp" alt="The Now you know list with saved explanations, a source link and a Remove button" loading="lazy"></div><h4>A list of what I learned, with the source</h4><p>Everything I pressed Got it on lands here, with a link to the source and a Remove button. It is where the product shows me what it taught me.</p></div>
+        <div class="v2-tile"><div class="v2-tile__vis"><img src="../../assets/images/iykyk/r-country-real.webp" alt="The first screen asking Where did you grow up, with country chips" loading="lazy"></div><h4>It asks where I grew up first</h4><p>What is obvious to people raised in the US depends on where you grew up, not on your English. So the first screen asks, and every card is written for that reader.</p></div>
+        <div class="v2-tile"><div class="v2-tile__vis"><img src="../../assets/images/iykyk/r-lang-real.webp" alt="The panel set to explain for someone raised in Korea, with the English and Korean toggle and a card in Korean" loading="lazy"></div><h4>It explains in the language I think in</h4><p>A toggle switches the cards between English and Korean. The reference stays American. Only the language I read it in changes.</p></div>
       </div>
     </section>
 
@@ -255,7 +255,7 @@
           <h3>Where AI did the work</h3>
           <ul>
             <li><b>Building the app.</b> Claude Code wrote it, I made the product calls.</li>
-            <li><b>Finding gaps and writing cards.</b> Sonnet reads a post. Haiku rewrites cards in Korean. Each job got the model it needs, and I measured before trading accuracy for speed.</li>
+            <li><b>Finding gaps and writing cards.</b> Sonnet reads a post. Haiku rewrites cards in Korean.</li>
             <li><b>Stress-testing.</b> I pushed the explanations until I found where they break.</li>
           </ul>
         </div>
@@ -264,18 +264,18 @@
           <ul>
             <li><b>What I already know.</b> A button decides. A guess would hide things I haven't learned.</li>
             <li><b>The test set.</b> I labeled it by hand, because AI should not grade AI.</li>
-            <li><b>What clues the product reads.</b> That came from my experiment, not a hunch.</li>
           </ul>
         </div>
       </div>
       <h3 class="v2-h3">How the thinking went</h3>
       <div class="v2-jr">
-        <div class="v2-jr__row"><p class="v2-jr__n">1</p><div><h4>Build the test before the prompt</h4><p>I can't ask an AI for 80% accuracy without a way to measure it. I labeled 27 comments by hand, and a script scores every prompt version against my labels.</p></div><div class="v2-jr__fig"><img src="../../assets/images/iykyk/d-test.webp" alt="Test set of 27 comments: 8 I did not get, 13 I half got, 5 easy, 1 grief comment to check tone" loading="lazy"></div></div>
-        <div class="v2-jr__row"><p class="v2-jr__n">2</p><div><h4>The AI underlined the wrong half of a joke</h4><p>On "Not the Christmas heist," it flagged "Not the" and skipped "Christmas heist." Both are real gaps, but the joke lives in one. <b>I decide the hinge</b>, in the test set and in the prompt.</p></div><div class="v2-jr__fig"><img src="../../assets/images/iykyk/d-hinge.webp" alt="The AI marked Not the, I decided the hinge is Christmas heist" loading="lazy"></div></div>
-        <div class="v2-jr__row"><p class="v2-jr__n">3</p><div><h4>It missed the punchline of a long comment</h4><p>It flagged "the doctor said it was a false alarm" and missed "Hallmark," the brand the whole joke depends on. <b>Prompt v2 added general rules</b>, like brand, channel and show names can be the hinge, without naming any test answer. That keeps the score honest.</p></div><div class="v2-jr__fig"><img src="../../assets/images/iykyk/d-hall.webp" alt="A long parody comment where the AI marked a plot detail and missed Hallmark" loading="lazy"></div></div>
+        <div class="v2-jr__row"><p class="v2-jr__n">1</p><div><h4>Build the test before the prompt</h4><p>I labeled 27 comments by hand and scored every prompt version against them.</p></div><div class="v2-jr__fig"><img src="../../assets/images/iykyk/d-test.webp" alt="Test set of 27 comments: 8 I did not get, 13 I half got, 5 easy, 1 grief comment to check tone" loading="lazy"></div></div>
+        <div class="v2-jr__row"><p class="v2-jr__n">2</p><div><h4>The AI underlined the wrong half of a joke</h4><p>On "Not the Christmas heist," it flagged "Not the" and skipped "Christmas heist." <b>I decide the hinge</b>, in the test set and in the prompt.</p></div><div class="v2-jr__fig"><img src="../../assets/images/iykyk/d-hinge.webp" alt="The AI marked Not the, I decided the hinge is Christmas heist" loading="lazy"></div></div>
+        <div class="v2-jr__row"><p class="v2-jr__n">3</p><div><h4>It missed the punchline of a long comment</h4><p>It flagged "the doctor said it was a false alarm" and missed "Hallmark," the brand the whole joke depends on. <b>Prompt v2 added general rules</b>, like brand and show names can be the hinge, without naming any test answer. That keeps the score honest.</p></div><div class="v2-jr__fig"><img src="../../assets/images/iykyk/d-hall.webp" alt="A long parody comment where the AI marked a plot detail and missed Hallmark" loading="lazy"></div></div>
         <div class="v2-jr__row"><p class="v2-jr__n">4</p><div><h4>A hunch that didn't hold up</h4><p>I added a one-line description of the scene. Right underlines fell from 82% to 74%. <b>I don't claim it helps.</b> The product still sends two video frames and the sound name because they're cheap, but I have no number for that yet.</p></div><div class="v2-jr__fig"><img src="../../assets/images/iykyk/d-scene.webp" alt="Bar chart: 82% right without a scene description, 74% with it" loading="lazy"></div></div>
-        <div class="v2-jr__row"><p class="v2-jr__n">5</p><div><h4>Faster was not better</h4><p>Medium effort took about 12 seconds a post. Low took 6 and missed the main joke. <b>I kept medium</b> and cut the felt wait: results are cached per post, and an honest "Still reading..." shows after 8 seconds.</p></div><div class="v2-jr__fig"><img src="../../assets/images/iykyk/d-speed.webp" alt="Low effort 6 seconds missed the joke, medium effort 12 seconds was kept" loading="lazy"></div></div>
+        <div class="v2-jr__row"><p class="v2-jr__n">5</p><div><h4>Faster was not better</h4><p>Medium effort took about 12 seconds a post. Low took 6 and missed the main joke. <b>I kept medium</b> and cut the felt wait with caching and an honest "Still reading..." after 8 seconds.</p></div><div class="v2-jr__fig"><img src="../../assets/images/iykyk/d-speed.webp" alt="Low effort 6 seconds missed the joke, medium effort 12 seconds was kept" loading="lazy"></div></div>
       </div>
+      <p class="v2-sub" style="margin-top:48px">AI is worth it when the missing piece is context I can't search for. When it's only words, I just read.</p>
     </section>
 
     <section class="v2-sec">
@@ -291,11 +291,11 @@
 
     <section class="v2-sec v2-end">
       <p class="v2-eyebrow">Where it stands</p>
-      <h2 class="v2-h2">What I fixed, and what is still open.</h2>
+      <h2 class="v2-h2">What is still open.</h2>
       <div class="v2-fix">
-        <div class="v2-fix__row"><h3>Accuracy: 77% against my 80% goal</h3><div><p class="v2-fix__k">Fixed</p><p>Prompt v2 added general rules, and I decide the hinge myself. For what the AI still misses, Ask IYKYK lets the reader take over.</p></div><div><p class="v2-fix__k v2-fix__k--open">Still open</p><p>The common misses are plain words like "manchild" and "bond investors", not references. Next: explain plain English words too.</p></div></div>
-        <div class="v2-fix__row"><h3>Jokes that live in the picture</h3><div><p class="v2-fix__k">Fixed</p><p>The product now sends two video frames and the sound name, because they cost little and sometimes carry the joke.</p></div><div><p class="v2-fix__k v2-fix__k--open">Still open</p><p>I have no number for that yet, and image memes are not read. Next: read image memes, then test it on the same 27 comments.</p></div></div>
-        <div class="v2-fix__row"><h3>What I learned just sits there</h3><div><p class="v2-fix__k">Fixed</p><p>Now you know keeps what I pressed Got it on, and I knew this stops showing it.</p></div><div><p class="v2-fix__k v2-fix__k--open">Still open</p><p>Nothing brings it back. Next: ask "remember this one?" a few days later, like a friend would.</p></div></div>
+        <div class="v2-fix__row"><h3>Accuracy: 77% against my 80% goal</h3><div><p class="v2-fix__k v2-fix__k--open">Still open</p><p>The common misses are plain words like "manchild" and "bond investors", not references. Next: explain plain English words too.</p></div></div>
+        <div class="v2-fix__row"><h3>Jokes that live in the picture</h3><div><p class="v2-fix__k v2-fix__k--open">Still open</p><p>I have no number for the video frames and sound name yet, and image memes are not read. Next: read image memes, then test it on the same 27 comments.</p></div></div>
+        <div class="v2-fix__row"><h3>What I learned just sits there</h3><div><p class="v2-fix__k v2-fix__k--open">Still open</p><p>Nothing brings it back. Next: ask "remember this one?" a few days later, like a friend would.</p></div></div>
       </div>
       <p class="v2-note">IYKYK reads only the words, never who wrote them. What I know stays in my browser, and there is no account.</p>
     </section>
