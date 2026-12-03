@@ -94,3 +94,6 @@ a.lab-item--motion:hover .lab-item__img { transform: scale(1.06); }
   .case-modal.is-open { transition: none; }
   .lab-item__img { transition: none; }
 }
+
+/* One cursor only: while the dialog is open the page inside it draws its own, so hide this page's */
+html.case-modal-open body > .cursor { opacity: 0 !important; }

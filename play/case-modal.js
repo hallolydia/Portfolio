@@ -48,12 +48,14 @@
     });
 
     modal.classList.add('is-open');
+    document.documentElement.classList.add('case-modal-open'); // the page inside the dialog draws its own cursor
     closeBtn.focus();
   }
 
   function close() {
     if (!modal || !modal.classList.contains('is-open')) return;
     modal.classList.remove('is-open');
+    document.documentElement.classList.remove('case-modal-open');
     inerted.forEach(function (el) { el.inert = false; });
     inerted = [];
     document.documentElement.style.overflow = '';
