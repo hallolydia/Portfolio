@@ -52,7 +52,7 @@ Portfolio/
 
 ## Locked copy
 
-- Hero: `I bring AI experiences to life through motion and interaction.`
+- Hero: `Hi, I'm Lydia, a product designer who brings AI experiences to life through motion and interaction.`
 - GNB CTA: `LinkedIn` (hover: `Let's Talk!`)
 
 ## 작업 지침
