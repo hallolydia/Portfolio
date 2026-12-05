@@ -1,0 +1,100 @@
+<svg width="80" height="80" viewBox="0 0 137 137" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- Shared 6s loop for the hero emoji. Motion lives inside the file; reduced-motion shows a still.
+     Relay order: person waves (0-38%), arm nods (33-54%), sun spins (52-79%).
+     Arm: squash and stretch like the others, but the joints tick and hold like a servo. -->
+<style>
+.body  { transform-origin: 68px 126px; animation: body 6s infinite; }
+.arm   { transform-origin: 41.6px 110.9px; animation: arm 6s infinite; }
+.hand  { transform-origin: 40.4px 41.8px; animation: nod 6s infinite; }
+.dot-a { transform-box: fill-box; transform-origin: center; animation: dota 6s infinite; }
+.dot-b { transform-box: fill-box; transform-origin: center; animation: dotb 6s infinite; }
+/* Servo ticks: wind up, hold, one big snap with spring overshoot, then two smaller ticks to settle.
+   Every tick pops the joint dot and presses the body; the lower link follows 0.9% later against the swing. */
+@keyframes body {
+  0% { transform: scale(1, 1); animation-timing-function: cubic-bezier(.3,0,.2,1); }
+  34% { transform: scale(1, 1); animation-timing-function: cubic-bezier(.3,0,.2,1); }
+  35.4% { transform: scale(1.04, 0.95); animation-timing-function: cubic-bezier(.3,0,.2,1); }
+  37.8% { transform: scale(1.04, 0.95); animation-timing-function: cubic-bezier(.3,0,.2,1); }
+  38.9% { transform: scale(0.96, 1.08); animation-timing-function: cubic-bezier(.3,0,.2,1); }
+  40.4% { transform: scale(1.02, 0.98); animation-timing-function: cubic-bezier(.3,0,.2,1); }
+  42.2% { transform: scale(0.99, 1.01); animation-timing-function: cubic-bezier(.3,0,.2,1); }
+  45% { transform: scale(1, 1); animation-timing-function: cubic-bezier(.3,0,.2,1); }
+  100% { transform: scale(1, 1); animation-timing-function: cubic-bezier(.3,0,.2,1); }
+}
+@keyframes nod {
+  0% { transform: rotate(0deg); animation-timing-function: cubic-bezier(.2,1.5,.4,1); }
+  35.4% { transform: rotate(0deg); animation-timing-function: cubic-bezier(.2,1.5,.4,1); }
+  36.2% { transform: rotate(-15deg); animation-timing-function: ease-in-out; }
+  37.8% { transform: rotate(-15deg); animation-timing-function: cubic-bezier(.2,1.5,.4,1); }
+  38.8% { transform: rotate(30deg); animation-timing-function: ease-in-out; }
+  40.4% { transform: rotate(30deg); animation-timing-function: cubic-bezier(.2,1.5,.4,1); }
+  41.1% { transform: rotate(15deg); animation-timing-function: ease-in-out; }
+  42.6% { transform: rotate(15deg); animation-timing-function: cubic-bezier(.2,1.5,.4,1); }
+  43.4% { transform: rotate(6deg); animation-timing-function: ease-in-out; }
+  47% { transform: rotate(0deg); animation-timing-function: ease-in-out; }
+  72% { transform: rotate(1deg); animation-timing-function: ease-in-out; }
+  90% { transform: rotate(-0.7deg); animation-timing-function: ease-in-out; }
+  100% { transform: rotate(0deg); animation-timing-function: ease-in-out; }
+}
+@keyframes arm {
+  0% { transform: rotate(0deg); animation-timing-function: cubic-bezier(.2,1.5,.4,1); }
+  36.3% { transform: rotate(0deg); animation-timing-function: cubic-bezier(.2,1.5,.4,1); }
+  37.1% { transform: rotate(2.1deg); animation-timing-function: ease-in-out; }
+  38.7% { transform: rotate(2.1deg); animation-timing-function: cubic-bezier(.2,1.5,.4,1); }
+  39.7% { transform: rotate(-4.2deg); animation-timing-function: ease-in-out; }
+  41.3% { transform: rotate(-4.2deg); animation-timing-function: cubic-bezier(.2,1.5,.4,1); }
+  42% { transform: rotate(-2.1deg); animation-timing-function: ease-in-out; }
+  43.5% { transform: rotate(-2.1deg); animation-timing-function: cubic-bezier(.2,1.5,.4,1); }
+  44.3% { transform: rotate(-0.84deg); animation-timing-function: ease-in-out; }
+  49% { transform: rotate(0deg); animation-timing-function: ease-in-out; }
+  100% { transform: rotate(0deg); animation-timing-function: ease-in-out; }
+}
+@keyframes dota {
+  0% { transform: scale(1); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  35.39% { transform: scale(1); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  35.9% { transform: scale(1.38); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  36.7% { transform: scale(1); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  37.79% { transform: scale(1); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  38.3% { transform: scale(1.38); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  39.1% { transform: scale(1); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  40.39% { transform: scale(1); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  40.9% { transform: scale(1.38); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  41.7% { transform: scale(1); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  42.59% { transform: scale(1); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  43.1% { transform: scale(1.38); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  43.9% { transform: scale(1); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  100% { transform: scale(1); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+}
+@keyframes dotb {
+  0% { transform: scale(1); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  36.29% { transform: scale(1); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  36.8% { transform: scale(1.38); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  37.6% { transform: scale(1); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  38.69% { transform: scale(1); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  39.2% { transform: scale(1.38); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  40% { transform: scale(1); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  41.29% { transform: scale(1); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  41.8% { transform: scale(1.38); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  42.6% { transform: scale(1); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  43.49% { transform: scale(1); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  44% { transform: scale(1.38); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  44.8% { transform: scale(1); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+  100% { transform: scale(1); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<g class="body">
+<g class="arm">
+<path d="M37.3405 37.2734C32.3846 37.2734 28.1033 40.7087 27.0279 45.5482C23.4385 61.7279 16.6809 96.8342 16.5508 107.846C16.5508 107.976 16.5508 108.109 16.5508 108.236C16.5748 122.251 36.3713 125.433 41.2074 112.281L48.7492 91.7618C48.7492 91.7618 48.2046 63.4199 47.8998 47.6169C47.7902 41.8629 43.0945 37.2734 37.3405 37.2734Z" fill="#FFCD00"/>
+</g>
+<path d="M86.3632 126.923C96.4704 126.923 120.463 118.666 120.463 101.366C120.463 82.9121 106.536 72.9453 83.2362 72.9453C64.7378 72.9453 36.2418 90.1046 28.9397 99.8213C23.8501 106.596 24.1173 116.354 30.2651 122.183C33.2517 125.016 37.2932 126.8 41.8896 126.814C63.0527 126.869 79.6023 126.923 86.3632 126.923Z" fill="#EC6700"/>
+<path class="dot-b" d="M41.5916 118.668C45.8684 118.668 49.3355 115.2 49.3355 110.924C49.3355 106.647 45.8684 103.18 41.5916 103.18C37.3147 103.18 33.8477 106.647 33.8477 110.924C33.8477 115.2 37.3147 118.668 41.5916 118.668Z" fill="#FFF5CC"/>
+<g class="arm">
+<g class="hand">
+<path d="M79.3614 39.4266C80.5396 36.4777 77.9674 34.0391 77.9674 34.0391L59.832 45.9512C63.3427 45.3073 70.1653 44.0572 71.775 43.8072C73.967 43.4612 78.1832 42.3755 79.3614 39.4266Z" fill="#EC6700"/>
+<path d="M53.6977 45.9465H59.8354L77.9707 34.0344C85.5297 30.7738 82.7315 26.5645 82.7315 26.5645C82.7315 26.5645 75.8027 15.7312 73.549 12.6761C73.1826 12.1795 72.8161 11.7616 72.4599 11.4088C71.018 9.9909 68.826 9.6895 67.0279 10.6177C67.0279 10.6177 45.3099 22.0435 38.2647 25.8555C38.2202 25.8795 38.1722 25.9034 38.1277 25.9308C32.8018 28.8318 32.3806 36.3428 37.2338 39.9802L44.2995 45.2752C46.3751 46.8302 49.0603 47.1247 51.5297 46.3301C52.2729 46.0904 52.9785 45.9465 53.6977 45.9465Z" fill="#FFCD00"/>
+</g>
+<path class="dot-a" d="M40.3871 46.7352C43.1185 46.7352 45.3328 44.5209 45.3328 41.7895C45.3328 39.058 43.1185 36.8438 40.3871 36.8438C37.6557 36.8438 35.4414 39.058 35.4414 41.7895C35.4414 44.5209 37.6557 46.7352 40.3871 46.7352Z" fill="#FFF5CC"/>
+</g>
+</g>
+</svg>

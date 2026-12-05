@@ -134,7 +134,7 @@
 
 | Key | Text |
 |-----|------|
-| `hero.headline` | I'm obsessed with finding the real problem — where users and business meet. |
+| `hero.headline` | I bring AI experiences to life through motion and interaction. |
 | `gnb.cta` | LinkedIn (hover: Let's Talk!) |
 | `gnb.cta.url` | `https://www.linkedin.com/in/lydiaux/` |
 

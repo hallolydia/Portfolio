@@ -52,7 +52,7 @@ Portfolio/
 
 ## Locked copy
 
-- Hero: `I'm obsessed with finding the real problem — where users and business meet.`
+- Hero: `I bring AI experiences to life through motion and interaction.`
 - GNB CTA: `LinkedIn` (hover: `Let's Talk!`)
 
 ## 작업 지침
