@@ -216,6 +216,14 @@
 <link rel="stylesheet" href="../cs-nav.css" />
   <link rel="stylesheet" href="../cs-polish.css">
   <style>.pd-outcome, .pd-did { --pd-accent: var(--mg-accent); --pd-accent-bg: var(--mg-accent-bg); --pd-panel: var(--mg-panel-top); --pd-body: var(--mg-body); --pd-text: var(--mg-text); }</style>
+  <style>/* Mel only: content column 960px (cs-nav.css gives the other case studies 1015px) */
+@media (min-width: 1400px) {
+  .mg-hero .mg-container, .mg-overview .mg-container, .mg-section .mg-container,
+  .mg-hypo .mg-container, .mg-solution .mg-container, .whats-next__inner {
+    padding-left: max(calc((100cqw - 960px) / 2), 240px);
+    padding-right: max(calc((100cqw - 960px) / 2), 240px);
+  }
+}</style>
 </head>
 <body class="page-mel-ai mg-page">
 
@@ -253,8 +261,8 @@
           <span class="tag">Business Impact</span>
         </div>
         <div class="mg-hero__copy">
-          <h1 class="mg-hero__title">Designing an AI Dating Experience<br class="lt-br"> for Longer Conversations</h1>
-          <p class="mg-hero__summary">Redesigned Interactive Mode to make it easier to discover and sustain AI conversations,<br>increasing entry by 5× and average conversation time by 5.5×.</p>
+          <h1 class="mg-hero__title">Extending AI date conversations<br class="lt-br"> from 5 to 30 minutes</h1>
+          <p class="mg-hero__summary">Redesigned Interactive Mode, where users go on role-play dates with their AI partner,<br>so more users could find it and keep talking once inside.</p>
         </div>
       </div>
       <div class="mg-cover">
@@ -319,6 +327,41 @@
     </div>
   </section>
 
+  <!-- HIDDEN for now (Try it demo, restore by removing this comment wrapper)
+  
+  <section class="mg-section mg-try" id="try-it">
+    <div class="mg-container">
+      <div class="mg-try__panel">
+        <div class="mg-try__copy">
+          <div class="mg-head">
+            <span class="mg-label mg-label--chip">TRY IT</span>
+            <h2 class="mg-title">Go on an AI date</h2>
+          </div>
+          <p class="mg-body">Tap the glowing button to see how users now find Interactive Mode and keep the conversation going.</p>
+          <ol class="mg-try__steps" aria-label="Steps">
+            <li data-step="1" class="is-on"><b>01</b> Discover</li>
+            <li data-step="2"><b>02</b> Choose a scenario</li>
+            <li data-step="3"><b>03</b> Start the date</li>
+            <li data-step="4"><b>04</b> Keep talking</li>
+          </ol>
+          <button class="mg-try__replay" type="button" hidden>Replay</button>
+        </div>
+        <div class="mg-try__stage" id="mg-try-stage" data-step="1">
+          <img class="mg-try__layer is-on" data-layer="1" src="../../assets/images/mel-ai/try/1-nudge.webp" width="840" height="1480" alt="Mel call screen: the AI invites you on a virtual date with a Go on a date button" loading="lazy">
+          <img class="mg-try__layer" data-layer="2" src="../../assets/images/mel-ai/try/2-home.webp" width="840" height="1480" alt="Interactive mode home with Fancy Restaurant, Theme park and other scenarios" loading="lazy">
+          <video class="mg-try__video" muted playsinline loop preload="metadata" aria-hidden="true"><source src="../../assets/images/mel-ai/video/restaurant.webm" type="video/webm"><source src="../../assets/images/mel-ai/video/restaurant.mp4" type="video/mp4"></video>
+          <img class="mg-try__layer mg-try__layer--3" data-layer="3" src="../../assets/images/mel-ai/try/3-preset.webp" width="840" height="1480" alt="Fancy Restaurant scenario with a Go on a date button" loading="lazy">
+          <p class="mg-try__sub" aria-live="polite">Do you like pancakes or croissants better?</p>
+          <div class="mg-try__chip" aria-live="polite"><span class="mg-try__chip-label">Suggested reply</span><span class="mg-try__chip-text">Pancakes, with extra berries!</span></div>
+          <button class="mg-try__hot" type="button" data-go="2" aria-label="Go on a date" style="left:16.071%;top:93.851%;width:40.476%;height:5.676%"><span class="mg-try__dot" aria-hidden="true"></span></button>
+          <button class="mg-try__hot" type="button" data-go="3" aria-label="Choose Fancy Restaurant" style="left:12.143%;top:63.514%;width:32.143%;height:23.649%"><span class="mg-try__dot" aria-hidden="true"></span></button>
+          <button class="mg-try__hot" type="button" data-go="4" aria-label="Go on a date at the Fancy Restaurant" style="left:12.857%;top:94.595%;width:74.286%;height:5.405%"><span class="mg-try__dot" aria-hidden="true"></span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  -->
+
   <!-- Overview (Figma 6730:87209) -->
   <section class="mg-section">
     <div class="mg-container mg-stack">
@@ -329,8 +372,8 @@
         </div>
         <div class="overview-copy" style="--overview-accent:var(--mg-accent)">
           <p class="mg-body"><strong>Match Group, the company behind Tinder and Hinge,</strong> built Mel, an AI video dating app for <strong>people tired of traditional dating apps.</strong> I worked on <strong>Interactive Mode,</strong> where users go on role-play dates with their AI partner.</p>
-          <p class="mg-body">Testing and data from 1,000+ users showed two problems: <strong>people couldn't find the mode, and ran out of things to say once inside.</strong></p>
-          <p class="mg-body"><strong>I led the UI/UX redesign</strong> before launch, from behavior analysis to new entry points, conversation aids, and prototypes. It <strong>raised mode entry 5× and conversation time 5.5×.</strong></p>
+          <p class="mg-body">Behavior data from 1,000+ users showed that <strong>only 13.3% found Interactive Mode,</strong> Mel's core feature. Starting a scenario through conversation alone was unfamiliar, so users missed the mode, and <strong>those who entered often ran out of things to say.</strong></p>
+          <p class="mg-body">I solved the two problems separately. A <strong>CTA users can tap during a call</strong> made the mode easy to find, and <strong>scenario options and suggested replies</strong> kept conversations going. <strong>Entry rose from 13.3% to 68.15% (5×), and average conversation time grew from 5.4 to 29.5 minutes (5.5×).</strong></p>
         </div>
       </div>
       <div class="mg-panel mg-live">
@@ -358,6 +401,7 @@
     <div class="mg-container mg-stack">
       <div class="mg-text">
         <div class="mg-head">
+          <span class="mg-label mg-label--chip">CONTEXT</span>
           <a class="mg-label mg-label--link" href="https://mel.us/" target="_blank" rel="noopener">WHAT IS MEL?<img class="mg-label__icon" src="../../assets/images/mel-ai/icon-arrow-up-right.svg" width="20" height="20" alt=""></a>
           <h2 class="mg-title">Mel brings AI dates to life for Tinder users tired of swiping</h2>
         </div>
@@ -377,18 +421,13 @@
           <figcaption class="mg-source" style="letter-spacing:-0.14px">Love in the Age of AI Dating Apps : 2024 Statistics - TIDIO (2024. 03)</figcaption>
         </figure>
       </div>
-    </div>
-  </section>
 
-  <!-- Behavioral Insight (Figma 6730:87313) -->
-  <section class="mg-section">
-    <div class="mg-container mg-stack">
-      <div class="mg-text">
+      <!-- Behavioral Insight (Figma 6730:87313), same CONTEXT section -->
+      <div class="mg-text" style="margin-top:32px">
         <div class="mg-head">
-          <span class="mg-label">BEHAVIORAL INSIGHT</span>
           <h2 class="mg-title">Users who talked the longest didn't want realism. They wanted role-play.</h2>
         </div>
-        <p class="mg-body mg-body--tight">To see if a subscription could work, we tested whether users could keep an AI video call going for 10 minutes. The average call lasted only 5, because many didn't know what to talk about. <strong>But 90.1% of users who talked for 30+ minutes were role-playing dates.</strong></p>
+        <p class="mg-body mg-body--tight">We first built Mel around realism: a minimal video call that feels like a real one. To validate a subscription model, we tested whether users could sustain 10-minute calls. The average call lasted only 5, because many didn't know what to talk about. <strong>But 90.1% of users who talked for 30+ minutes were role-playing dates, a strong signal that they wanted scenarios, not realism.</strong></p>
       </div>
       <div class="mg-row">
         <div class="mg-panel">
@@ -401,37 +440,26 @@
     </div>
   </section>
 
-  <!-- Product Opportunity (Figma 6869:71187) -->
+  <!-- Problem (Product Opportunity merged in) -->
   <section class="mg-section">
-    <div class="mg-container">
-      <div class="mg-split">
-        <div class="mg-split__text">
-          <div class="mg-head">
-            <span class="mg-label">PRODUCT OPPORTUNITY</span>
-            <h2 class="mg-title">Turning users' role-play into AI dates with ‘Interactive Mode’</h2>
-          </div>
-          <p class="mg-body">Instead of a more realistic AI, <strong>we built Interactive Mode: role-play dates with your AI</strong>, like "You're a rock star and I'm your fan."<br><br>To keep the call seamless, <strong>users entered it through conversation only, with no UI.</strong></p>
+    <div class="mg-container mg-stack">
+      <div class="mg-text">
+        <div class="mg-head">
+          <span class="mg-label mg-label--chip">PROBLEM</span>
+          <h2 class="mg-title mg-title--tight">Only 13.3% of users found Interactive Mode, and even they ran out of things to say</h2>
         </div>
-        <div class="mg-panel">
-          <img src="../../assets/images/mel-ai/opportunity.webp" width="610" height="400" alt="Initial dialogue-only entry: the AI suggested role-play only through its subtitles" loading="lazy">
-        </div>
+        <p class="mg-body">Interactive Mode is role-play dates, like "You're a rock star and I'm your fan." To keep the call seamless, it started <strong>conversation-only, with no UI</strong>: the AI suggested it through subtitles. In testing, most users didn't recognize them as a way in, and those who entered often paused, unsure what to say. <strong>So there were two problems: users couldn't discover the mode, and couldn't sustain the conversation.</strong></p>
       </div>
-    </div>
-  </section>
-
-  <!-- The Challenge (Figma 6730:87358) -->
-  <section class="mg-section">
-    <div class="mg-container">
-      <div class="mg-split">
-        <div class="mg-split__text">
-          <div class="mg-head">
-            <span class="mg-label mg-label--chip">THE CHALLENGE</span>
-            <h2 class="mg-title mg-title--tight">Only 13.3% of users found Interactive Mode, and even they ran out of things to say</h2>
-          </div>
-          <p class="mg-body">In testing, most users didn't see the AI's suggestion as a way in. Those who entered often paused, unsure what to say.</p>
+      <div class="mg-row">
+        <div class="mg-panel mg-problem-panel" style="--from:44%;--to:60%">
+          <img src="../../assets/images/mel-ai/opportunity-clean.webp" width="610" height="400" alt="Before: the AI suggested role-play only through its subtitles" loading="lazy">
+          <span class="mg-problem-tag">Before · Discover</span>
+          <p class="mg-problem-note">Only subtitles hinted at the mode, so users missed it</p>
         </div>
-        <div class="mg-panel">
-          <img src="../../assets/images/mel-ai/challenge-feedback.svg" width="610" height="374" alt="User testing feedback synthesis: unfamiliar pattern, unclear transition, low discoverability" loading="lazy">
+        <div class="mg-panel mg-problem-panel" style="--from:52%;--to:69%">
+          <img src="../../assets/images/mel-ai/problem-sustain-before.webp" width="610" height="401" alt="Before: a user paused mid-call, unsure what to say next" loading="lazy">
+          <span class="mg-problem-tag">Before · Sustain</span>
+          <p class="mg-problem-note">Users paused, unsure what to say next</p>
         </div>
       </div>
     </div>
@@ -445,7 +473,7 @@
           <span class="mg-label mg-label--chip">GOAL</span>
           <h2 class="mg-title">Increase Interactive Mode entry to 50% and extend conversation time</h2>
         </div>
-        <p class="mg-body">Interactive Mode was the core feature and the business model, so the first goal was <strong>getting half of call users in.</strong> The second was <strong>longer conversations.</strong></p>
+        <p class="mg-body">Interactive Mode was the core feature and the business model, so the first goal was <strong>getting half of call users in (Discover).</strong> The second was <strong>longer conversations (Sustain).</strong></p>
       </div>
       <div class="mg-panel">
         <img src="../../assets/images/mel-ai/goal.svg" width="1280" height="340" alt="Goal 1. Discover: increase Interactive Mode entry up to 50%. Goal 2. Sustain: extend conversations after entry" loading="lazy">
@@ -461,13 +489,13 @@
           <span class="mg-label">EXPLORATION</span>
           <h2 class="mg-title">Aligning product direction, user experience, and technical feasibility</h2>
         </div>
-        <p class="mg-body">With PM and ML engineers, I weighed user needs, product goals, and technical limits to set three directions.</p>
+        <p class="mg-body">With PM and ML engineers, I weighed user needs, product goals, and technical limits.</p>
       </div>
       <div class="mg-explore">
         <article class="mg-explore__card">
           <div class="mg-explore__content">
             <div class="mg-explore__head">
-              <span class="mg-explore__num">01 ENTRY</span>
+              <span class="mg-explore__num">01 ENTRY (Discover)</span>
               <h3 class="mg-explore__title">Make entry visible without disrupting the conversation</h3>
             </div>
             <div class="mg-explore__list">
@@ -479,26 +507,14 @@
         <article class="mg-explore__card">
           <div class="mg-explore__content">
             <div class="mg-explore__head">
-              <span class="mg-explore__num">02 ENGAGEMENT</span>
+              <span class="mg-explore__num">02 ENGAGEMENT (Sustain)</span>
               <h3 class="mg-explore__title">Reduce the effort to keep conversations going</h3>
             </div>
             <div class="mg-explore__list">
-              <p>Users didn't know which scenario to start or what to say next, and the AI could suggest both.</p>
+              <p>Users didn't know which scenario to start or what to say, and the AI could suggest both. Its memory also let users return to past dates.</p>
             </div>
           </div>
-          <p class="mg-explore__result">→ Scenario options + suggested replies</p>
-        </article>
-        <article class="mg-explore__card">
-          <div class="mg-explore__content">
-            <div class="mg-explore__head">
-              <span class="mg-explore__num">03 CONTINUITY</span>
-              <h3 class="mg-explore__title">Turn long-term memory into a user-facing advantage</h3>
-            </div>
-            <div class="mg-explore__list" style="letter-spacing:0">
-              <p>AI chat users hate losing context. Mel could remember, so we made that memory visible.</p>
-            </div>
-          </div>
-          <p class="mg-explore__result">→ Interactive Mode history</p>
+          <p class="mg-explore__result">→ Scenario options + suggested replies + My Conversation</p>
         </article>
       </div>
     </div>
@@ -516,19 +532,19 @@
         <div class="lt-hyp__card">
           <div class="lt-hyp__text">
             <div class="mg-head">
-              <span class="mg-label">01 · ENTRY POINT</span>
+              <span class="mg-label">01 · DISCOVER</span>
               <h3 class="lt-hyp__title">Make Interactive Mode easier to discover</h3>
             </div>
-            <p class="lt-hyp__body">If we add a main CTA and “Request a Line,” more users will enter Interactive Mode.</p>
+            <p class="lt-hyp__body">If we add a persistent CTA and contextual nudges, more users will enter Interactive Mode.</p>
           </div>
         </div>
         <div class="lt-hyp__card">
           <div class="lt-hyp__text">
             <div class="mg-head">
-              <span class="mg-label">02 · CONVERSATIONAL ENGAGEMENT</span>
+              <span class="mg-label">02 · SUSTAIN</span>
               <h3 class="lt-hyp__title">Make it easier to keep talking</h3>
             </div>
-            <p class="lt-hyp__body">If we help users pick a scenario, know what to say, and pick up where they left off, they will talk longer.</p>
+            <p class="lt-hyp__body">If we offer scenario options, suggested replies, and My Conversation, users will talk longer.</p>
           </div>
         </div>
       </div>
@@ -599,7 +615,7 @@
             <div class="mg-live__clip" style="left:calc(var(--u) * 884.92);top:calc(var(--u) * 639.2);width:calc(var(--u) * 17.92);height:calc(var(--u) * 17.92);border-radius:calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96)"><video class="mg-live__media" style="left:calc(var(--u) * -6.52);top:calc(var(--u) * -5.7);width:calc(var(--u) * 29.32);height:calc(var(--u) * 29.32);object-fit:fill" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/sphere.webm" type="video/webm"><source src="../../assets/images/thumb-mel/sphere.mp4" type="video/mp4"></video></div>
             <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-01.webp" alt="" style="left:calc(var(--u) * 878.52);top:calc(var(--u) * 635.36);width:calc(var(--u) * 31);height:calc(var(--u) * 31);clip-path:inset(calc(var(--u) * 3.84) calc(var(--u) * 6.68) calc(var(--u) * 9.24) calc(var(--u) * 6.4) round calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96))">
             <div class="mg-live__clip" style="left:calc(var(--u) * 867);top:calc(var(--u) * 172);width:calc(var(--u) * 240);height:calc(var(--u) * 519.68);border-radius:calc(var(--u) * 16.46) calc(var(--u) * 16.46) calc(var(--u) * 0) calc(var(--u) * 0)"><video class="mg-live__media" style="left:calc(var(--u) * -11.56);top:calc(var(--u) * 0);width:calc(var(--u) * 292.32);height:calc(var(--u) * 519.68);object-fit:fill" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/woman.webm" type="video/webm"><source src="../../assets/images/thumb-mel/woman.mp4" type="video/mp4"></video></div>
-            <div class="mg-live__clip" style="left:calc(var(--u) * 867);top:calc(var(--u) * 172);width:calc(var(--u) * 240);height:calc(var(--u) * 519.68);border-radius:calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0)"><img class="mg-live__media" style="left:calc(var(--u) * -20);top:calc(var(--u) * 366);width:calc(var(--u) * 280);height:calc(var(--u) * 164.27);object-fit:fill;filter:blur(calc(var(--u) * 37.33))" src="../../assets/images/mel-ai/anim/twotone.webp" alt=""></div>
+            <div class="mg-live__clip" style="left:calc(var(--u) * 867);top:calc(var(--u) * 172);width:calc(var(--u) * 240);height:calc(var(--u) * 519.68);border-radius:calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0);-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 62%,#000 88%);mask-image:linear-gradient(to bottom,transparent 0,transparent 62%,#000 88%)"><img class="mg-live__media" style="left:calc(var(--u) * -20);top:calc(var(--u) * 366);width:calc(var(--u) * 280);height:calc(var(--u) * 164.27);object-fit:fill;filter:blur(calc(var(--u) * 37.33))" src="../../assets/images/mel-ai/anim/twotone.webp" alt=""></div>
             <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-02.webp" alt="" style="left:calc(var(--u) * 856.12);top:calc(var(--u) * 596.08);width:calc(var(--u) * 292);height:calc(var(--u) * 96);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 41.12) calc(var(--u) * 0.4) calc(var(--u) * 10.88))">
             <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-03.webp" alt="" style="left:calc(var(--u) * 867);top:calc(var(--u) * 526);width:calc(var(--u) * 240);height:calc(var(--u) * 75)">
             <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-04.webp" alt="" style="left:calc(var(--u) * 867);top:calc(var(--u) * 172);width:calc(var(--u) * 240);height:calc(var(--u) * 77);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) round calc(var(--u) * 16.46) calc(var(--u) * 16.46) calc(var(--u) * 0) calc(var(--u) * 0))">
@@ -748,7 +764,7 @@
             <p class="mg-result__num">5<span class="mg-result__x">x</span></p>
             <p class="mg-result__change"><span>13.38%</span><span>→</span><span>68.15%</span></p>
           </div>
-          <p class="mg-body">Far more users tried the mode right after joining a call, and felt closer when the AI remembered their history.</p>
+          <p class="mg-body">Far more users tried the mode right after joining a call.</p>
         </article>
         <article class="mg-result mg-result--fade">
           <div class="mg-result__top">
@@ -771,7 +787,7 @@
             <span class="mg-label">LESSONS LEARNED</span>
             <h2 class="mg-title">Using data to uncover user needs behind unexpected responses</h2>
           </div>
-          <p class="mg-body">We initially assumed users wanted AI conversations to feel like real video calls, so we designed a minimal interface around that experience. However, usage remained below expectations, while behavioral data showed that users with longer conversations were more drawn to imaginative scenarios beyond everyday reality.<br><br>This taught us that in an emerging market without established mental models, design decisions must be guided by observed behavior rather than assumptions. Although time constraints prevented formal A/B testing, future iterations should validate user responses systematically to inform more impactful UX/UI decisions.</p>
+          <p class="mg-body"><strong>Let observed behavior lead.</strong> We assumed users wanted calls that feel real, but our longest conversations were imaginative role-play. In a market with no established mental models, I now start from what users actually do.<br><br><strong>Validate, don't just ship.</strong> Time constraints ruled out formal A/B testing here. Next time, I would test each change systematically before scaling it.</p>
         </div>
         <div class="mg-panel">
           <div class="mg-live"><img src="../../assets/images/mel-ai/lessons.webp" width="610" height="404" alt="Iterations for an intuitive Interactive Mode UI" loading="lazy">
@@ -869,11 +885,12 @@
 
   <script src="../../script.js"></script>
   <script src="mel-ai.js"></script>
+  <script src="mel-try.js" defer></script>
 
 <script>
 /* TEST ONLY: build left TOC from section labels */
 (function () {
-  var map = {OVERVIEW:'Overview',CONTEXT:'Context','BEHAVIORAL INSIGHT':'Behavioral Insight','THE CHALLENGE':'The Challenge',GOAL:'Goal',EXPLORATION:'Exploration',HYPOTHESIS:'Hypothesis','DESIGN SOLUTION 1: ENTRY POINT':'Design Solution 1','DESIGN SOLUTION 2-1: CONVERSATIONAL ENGAGEMENT':'Design Solution 2',RESULT:'Result','LESSONS LEARNED':'Lessons Learned'};
+  var map = {'TRY IT':'Try it',OVERVIEW:'Overview',CONTEXT:'Context',PROBLEM:'Problem',GOAL:'Goal',EXPLORATION:'Exploration',HYPOTHESIS:'Hypothesis','DESIGN SOLUTION 1: ENTRY POINT':'Design Solution 1','DESIGN SOLUTION 2-1: CONVERSATIONAL ENGAGEMENT':'Design Solution 2',RESULT:'Result','LESSONS LEARNED':'Lessons Learned'};
   var nav = document.createElement('nav'); nav.className = 'lt-toc'; nav.setAttribute('aria-label','On this page');
   var items = [];
   document.querySelectorAll('section .mg-label').forEach(function (l) {
