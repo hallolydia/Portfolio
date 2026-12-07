@@ -45,6 +45,7 @@
 /* ---------- What I did ---------- */
 .pd-did { margin: 0; padding-left: 18px; list-style: disc; display: flex; flex-direction: column; gap: 4px; }
 .pd-did li { display: list-item; color: var(--pd-body); }
+.pd-did li::marker { font-size: 0.7em; }
 
 /* ---------- Phones and tablets ---------- */
 @media (max-width: 1024px) {
@@ -89,6 +90,5 @@
 
 /* Info row labels (TEAM, TOOLS, TIMELINE, WHAT I DID): quieter, so they read as labels, not headings */
 .mg-overview__label, .mc-overview__label, .sk-overview__label, .sp-overview__label {
-  --overview-label-color: #9aa1ab;
-  font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 400; letter-spacing: 0.04em; color: var(--overview-label-color);
+  font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: var(--soft-strong);
 }
