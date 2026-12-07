@@ -90,7 +90,7 @@
 
 /* Info row labels (TEAM, TOOLS, TIMELINE, WHAT I DID): quieter, so they read as labels, not headings */
 .mg-overview__label, .mc-overview__label, .sk-overview__label, .sp-overview__label {
-  font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; color: var(--soft-strong);
+  font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; --overview-label-color: #6e7683; color: var(--overview-label-color);
 }
 
 /* Info row: hairlines above and below (phones already have them in case-study.css) */
