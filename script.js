@@ -607,3 +607,28 @@ document.querySelectorAll('.footer__email-btn').forEach(btn => {
   const sync = () => img.classList.add('is-synced');
   if (img.complete) sync(); else img.addEventListener('load', sync, { once: true });
 })();
+
+// Hero emoji: hover (or tap) replays that emoji's own motion right away.
+// Reloading the SVG with a new fragment (#h1 / #h2) restarts its built-in loop; the arm and sun files
+// use that fragment to start just before their action.
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.hero__emoji').forEach((img) => {
+    let n = 0;
+    let last = 0;
+    const replay = () => {
+      const now = performance.now();
+      if (now - last < 600) return;
+      last = now;
+      if (img.classList.contains('hero__emoji--wave')) {
+        img.addEventListener('load', () => {
+          img.classList.remove('is-synced'); void img.offsetWidth; img.classList.add('is-synced');
+        }, { once: true });
+      }
+      n = 1 - n;
+      img.src = img.src.split('#')[0] + (n ? '#h1' : '#h2');
+    };
+    img.addEventListener('mouseenter', replay);
+    img.addEventListener('click', replay);
+  });
+})();

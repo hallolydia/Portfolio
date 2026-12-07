@@ -82,7 +82,10 @@
   100% { transform: scale(1); animation-timing-function: cubic-bezier(.2,.9,.3,1); }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+/* Hover replay: script.js reloads this file as #h1 or #h2, which jumps to just before the servo snap */
+#h1:target ~ .body, #h1:target ~ * .body, #h2:target ~ .body, #h2:target ~ * .body, #h1:target ~ .arm, #h1:target ~ * .arm, #h2:target ~ .arm, #h2:target ~ * .arm, #h1:target ~ .hand, #h1:target ~ * .hand, #h2:target ~ .hand, #h2:target ~ * .hand, #h1:target ~ .dot-a, #h1:target ~ * .dot-a, #h2:target ~ .dot-a, #h2:target ~ * .dot-a, #h1:target ~ .dot-b, #h1:target ~ * .dot-b, #h2:target ~ .dot-b, #h2:target ~ * .dot-b { animation-delay: -0.66s; }
 </style>
+<g id="h1"/><g id="h2"/>
 <g class="body">
 <g class="arm">
 <path d="M37.3405 37.2734C32.3846 37.2734 28.1033 40.7087 27.0279 45.5482C23.4385 61.7279 16.6809 96.8342 16.5508 107.846C16.5508 107.976 16.5508 108.109 16.5508 108.236C16.5748 122.251 36.3713 125.433 41.2074 112.281L48.7492 91.7618C48.7492 91.7618 48.2046 63.4199 47.8998 47.6169C47.7902 41.8629 43.0945 37.2734 37.3405 37.2734Z" fill="#282828"/>
