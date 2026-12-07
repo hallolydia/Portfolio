@@ -946,3 +946,6 @@
   body.mg-page .mg-text { gap: 12px; }
   body.mg-page .mg-stack { gap: 40px; }
 }
+
+/* Section labels (OVERVIEW, CONTEXT...) share the info row's type; color and chip unchanged */
+body.mg-page .mg-label { font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; }
