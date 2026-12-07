@@ -23,6 +23,8 @@
   79%, 100% { transform: scale(1); }
 }
 @keyframes blink { 0%, 80% { transform: scaleY(1); } 81.3% { transform: scaleY(.12); } 83%, 100% { transform: scaleY(1); } }
+/* Start the loop a bit later in its timeline so the first spin comes sooner after page load */
+.drift, .ray, .face, .eye { animation-delay: -1.4s; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 /* Hover replay: script.js reloads this file as #h1 or #h2, which jumps to just before the spin */
 #h1:target ~ .drift, #h1:target ~ * .drift, #h2:target ~ .drift, #h2:target ~ * .drift, #h1:target ~ .ray, #h1:target ~ * .ray, #h2:target ~ .ray, #h2:target ~ * .ray, #h1:target ~ .face, #h1:target ~ * .face, #h2:target ~ .face, #h2:target ~ * .face, #h1:target ~ .eye, #h1:target ~ * .eye, #h2:target ~ .eye, #h2:target ~ * .eye { animation-delay: -3s; }
