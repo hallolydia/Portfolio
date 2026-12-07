@@ -89,5 +89,6 @@
 
 /* Info row labels (TEAM, TOOLS, TIMELINE, WHAT I DID): quieter, so they read as labels, not headings */
 .mg-overview__label, .mc-overview__label, .sk-overview__label, .sp-overview__label {
-  font-size: 13px; font-weight: 600; letter-spacing: 0.06em; color: var(--soft-strong);
+  --overview-label-color: #9aa1ab;
+  font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 400; letter-spacing: 0.04em; color: var(--overview-label-color);
 }
