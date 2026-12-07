@@ -1,6 +1,8 @@
 /* Home Featured Work: motion inside the thumbnails (Mel real flow, MemeCore scroll, SK on gloves). Spot stays still. */
 (() => {
-  const cards = document.querySelectorAll('#work .work-card');
+  const cards = [...document.querySelectorAll('#work .work-card')];
+  /* Find each card by what is in it, so reordering the cards never breaks the motion */
+  const cardWith = sel => cards.find(c => c.querySelector(sel));
   const add = (parent, html) => parent.insertAdjacentHTML('beforeend', html);
 
   const layer = (card, cls, src) => {
@@ -9,14 +11,14 @@
     img.remove();
     return t.querySelector('.' + cls);
   };
-  const skArt = layer(cards[2], 'v8-sk', 'assets/images/thumb-work-sk-hmi.webp');
+  const skArt = layer(cardWith('a[href="work/sk/"]'), 'v8-sk', 'assets/images/thumb-work-sk-hmi.webp');
   const pct = (x, y, w, h, H) => `left:${x / 20}%;top:${y / H * 100}%;width:${w / 20}%;height:${h / H * 100}%`;
 
   /* 1. Mel: the real Figma flow, with a single zoom on the key moment.
      Tutorial (Skip) > "Hi there!" > rainbow button > date modes > Fancy Restaurant > conversation.
      The bottom bar is ONE persistent layer (today's live bar), so it never shifts between screens. */
   (() => {
-    const card = cards[0], scene = card.querySelector('.thumb-scene--mel'), phone = scene.querySelector('.tsl-front');
+    const card = cardWith('.thumb-scene--mel'), scene = card.querySelector('.thumb-scene--mel'), phone = scene.querySelector('.tsl-front');
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const cam = document.createElement('div'); cam.className = 'v9-cam';
     const logo = scene.querySelector('.tsl-logo');
@@ -153,7 +155,7 @@
      one big coin burst. The camera snaps back and the endless white turns out to be the site's rounded card; the card
      lifts away into the full exchange layout, which dissolves into the landing page. */
   (() => {
-    const card = cards[1], browser = card.querySelector('.tsm-browser');
+    const card = cardWith('.tsm-browser'), browser = card.querySelector('.tsm-browser');
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const src = 'assets/images/home-thumbs/meme-film-v15';
     browser.insertAdjacentHTML('beforeend', `
