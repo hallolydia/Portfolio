@@ -937,7 +937,8 @@
 }
 
 /* Overview: Match Group / Mel links inside the sentence, in body color, bold */
-.mg-page .overview-copy .mg-inline-link { color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.mg-page .overview-copy .mg-inline-link { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.mg-page .overview-copy .mg-inline-gap { margin: 0 3px; }
 
 /* Desktop rhythm: sections 120 apart, title to body 12, body to media 40 */
 @media (min-width: 1025px) {
