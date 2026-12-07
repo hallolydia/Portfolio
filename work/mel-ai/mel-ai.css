@@ -940,9 +940,12 @@
 .mg-page .overview-copy .mg-inline-link { color: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .mg-page .overview-copy .mg-inline-gap { margin: 0 3px; }
 
-/* Desktop rhythm: sections 120 apart, title to body 12, body to media 40 */
+/* Desktop rhythm: sections 96 apart, title to body 12, body to media 40 */
 @media (min-width: 1025px) {
-  body.mg-page .mg-section { padding-top: 60px; padding-bottom: 60px; }
+  body.mg-page .mg-section { padding-top: 48px; padding-bottom: 48px; }
+  body.mg-page .mg-overview { padding-bottom: 48px; }
+  body.mg-page .mg-hypo { padding-top: 64px; padding-bottom: 64px; }
+  body.mg-page .mg-solution { padding-top: 32px; padding-bottom: 48px; }
   body.mg-page .mg-text { gap: 12px; }
   body.mg-page .mg-stack { gap: 40px; }
 }
