@@ -165,8 +165,8 @@ a.lab-item--motion:focus-visible .lab-item__arrow { background: #fff; color: #12
   mask-image: linear-gradient(90deg, #000 0%, #000 38%, rgba(0,0,0,0) 64%);
 }
 
-/* MemoCaching card: a very light cover, so the bottom fades softly to the app's periwinkle for the white title to read */
-.lab-item--memo { --tint: 76, 86, 166; }
+/* MemoCaching card: a very light cover, so the bottom fades softly to a muted slate for the white title to read */
+.lab-item--memo { --tint: 70, 74, 98; }
 .lab-item--memo .lab-item__thumb { position: relative; }
 .lab-item--memo .lab-item__thumb::after {
   height: 32%;
