@@ -169,7 +169,7 @@ a.lab-item--motion:focus-visible .lab-item__arrow { background: #fff; color: #12
 .lab-item--memo { --tint: 76, 86, 166; }
 .lab-item--memo .lab-item__thumb { position: relative; }
 .lab-item--memo .lab-item__thumb::after {
-  height: 40%;
+  height: 32%;
   background: linear-gradient(180deg, rgba(var(--tint), 0) 0%, rgba(var(--tint), 0.04) 15%, rgba(var(--tint), 0.13) 30%, rgba(var(--tint), 0.28) 45%, rgba(var(--tint), 0.46) 60%, rgba(var(--tint), 0.6) 75%, rgba(var(--tint), 0.7) 90%, rgba(var(--tint), 0.74) 100%);
 }
 a.lab-item--memo:hover .lab-item__thumb img { transform: scale(1.06); }
