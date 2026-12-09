@@ -952,3 +952,13 @@
 
 /* Section labels (OVERVIEW, CONTEXT...) share the info row's type; color and chip unchanged */
 body.mg-page .mg-label { font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; }
+
+/* Section labels: text only, no pink box */
+body.mg-page .mg-label--chip { padding: 0; border-radius: 0; background: none; }
+
+/* Info row labels (TEAM, TIMELINE, TOOLS, WHAT I DID): lighter gray */
+body.mg-page .mg-overview__label { --overview-label-color: #c0c5cd; font-size: 13px; }
+
+/* Section labels 13px (hypothesis card labels stay 12px) */
+body.mg-page .mg-label { font-size: 13px; }
+body.mg-page .lt-hyp__card .mg-label { font-size: 12px; }

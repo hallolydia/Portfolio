@@ -39,7 +39,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Inter:wght@400;500;600&family=DM+Mono:wght@500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../styles.css" />
   <link rel="stylesheet" href="../case-study.css?v=8f0ff67cb8" />
-  <link rel="stylesheet" href="mel-ai.css?v=gap96" />
+  <link rel="stylesheet" href="mel-ai.css?v=label13b" />
 
 <style id="layout-test">
 /* TEST ONLY (Marin style): one 940px column for text + images, no laptop zoom, larger lighter titles, left TOC */
@@ -401,9 +401,9 @@
       <div class="mg-text">
         <div class="mg-head">
           <span class="mg-label mg-label--chip">CONTEXT</span>
-          <h2 class="mg-title">Mel brings AI dates to life for Tinder users tired of swiping</h2>
+          <h2 class="mg-title">Mel lets users video date an AI partner they create,<br class="lt-br"> without the search for a match.</h2>
         </div>
-        <p class="mg-body">Tinder lost 100,000 subscribers after the pandemic, and 79% of daters said they feel burnt out by the search for a match. Meanwhile, <strong>AI character chat grew 250%</strong> in four years, and 67% of its users used it to create their ideal partner. But these relationships lived only in text. <strong>Mel brings that ideal partner to life through realistic video calls.</strong></p>
+        <p class="mg-body">Match Group, the company behind Tinder and Hinge, built Mel for people tired of traditional dating apps. While regular calls focus on casual conversation, Interactive Mode brings users' desired date scenarios to life by changing the AI partner's outfit and surroundings in real time, from romantic dinners to fantasy dates.</p>
       </div>
       <div class="mg-row">
         <figure class="mg-figure">
@@ -419,22 +419,6 @@
           <figcaption class="mg-source" style="letter-spacing:-0.14px">Love in the Age of AI Dating Apps : 2024 Statistics - TIDIO (2024. 03)</figcaption>
         </figure>
       </div>
-
-      <!-- Behavioral Insight (Figma 6730:87313), same CONTEXT section -->
-      <div class="mg-text" style="margin-top:32px">
-        <div class="mg-head">
-          <h2 class="mg-title">Users who talked the longest didn't want realism. They wanted role-play.</h2>
-        </div>
-        <p class="mg-body mg-body--tight">We first built Mel around realism: a minimal video call that feels like a real one. To validate a subscription model, we tested whether users could sustain 10-minute calls. The average call lasted only 5, because many didn't know what to talk about. <strong>But 90.1% of users who talked for 30+ minutes were role-playing dates, a strong signal that they wanted scenarios, not realism.</strong></p>
-      </div>
-      <div class="mg-row">
-        <div class="mg-panel">
-          <img src="../../assets/images/mel-ai/insight-time.svg" width="626" height="380" alt="Average conversation time in user testing: 10 min target vs 5 min actual" loading="lazy">
-        </div>
-        <div class="mg-panel">
-          <img src="../../assets/images/mel-ai/insight-analysis.svg" width="626" height="380" alt="Analysis of 30+ minute conversations: 90.1% were dating and role-playing attempts" loading="lazy">
-        </div>
-      </div>
     </div>
   </section>
 
@@ -444,9 +428,9 @@
       <div class="mg-text">
         <div class="mg-head">
           <span class="mg-label mg-label--chip">PROBLEM</span>
-          <h2 class="mg-title mg-title--tight">Only 13.3% of users found Interactive Mode, and even they ran out of things to say</h2>
+          <h2 class="mg-title mg-title--tight">The minimal UI made calls feel real,<br class="lt-br"> but only 13.3% of users entered Interactive Mode.</h2>
         </div>
-        <p class="mg-body">Interactive Mode is role-play dates, like "You're a rock star and I'm your fan." To keep the call seamless, it started <strong>conversation-only, with no UI</strong>: the AI suggested it through subtitles. In testing, most users didn't recognize them as a way in, and those who entered often paused, unsure what to say. <strong>So there were two problems: users couldn't discover the mode, and couldn't sustain the conversation.</strong></p>
+        <p class="mg-body">Behavioral data from 1,000+ users revealed three barriers: users didn't know the mode existed, weren't sure how to start, and couldn't tell which mode they were in once inside.</p>
       </div>
       <div class="mg-row">
         <div class="mg-panel mg-problem-panel" style="--from:44%;--to:60%">
@@ -458,6 +442,27 @@
           <img src="../../assets/images/mel-ai/problem-sustain-before.webp" width="610" height="401" alt="Before: a user paused mid-call, unsure what to say next" loading="lazy">
           <span class="mg-problem-tag">Before · Sustain</span>
           <p class="mg-problem-note">Users paused, unsure what to say next</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why It Mattered -->
+  <section class="mg-section">
+    <div class="mg-container mg-stack">
+      <div class="mg-text">
+        <div class="mg-head">
+          <span class="mg-label mg-label--chip">WHY IT MATTERED</span>
+          <h2 class="mg-title">Interactive Mode was key to Mel's subscription growth,<br class="lt-br"> yet most users had never tried it.</h2>
+        </div>
+        <p class="mg-body">Users with longer calls tended to spend more time in Interactive Mode. Low adoption meant missing an opportunity to increase both engagement and revenue.</p>
+      </div>
+      <div class="mg-row">
+        <div class="mg-panel">
+          <img src="../../assets/images/mel-ai/insight-time.svg" width="626" height="380" alt="Average conversation time in user testing: 10 min target vs 5 min actual" loading="lazy">
+        </div>
+        <div class="mg-panel">
+          <img src="../../assets/images/mel-ai/insight-analysis.svg" width="626" height="380" alt="Analysis of 30+ minute conversations: 90.1% were dating and role-playing attempts" loading="lazy">
         </div>
       </div>
     </div>
@@ -888,7 +893,7 @@
 <script>
 /* TEST ONLY: build left TOC from section labels */
 (function () {
-  var map = {'TRY IT':'Try it',OVERVIEW:'Overview',CONTEXT:'Context',PROBLEM:'Problem',GOAL:'Goal',EXPLORATION:'Exploration',HYPOTHESIS:'Hypothesis','DESIGN SOLUTION 1: ENTRY POINT':'Design Solution 1','DESIGN SOLUTION 2-1: CONVERSATIONAL ENGAGEMENT':'Design Solution 2',RESULT:'Result','LESSONS LEARNED':'Lessons Learned'};
+  var map = {'TRY IT':'Try it',OVERVIEW:'Overview',CONTEXT:'Context',PROBLEM:'Problem','WHY IT MATTERED':'Why It Mattered',GOAL:'Goal',EXPLORATION:'Exploration',HYPOTHESIS:'Hypothesis','DESIGN SOLUTION 1: ENTRY POINT':'Design Solution 1','DESIGN SOLUTION 2-1: CONVERSATIONAL ENGAGEMENT':'Design Solution 2',RESULT:'Result','LESSONS LEARNED':'Lessons Learned'};
   var nav = document.createElement('nav'); nav.className = 'lt-toc'; nav.setAttribute('aria-label','On this page');
   var items = [];
   document.querySelectorAll('section .mg-label').forEach(function (l) {
