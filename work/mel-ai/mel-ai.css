@@ -1032,7 +1032,7 @@ body.mg-page .lt-hyp__card .mg-label { font-size: 12px; }
   .cg-s1 .cg-seg button:nth-of-type(1), .cg-s2 .cg-seg button:nth-of-type(1) { color:rgba(255,255,255,.7); }
   .cg-s1 .cg-seg button:nth-of-type(2), .cg-s2 .cg-seg button:nth-of-type(2) { color:#fff; }
   .cg-words { left:648px; top:436px; width:258px; height:48px; font-size:13.5px; line-height:21px; font-weight:500; color:rgba(255,255,255,.94); }
-  .cg-words span { position:absolute; left:0; top:0; opacity:0; transition:opacity .4s ease; }
+  .cg-words span { white-space:nowrap; position:absolute; left:0; top:0; opacity:0; transition:opacity .4s ease; }
   .cg-s0 .cg-w0, .cg-s1 .cg-w1, .cg-s2 .cg-w1 { opacity:1; }
 
   .cg-a1 { left:40px; } .cg-a2 { left:108px; }
