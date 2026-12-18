@@ -183,7 +183,7 @@
 @media (min-width: 1025px) {
   .mg-cover,
   .mg-stack > .mg-panel, .mg-stack > .mg-row, .mg-stack > .mg-explore,
-  .mg-stack > .mg-options, .mg-stack > .mg-panel-wrap--680,
+  .mg-stack > .mg-options, .mg-stack > .mg-panel-wrap--680, .mg-stack > .mgf-scroll,
   .mg-container > .mg-split, .mg-hypo .lt-hyp,
   .whats-next .work-grid { width: min(calc(100% + (100cqw - 1100px) / 2), 1280px); max-width: none; }
   /* cqw = section width without the scrollbar */
@@ -205,7 +205,7 @@
   }
   .mg-cover,
   .mg-stack > .mg-panel, .mg-stack > .mg-row, .mg-stack > .mg-explore,
-  .mg-stack > .mg-options, .mg-stack > .mg-panel-wrap--680,
+  .mg-stack > .mg-options, .mg-stack > .mg-panel-wrap--680, .mg-stack > .mgf-scroll,
   .mg-container > .mg-split, .mg-hypo .lt-hyp,
   .whats-next .work-grid { width: auto; max-width: 1280px; }
   .mg-hero__text, .mg-text, .mg-head, .mg-container > .mg-stack > .mg-text,
@@ -225,7 +225,8 @@
   }
 }</style>
 <style id="mgf-css">
-.mgf{position:relative;width:min(1280px,calc(100vw - 96px));margin-left:calc(50% - min(640px,(100vw - 96px) / 2));aspect-ratio:2000/769;overflow:hidden;border-radius:24px;container-type:inline-size;background:#fff}
+@media (max-width:768px){.mgf-scroll{width:auto;margin-left:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.mgf-scroll::-webkit-scrollbar{display:none}.mgf{width:760px!important}}
+.mgf{position:relative;width:100%;aspect-ratio:2000/769;overflow:hidden;border-radius:24px;container-type:inline-size;background:#fff}
 .mgf__base{position:absolute;inset:0;width:100%;height:100%;display:block}
 .mgf__s{position:absolute;left:0;top:0;width:2000px;height:769px;transform-origin:0 0;visibility:hidden;--T:10s}
 .mgf.is-ready .mgf__s{visibility:visible}
@@ -489,8 +490,8 @@
         </div>
         <p class="mg-body">Behavioral data from 1,000+ users revealed three barriers: users didn't know the mode existed, weren't sure how to start, and couldn't tell which mode they were in once inside.</p>
       </div>
-      <div class="mgf" id="mgFlow" role="img" aria-label="Four steps: the AI shows how to start, the user starts Interactive Mode by talking, the app switches modes, and Interactive Mode is on">
-        <img class="mgf__base" src="../../assets/images/mel-ai/flow/base.webp" width="2000" height="769" alt="" loading="lazy">
+      <div class="mgf-scroll"><div class="mgf" id="mgFlow" role="img" aria-label="Four steps: the AI shows how to start, the user starts Interactive Mode by talking, the app switches modes, and Interactive Mode is on">
+        <img class="mgf__base" src="../../assets/images/mel-ai/flow/base.webp?v=2" width="2000" height="769" alt="" loading="lazy">
         <div class="mgf__s" aria-hidden="true">
           <div class="mgf__pill mgf__pill--ai" style="left:68px;top:546px">AI</div>
           <div class="mgf__pill mgf__pill--you" style="left:622px;top:546px">You</div>
@@ -508,7 +509,7 @@
           </div>
         </div>
       </div>
-      <script>(function(){var f=document.getElementById('mgFlow');if(!f)return;var s=f.querySelector('.mgf__s');function fit(){s.style.transform='scale('+(f.clientWidth/2000)+')';f.classList.add('is-ready')}fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(f);else addEventListener('resize',fit)})();</script>
+      <script>(function(){var f=document.getElementById('mgFlow');if(!f)return;var s=f.querySelector('.mgf__s');function fit(){s.style.transform='scale('+(f.clientWidth/2000)+')';f.classList.add('is-ready')}fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(f);else addEventListener('resize',fit)})();</script></div>
     </div>
   </section>
 
