@@ -260,9 +260,9 @@
 
 .mgr{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:32px;align-items:start}
 .mgr__i{display:flex;flex-direction:column;min-width:0}
-.mgr__t{margin:0;font-size:22px;line-height:1.3;font-weight:700;letter-spacing:-.02em;color:var(--mg-card-title)}
+.mgr__t{margin:0;font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-.01em;color:var(--mg-card-title)}
 .mgr__n{color:var(--mg-accent-ink);margin-right:2px}
-.mgr__d{margin:8px 0 0;font-size:16px;line-height:1.55;color:var(--mg-card-body);min-height:calc(1.55em*2)}
+.mgr__d{margin:6px 0 0;font-size:14px;line-height:1.5;color:var(--mg-card-body);min-height:calc(1.5em*2)}
 .mgp{position:relative;margin-top:20px;aspect-ratio:600/680;border-radius:20px;background:#2f3033;overflow:hidden;container-type:inline-size}
 .mgp__in{position:absolute;inset:0;--u:calc(100cqw/600)}
 .mgp__in img{position:absolute;display:block;height:auto}
@@ -278,7 +278,15 @@
 .mgp__tag--c{transform:translateX(-50%)}
 .mgp__arw{position:absolute;overflow:visible}
 @media (max-width:1024px){.mgr{grid-template-columns:1fr;gap:56px}.mgr__d{min-height:0}.mgp{max-width:480px}}
-@media (max-width:768px){.mgr{margin-top:24px}.mgr__t{font-size:20px}.mgr__d{font-size:15px}.mgp{max-width:none}}
+@media (max-width:768px){.mgr{margin-top:24px}.mgp{max-width:none}}
+
+.mgev2{position:relative;container-type:inline-size}
+.mgev2 > img{display:block;width:100%;height:auto}
+.mgev2__t,.mgev2__lb{position:absolute;margin:0;font-family:Manrope,sans-serif;--u:calc(100cqw/626)}
+.mgev2__t{left:0;right:0;top:calc(var(--u)*52);transform:translateY(-50%);text-align:center;font-size:calc(var(--u)*19.4);line-height:1.2;font-weight:500;color:#686f71;white-space:nowrap}
+.mgev2__t b{font-weight:700;color:#2e383d}
+.mgev2__lb{left:calc(var(--u)*333);top:calc(var(--u)*236);font-size:calc(var(--u)*19);line-height:calc(var(--u)*25.5);font-weight:500;color:#ed6d6a;white-space:nowrap}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 </style>
 </head>
 <body class="page-mel-ai mg-page">
@@ -583,9 +591,25 @@
         <div class="mg-panel">
           <img src="../../assets/images/mel-ai/insight-time.svg" width="626" height="380" alt="Average conversation time in user testing: 10 min target vs 5 min actual" loading="lazy">
         </div>
-        <div class="mg-panel">
-          <img src="../../assets/images/mel-ai/insight-analysis.svg" width="626" height="380" alt="Analysis of 30+ minute conversations: 90.1% were dating and role-playing attempts" loading="lazy">
+        <div class="mg-panel mgev2">
+          <img src="../../assets/images/mel-ai/insight-analysis-notext.svg" width="626" height="380" alt="" loading="lazy">
+          <p class="mgev2__t">Of all <b>30+ minute</b> conversations in the app</p>
+          <p class="mgev2__lb">Role-playing through<br>Interactive Mode</p>
+          <span class="visually-hidden">90.1% of all 30+ minute conversations were role-playing through Interactive Mode</span>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trade-off -->
+  <section class="mg-section">
+    <div class="mg-container mg-stack">
+      <div class="mg-text">
+        <div class="mg-head">
+          <span class="mg-label mg-label--chip">TRADE-OFF</span>
+          <h2 class="mg-title mg-title--tight">The entry had to be easy to spot,<br class="lt-br"> without getting in the way of the call.</h2>
+        </div>
+        <p class="mg-body">Mel's minimal UI is what makes calls feel real. But users can't enter a mode they can't see, so the question became how to add just one thing without breaking the call.</p>
       </div>
     </div>
   </section>
@@ -1014,7 +1038,7 @@
 <script>
 /* TEST ONLY: build left TOC from section labels */
 (function () {
-  var map = {'TRY IT':'Try it',OVERVIEW:'Overview',CONTEXT:'Context',PROBLEM:'Problem',OPPORTUNITY:'Opportunity',GOAL:'Goal',EXPLORATION:'Exploration',HYPOTHESIS:'Hypothesis','DESIGN SOLUTION 1: ENTRY POINT':'Design Solution 1','DESIGN SOLUTION 2-1: CONVERSATIONAL ENGAGEMENT':'Design Solution 2',RESULT:'Result','LESSONS LEARNED':'Lessons Learned'};
+  var map = {'TRY IT':'Try it',OVERVIEW:'Overview',CONTEXT:'Context',PROBLEM:'Problem',OPPORTUNITY:'Opportunity','TRADE-OFF':'Trade-off',GOAL:'Goal',EXPLORATION:'Exploration',HYPOTHESIS:'Hypothesis','DESIGN SOLUTION 1: ENTRY POINT':'Design Solution 1','DESIGN SOLUTION 2-1: CONVERSATIONAL ENGAGEMENT':'Design Solution 2',RESULT:'Result','LESSONS LEARNED':'Lessons Learned'};
   var nav = document.createElement('nav'); nav.className = 'lt-toc'; nav.setAttribute('aria-label','On this page');
   var items = [];
   document.querySelectorAll('section .mg-label').forEach(function (l) {
