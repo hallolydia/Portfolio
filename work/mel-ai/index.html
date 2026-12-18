@@ -258,12 +258,27 @@
 @keyframes mgf-rv{0%,10%{opacity:0;filter:blur(16px);transform:scale(1.05);animation-timing-function:cubic-bezier(.16,1,.3,1)}20%{opacity:1;filter:blur(0);transform:scale(1)}88%{opacity:1;filter:blur(0);transform:scale(1);animation-timing-function:ease-in}96%,100%{opacity:0;filter:blur(14px);transform:scale(1.03)}}
 @media (prefers-reduced-motion:reduce){.mgf__s *{animation:none!important}.mgf__rv{opacity:1;filter:none;transform:none}.mgf__txt span{opacity:1}.mgf__ph--a,.mgf__shade--pre,.mgf__ph--pre{opacity:0}}
 
-.mgr{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:8px}
-.mgr__i{border-top:1px solid var(--mg-divider);padding-top:18px;display:flex;flex-direction:column;gap:8px}
-.mgr__n{font-family:'DM Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.04em;color:var(--mg-accent-ink)}
-.mgr__t{margin:0;font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-.01em;color:var(--mg-card-title)}
-.mgr__d{margin:0;font-size:15px;line-height:1.5;color:var(--mg-card-body)}
-@media (max-width:768px){.mgr{grid-template-columns:1fr;gap:24px;margin-top:0}}
+.mgr{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:32px;align-items:start}
+.mgr__i{display:flex;flex-direction:column;min-width:0}
+.mgr__t{margin:0;font-size:22px;line-height:1.3;font-weight:700;letter-spacing:-.02em;color:var(--mg-card-title)}
+.mgr__n{color:var(--mg-accent-ink);margin-right:2px}
+.mgr__d{margin:8px 0 0;font-size:16px;line-height:1.55;color:var(--mg-card-body);min-height:calc(1.55em*2)}
+.mgp{position:relative;margin-top:20px;aspect-ratio:600/680;border-radius:20px;background:#2f3033;overflow:hidden;container-type:inline-size}
+.mgp__in{position:absolute;inset:0;--u:calc(100cqw/600)}
+.mgp__in img{position:absolute;display:block;height:auto}
+.mgp__bg{filter:blur(calc(var(--u)*3)) brightness(.45) saturate(.85);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 74%,transparent 94%);mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 74%,transparent 94%)}
+.mgp__bg--b,.mgp__fadeb{-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);mask-image:linear-gradient(to bottom,#000 72%,transparent 100%)}
+.mgp__glow{position:absolute;border-radius:calc(var(--u)*14);box-shadow:0 0 calc(var(--u)*40) rgba(255,255,255,.12)}
+.mgp__stem{position:absolute;width:calc(var(--u)*2.5);background:var(--mg-accent);border-radius:2px}
+.mgp__ol{position:absolute;border:calc(var(--u)*2.5) solid var(--mg-accent);box-sizing:border-box;box-shadow:0 0 calc(var(--u)*36) rgba(245,120,116,.18)}
+.mgp__dot{position:absolute;width:calc(var(--u)*12);height:calc(var(--u)*12);border-radius:50%;background:var(--mg-accent);transform:translate(-50%,-50%);box-shadow:0 0 0 calc(var(--u)*6) rgba(245,120,116,.25)}
+.mgp__lb{position:absolute;color:#fff;font-size:max(12px,calc(var(--u)*27));font-weight:500;line-height:1.25;letter-spacing:-.01em;white-space:nowrap}
+.mgp__tag{position:absolute;color:#9a9da3;font-size:max(11px,calc(var(--u)*25));font-weight:400;line-height:1.2;white-space:nowrap}
+.mgp__tag--on{color:#e9eaec;font-weight:600}
+.mgp__tag--c{transform:translateX(-50%)}
+.mgp__arw{position:absolute;overflow:visible}
+@media (max-width:1024px){.mgr{grid-template-columns:1fr;gap:56px}.mgr__d{min-height:0}.mgp{max-width:480px}}
+@media (max-width:768px){.mgr{margin-top:24px}.mgr__t{font-size:20px}.mgr__d{font-size:15px}.mgp{max-width:none}}
 </style>
 </head>
 <body class="page-mel-ai mg-page">
@@ -498,7 +513,7 @@
         <p class="mg-body">Behavioral data from 1,000+ users showed the drop-off. User testing showed three reasons why.</p>
       </div>
       <div class="mgf-scroll"><div class="mgf" id="mgFlow" role="img" aria-label="Four steps: the AI shows how to start, the user starts Interactive Mode by talking, the app switches modes, and Interactive Mode is on">
-        <img class="mgf__base" src="../../assets/images/mel-ai/flow/base.webp?v=5" width="2000" height="769" alt="" loading="lazy">
+        <img class="mgf__base" src="../../assets/images/mel-ai/flow/base.webp?v=6" width="2000" height="769" alt="" loading="lazy">
         <div class="mgf__s" aria-hidden="true">
           <div class="mgf__pill mgf__pill--ai" style="left:68px;top:546px">AI</div>
           <div class="mgf__pill mgf__pill--you" style="left:622px;top:546px">You</div>
@@ -518,9 +533,38 @@
       </div>
       <script>(function(){var f=document.getElementById('mgFlow');if(!f)return;var s=f.querySelector('.mgf__s');function fit(){s.style.transform='scale('+(f.clientWidth/2000)+')';f.classList.add('is-ready')}fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(f);else addEventListener('resize',fit)})();</script></div>
       <div class="mgr">
-        <div class="mgr__i"><span class="mgr__n">01</span><h3 class="mgr__t">Low discoverability</h3><p class="mgr__d">The AI's hint blended into the conversation.</p></div>
-        <div class="mgr__i"><span class="mgr__n">02</span><h3 class="mgr__t">Unfamiliar pattern</h3><p class="mgr__d">Users didn't expect a spoken phrase to start a mode.</p></div>
-        <div class="mgr__i"><span class="mgr__n">03</span><h3 class="mgr__t">Unclear transition</h3><p class="mgr__d">Users missed that the mode had changed.</p></div>
+        <div class="mgr__i">
+          <h3 class="mgr__t"><span class="mgr__n">01.</span> Low discoverability</h3>
+          <p class="mgr__d">The AI's hint blended into the conversation.</p>
+          <div class="mgp" aria-hidden="true"><div class="mgp__in">
+            <img class="mgp__bg" src="../../assets/images/mel-ai/flow/r1b.webp" alt="" loading="lazy" style="left:calc(var(--u)*5.3);top:calc(var(--u)*14.4);width:calc(var(--u)*577.5)">
+            <img src="../../assets/images/mel-ai/flow/r1b.webp" alt="" loading="lazy" style="left:calc(var(--u)*5.3);top:calc(var(--u)*14.4);width:calc(var(--u)*577.5);clip-path:inset(67.84% 2.91% 10.37% 5.09% round calc(var(--u)*18.9))">
+            <i class="mgp__ol" style="left:calc(var(--u)*36);top:calc(var(--u)*421);width:calc(var(--u)*528.7);height:calc(var(--u)*127.6);border-radius:calc(var(--u)*18)"></i>
+            <i class="mgp__stem" style="left:calc(var(--u)*99.7);top:calc(var(--u)*548.6);height:calc(var(--u)*23.4)"></i><i class="mgp__dot" style="left:calc(var(--u)*101);top:calc(var(--u)*548.6)"></i><span class="mgp__lb" style="left:calc(var(--u)*40);top:calc(var(--u)*580)">Hint shown as a plain subtitle</span>
+          </div></div>
+        </div>
+        <div class="mgr__i">
+          <h3 class="mgr__t"><span class="mgr__n">02.</span> Unfamiliar pattern</h3>
+          <p class="mgr__d">Users didn't expect a spoken phrase to start a mode.</p>
+          <div class="mgp" aria-hidden="true"><div class="mgp__in">
+            <img class="mgp__bg" src="../../assets/images/mel-ai/flow/q2.webp" alt="" loading="lazy" style="left:calc(var(--u)*110);top:calc(var(--u)*-77);width:calc(var(--u)*380)">
+            <img src="../../assets/images/mel-ai/flow/q2.webp" alt="" loading="lazy" style="left:calc(var(--u)*110);top:calc(var(--u)*-77);width:calc(var(--u)*380);clip-path:inset(81.17% 21.75% 13.00% 22.02% round calc(var(--u)*6));transform:scale(1.3);transform-origin:50.14% 84.1%">
+            <i class="mgp__ol" style="left:calc(var(--u)*162.1);top:calc(var(--u)*430.6);width:calc(var(--u)*276.8);height:calc(var(--u)*46.9);border-radius:calc(var(--u)*14)"></i>
+            <i class="mgp__stem" style="left:calc(var(--u)*299.3);top:calc(var(--u)*477.5);height:calc(var(--u)*94.5)"></i><i class="mgp__dot" style="left:calc(var(--u)*300.5);top:calc(var(--u)*477.5)"></i><span class="mgp__lb" style="left:calc(var(--u)*40);top:calc(var(--u)*580)">Users hesitated to start by voice</span>
+          </div></div>
+        </div>
+        <div class="mgr__i">
+          <h3 class="mgr__t"><span class="mgr__n">03.</span> Unclear transition</h3>
+          <p class="mgr__d">Users missed that the mode had changed.</p>
+          <div class="mgp" aria-hidden="true"><div class="mgp__in">
+            <span class="mgp__tag mgp__tag--c" style="left:calc(var(--u)*160);top:calc(var(--u)*64)">Regular call</span>
+            <svg class="mgp__arw" viewBox="0 0 48 16" style="left:calc(var(--u)*276);top:calc(var(--u)*71);width:calc(var(--u)*48);height:calc(var(--u)*16)"><path d="M2 8H43" stroke="rgba(255,255,255,.6)" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M36 2.5L43.5 8L36 13.5" stroke="rgba(255,255,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+            <span class="mgp__tag mgp__tag--on mgp__tag--c" style="left:calc(var(--u)*441);top:calc(var(--u)*64)">Interactive Mode</span>
+            <img class="mgp__bg mgp__bg--b" src="../../assets/images/mel-ai/flow/r3a.webp" alt="" loading="lazy" style="left:calc(var(--u)*40);top:calc(var(--u)*130);width:calc(var(--u)*240)">
+            <img class="mgp__fadeb" src="../../assets/images/mel-ai/flow/r3b.webp" alt="" loading="lazy" style="left:calc(var(--u)*320);top:calc(var(--u)*130);width:calc(var(--u)*242.5)">
+            <i class="mgp__stem" style="left:calc(var(--u)*439.8);top:calc(var(--u)*470);height:calc(var(--u)*102)"></i><i class="mgp__dot" style="left:calc(var(--u)*441);top:calc(var(--u)*470)"></i><span class="mgp__lb" style="left:calc(var(--u)*40);top:calc(var(--u)*580)">Nothing said the mode changed</span>
+          </div></div>
+        </div>
       </div>
     </div>
   </section>
@@ -530,10 +574,10 @@
     <div class="mg-container mg-stack">
       <div class="mg-text">
         <div class="mg-head">
-          <span class="mg-label mg-label--chip">WHY IT MATTERED</span>
-          <h2 class="mg-title">Interactive Mode was key to Mel's subscription growth,<br class="lt-br"> yet most users had never tried it.</h2>
+          <span class="mg-label mg-label--chip">OPPORTUNITY</span>
+          <h2 class="mg-title">Why it matters?</h2>
         </div>
-        <p class="mg-body">Users with longer calls tended to spend more time in Interactive Mode. Low adoption meant missing an opportunity to increase both engagement and revenue.</p>
+        <p class="mg-body">Subscription growth depended on longer calls. Users with the longest calls were mostly role-playing through Interactive Mode. Low adoption meant missing an opportunity to increase both engagement and revenue.</p>
       </div>
       <div class="mg-row">
         <div class="mg-panel">
@@ -970,7 +1014,7 @@
 <script>
 /* TEST ONLY: build left TOC from section labels */
 (function () {
-  var map = {'TRY IT':'Try it',OVERVIEW:'Overview',CONTEXT:'Context',PROBLEM:'Problem','WHY IT MATTERED':'Why It Mattered',GOAL:'Goal',EXPLORATION:'Exploration',HYPOTHESIS:'Hypothesis','DESIGN SOLUTION 1: ENTRY POINT':'Design Solution 1','DESIGN SOLUTION 2-1: CONVERSATIONAL ENGAGEMENT':'Design Solution 2',RESULT:'Result','LESSONS LEARNED':'Lessons Learned'};
+  var map = {'TRY IT':'Try it',OVERVIEW:'Overview',CONTEXT:'Context',PROBLEM:'Problem',OPPORTUNITY:'Opportunity',GOAL:'Goal',EXPLORATION:'Exploration',HYPOTHESIS:'Hypothesis','DESIGN SOLUTION 1: ENTRY POINT':'Design Solution 1','DESIGN SOLUTION 2-1: CONVERSATIONAL ENGAGEMENT':'Design Solution 2',RESULT:'Result','LESSONS LEARNED':'Lessons Learned'};
   var nav = document.createElement('nav'); nav.className = 'lt-toc'; nav.setAttribute('aria-label','On this page');
   var items = [];
   document.querySelectorAll('section .mg-label').forEach(function (l) {
