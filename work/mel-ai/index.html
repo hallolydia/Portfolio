@@ -232,7 +232,7 @@
 .mgf.is-ready .mgf__s{visibility:visible}
 .mgf__pill{position:absolute;padding:7px 15px 8px;border-radius:9px;font:700 24px/1 Manrope,sans-serif;letter-spacing:.03em;color:#fff;box-shadow:0 4px 12px rgba(20,24,40,.22)}
 .mgf__pill--ai{background:#26272f}.mgf__pill--you{background:#F26F6C}
-.mgf__scr{position:absolute;top:146px;width:296px;height:641px;overflow:hidden;isolation:isolate;clip-path:inset(0 round 22px);transform:translateZ(0);background:#15161b}
+.mgf__scr{position:absolute;top:146px;width:296px;height:641px;overflow:hidden;isolation:isolate;clip-path:inset(0 round 30px);transform:translateZ(0);background:#15161b}
 .mgf__scr--3{left:1133px}.mgf__scr--4{left:1607px}
 .mgf__ph{position:absolute;inset:-12px;width:calc(100% + 24px);height:calc(100% + 24px);object-fit:cover;filter:blur(24px) saturate(.5) brightness(.85);will-change:opacity,transform}
 .mgf__ph--a{animation:mgf-pa var(--T) ease-in-out infinite}
@@ -249,13 +249,13 @@
 .mgf__dots i:nth-child(2){animation-delay:.78s}.mgf__dots i:nth-child(3){animation-delay:.96s}
 .mgf__rv{position:absolute;inset:0;animation:mgf-rv var(--T) infinite;will-change:filter,transform,opacity}
 .mgf__rv img{display:block;width:296px;height:641px}
-@keyframes mgf-pa{0%{opacity:.9;transform:scale(1.03) translate(-4px,3px)}22%{opacity:.9}46%{opacity:0;transform:scale(1.08) translate(6px,-5px)}100%{opacity:0}}
-@keyframes mgf-pb{0%,12%{opacity:0;transform:scale(1.08) translate(6px,5px)}44%{opacity:.85;transform:scale(1.03) translate(-4px,-3px)}100%{opacity:.85;transform:scale(1)}}
-@keyframes mgf-pre{0%{opacity:.55;transform:scale(1.04)}30%{opacity:.8;transform:scale(1.07)}50%,88%{opacity:0}96%,100%{opacity:.55;transform:scale(1.04)}}
+@keyframes mgf-pa{0%{opacity:.9;transform:scale(1.03) translate(-4px,3px)}10%{opacity:.9}22%{opacity:0;transform:scale(1.08) translate(6px,-5px)}100%{opacity:0}}
+@keyframes mgf-pb{0%,4%{opacity:0;transform:scale(1.08) translate(6px,5px)}20%{opacity:.85;transform:scale(1.03) translate(-4px,-3px)}100%{opacity:.85;transform:scale(1)}}
+@keyframes mgf-pre{0%{opacity:.55;transform:scale(1.04)}8%{opacity:.8;transform:scale(1.06)}16%,88%{opacity:0}96%,100%{opacity:.55;transform:scale(1.04)}}
 @keyframes mgf-gl{from{transform:translate(-30px,30px) scale(.9);opacity:.25}to{transform:translate(30px,-20px) scale(1.15);opacity:.55}}
 @keyframes mgf-up{0%{opacity:0;transform:translateY(14px) scale(.98);filter:blur(4px);animation-timing-function:cubic-bezier(.3,1.5,.5,1)}5%{opacity:1;transform:none;filter:blur(0)}92%{opacity:1;transform:none;filter:none;animation-timing-function:ease-in}97%,100%{opacity:0;transform:translateY(-3px);filter:blur(2px)}}
 @keyframes mgf-dt{0%{opacity:.25;transform:translateY(0)}22%{opacity:1;transform:translateY(-3px)}44%{opacity:.25;transform:translateY(0)}100%{opacity:.25;transform:translateY(0)}}
-@keyframes mgf-rv{0%,36%{opacity:0;filter:blur(16px);transform:scale(1.05);animation-timing-function:cubic-bezier(.16,1,.3,1)}50%{opacity:1;filter:blur(0);transform:scale(1)}88%{opacity:1;filter:blur(0);transform:scale(1);animation-timing-function:ease-in}96%,100%{opacity:0;filter:blur(14px);transform:scale(1.03)}}
+@keyframes mgf-rv{0%,10%{opacity:0;filter:blur(16px);transform:scale(1.05);animation-timing-function:cubic-bezier(.16,1,.3,1)}20%{opacity:1;filter:blur(0);transform:scale(1)}88%{opacity:1;filter:blur(0);transform:scale(1);animation-timing-function:ease-in}96%,100%{opacity:0;filter:blur(14px);transform:scale(1.03)}}
 @media (prefers-reduced-motion:reduce){.mgf__s *{animation:none!important}.mgf__rv{opacity:1;filter:none;transform:none}.mgf__txt span{opacity:1}.mgf__ph--a,.mgf__shade--pre,.mgf__ph--pre{opacity:0}}
 </style>
 </head>
@@ -491,7 +491,7 @@
         <p class="mg-body">Behavioral data from 1,000+ users revealed three barriers: users didn't know the mode existed, weren't sure how to start, and couldn't tell which mode they were in once inside.</p>
       </div>
       <div class="mgf-scroll"><div class="mgf" id="mgFlow" role="img" aria-label="Four steps: the AI shows how to start, the user starts Interactive Mode by talking, the app switches modes, and Interactive Mode is on">
-        <img class="mgf__base" src="../../assets/images/mel-ai/flow/base.webp?v=2" width="2000" height="769" alt="" loading="lazy">
+        <img class="mgf__base" src="../../assets/images/mel-ai/flow/base.webp?v=4" width="2000" height="769" alt="" loading="lazy">
         <div class="mgf__s" aria-hidden="true">
           <div class="mgf__pill mgf__pill--ai" style="left:68px;top:546px">AI</div>
           <div class="mgf__pill mgf__pill--you" style="left:622px;top:546px">You</div>
