@@ -17,6 +17,7 @@
   --mg-source:      #cacaca;
   --mg-muted:       #b4b9be;
   --mg-card-title:  #333944;
+  --mg-card-line:   #E5E6ED;   /* hairline on the light gray cards */
   --mg-card-body:   #5d677b;
   --mg-stat-title:  #616773;
   --mg-stat-num:    #000000;
