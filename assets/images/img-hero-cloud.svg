@@ -42,7 +42,10 @@
   50.2%, 100%   { opacity: 1; transform: scale(1); }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+/* Hover replay: script.js reloads this file as #h1 or #h2, which jumps to just before the wind-up so the rumble starts right away */
+#h1:target ~ .cloud, #h1:target ~ * .cloud, #h2:target ~ .cloud, #h2:target ~ * .cloud, #h1:target ~ .cloud path, #h1:target ~ * .cloud path, #h2:target ~ .cloud path, #h2:target ~ * .cloud path, #h1:target ~ .bolt, #h1:target ~ * .bolt, #h2:target ~ .bolt, #h2:target ~ * .bolt { animation-delay: -2s; }
 </style>
+<g id="h1"/><g id="h2"/>
 <g class="drop d1">
 <path d="M55.9753 63.6474C56.4612 62.4544 59.382 59.7204 60.8393 58.4048C61.1822 58.0955 61.7085 58.3223 61.7346 58.7902C61.8473 60.7807 62.0047 64.8411 61.5188 66.0342C60.8677 67.6349 59.0983 68.3991 57.5675 67.7399C56.0368 67.0806 55.3241 65.2481 55.9753 63.6474Z" fill="#121212"/>
 </g>
