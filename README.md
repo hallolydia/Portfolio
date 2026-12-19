@@ -134,7 +134,7 @@
 
 | Key | Text |
 |-----|------|
-| `hero.headline` | Hi, I'm Lydia, a product designer who brings AI experiences to life through motion and interaction. |
+| `hero.headline` | Hi, I'm Lydia, a product designer who brings AI experiences to life by bridging design and engineering. |
 | `gnb.cta` | LinkedIn (hover: Let's Talk!) |
 | `gnb.cta.url` | `https://www.linkedin.com/in/lydiaux/` |
 
