@@ -18,6 +18,7 @@
   --mg-muted:       #b4b9be;
   --mg-card-title:  #333944;
   --mg-card-line:   #E5E6ED;   /* hairline on the light gray cards */
+  --mg-card-line-accent: #F7D9DA; /* same hairline on the pink selected card */
   --mg-card-body:   #5d677b;
   --mg-stat-title:  #616773;
   --mg-stat-num:    #000000;
@@ -121,6 +122,18 @@
 .mg-panel {
   border-radius: 24px;
   overflow: hidden;
+}
+
+/* Hairline on the gray panels whose card background is baked into the image (follows the panel's own radius) */
+.mg-panel:not(.mg-panel--line) { position: relative; }
+.mg-panel:not(.mg-panel--line)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--mg-card-line);
+  pointer-events: none;
+  z-index: 5;
 }
 
 /* Figma 7058:116237: before/after are two 610px cards, 28px apart (1248px total) */
@@ -1070,3 +1083,10 @@ body.mg-page .lt-hyp__card .mg-label { font-size: 12px; }
     .cg-words span { left:0; right:0; }
   }
   @media (prefers-reduced-motion: reduce) { .cg-head, .cg-sub, .cg-clip, .cg-words span { transition:none; } .cg-glow::before { animation:none; } }
+
+/* Hairline on every light gray card so they read as one set (inset: does not change card size) */
+.mg-explore__card,
+.mg-result,
+.mg-option,
+.mg-try__panel { box-shadow: inset 0 0 0 1px var(--mg-card-line); }
+.mg-option--selected { box-shadow: inset 0 0 0 1px var(--mg-card-line-accent); }
