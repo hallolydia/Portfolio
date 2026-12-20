@@ -52,7 +52,7 @@ Portfolio/
 
 ## Locked copy
 
-- Hero: `Hi, I'm Lydia, a product designer who makes complex tech feel simple and ships products with AI.`
+- Hero: `Hi, I'm Lydia, a product designer who brings complex tech to life and ships products with AI.`
 - GNB CTA: `LinkedIn` (hover: `Let's Talk!`)
 
 ## 작업 지침
