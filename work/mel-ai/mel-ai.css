@@ -25,7 +25,9 @@
   --mg-stat-sub:    #9095a0;
   --mg-circle-shadow: rgba(255, 161, 162, 0.2);
   --mg-hypo-bg:     #fff5f6;
-  --mg-selected-top:#fff5f6;
+  --mg-selected-top:#f2f4ff;
+  --mg-blue:        #5667e8; /* selected option: blue reads as 'chosen', red reads as warning */
+  --mg-blue-line:   #d6dbfa;
 }
 
 /* Shared content column: 1360 frame − 40px side padding = 1280 */
@@ -523,7 +525,7 @@
   white-space: pre;
 }
 
-.mg-option__tag--selected { color: var(--mg-accent); }
+.mg-option__tag--selected { color: var(--mg-blue); }
 
 .mg-option__title {
   display: flex;
@@ -1089,4 +1091,4 @@ body.mg-page .lt-hyp__card .mg-label { font-size: 12px; }
 .mg-result,
 .mg-option,
 .mg-try__panel { box-shadow: inset 0 0 0 1px var(--mg-card-line); }
-.mg-option--selected { box-shadow: inset 0 0 0 1px var(--mg-card-line-accent); }
+.mg-option--selected { box-shadow: inset 0 0 0 1px var(--mg-blue-line); }

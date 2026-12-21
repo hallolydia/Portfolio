@@ -296,6 +296,37 @@
 @media (max-width:768px){.mg-panel--goal{padding:8px 10px}}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
+@media (min-width:1025px){.mg-options{gap:20px}.mg-options .mg-option{padding:20px 16px}}
+/* Option 1: tap the star, Date mode and Role-play spring up from it (touch dot shows the tap) */
+.o1{--t:7s}
+.o1 .o1__b,.o1 .o1__star,.o1 .o1__dot,.o1 .o1__l{position:absolute;display:block}
+.o1 .o1__b,.o1 .o1__star{width:calc(var(--u)*26.67);height:calc(var(--u)*26.67);border-radius:50%;background:rgba(255,255,255,.34);display:grid;place-items:center}
+.o1 .o1__b svg,.o1 .o1__b img{width:calc(var(--u)*14);height:calc(var(--u)*14);display:block}
+.o1 .o1__star svg{width:calc(var(--u)*15);height:calc(var(--u)*15)}
+.o1 .o1__star{left:calc(var(--u)*212.67);top:calc(var(--u)*72.67);animation:o1star var(--t) infinite}
+.o1 .o1__b--dt{left:calc(var(--u)*212.4);top:calc(var(--u)*40);animation:o1dt var(--t) cubic-bezier(.3,0,.2,1) infinite}
+.o1 .o1__b--rp{left:calc(var(--u)*212.4);top:calc(var(--u)*6.67);animation:o1rp var(--t) cubic-bezier(.3,0,.2,1) infinite}
+.o1 .o1__l{right:calc(var(--u)*47.3);color:#fff;font:500 calc(var(--u)*9.5)/1 'Manrope',sans-serif;white-space:nowrap;opacity:0}
+.o1 .o1__l--dt{top:calc(var(--u)*48.6);animation:o1ldt var(--t) infinite}
+.o1 .o1__l--rp{top:calc(var(--u)*15.3);animation:o1lrp var(--t) infinite}
+.o1 .o1__dot{left:calc(var(--u)*213);top:calc(var(--u)*74);width:calc(var(--u)*40);height:calc(var(--u)*40);border-radius:50%;background:rgba(255,255,255,.55);border:calc(var(--u)*1.5) solid rgba(255,255,255,.95);box-shadow:0 0 0 calc(var(--u)*.5) rgba(20,24,40,.14),0 calc(var(--u)*1.8) calc(var(--u)*6.5) rgba(10,14,30,.3);box-sizing:border-box;opacity:0;animation:o1dot var(--t) infinite}
+@keyframes o1star{0%,17%{transform:scale(1)}20.5%{transform:scale(.86)}26%{transform:scale(1.09)}31%,100%{transform:scale(1)}}
+@keyframes o1dot{0%,9%{opacity:0;transform:translate(calc(var(--u)*20),calc(var(--u)*22)) scale(1)}16%{opacity:1;transform:none}20.5%{transform:scale(.76)}26%{transform:scale(1)}31%{opacity:1}38%,100%{opacity:0;transform:translate(calc(var(--u)*5),calc(var(--u)*6)) scale(1.06)}}
+@keyframes o1dt{0%,22%{opacity:0;transform:translateY(calc(var(--u)*34)) scale(.35)}31%{opacity:1;transform:translateY(calc(var(--u)*-3.5)) scale(1.1)}36%{transform:translateY(calc(var(--u)*1)) scale(.97)}40%,86%{opacity:1;transform:none}94%,100%{opacity:0;transform:translateY(calc(var(--u)*14)) scale(.6)}}
+@keyframes o1rp{0%,25%{opacity:0;transform:translateY(calc(var(--u)*68)) scale(.35)}34.5%{opacity:1;transform:translateY(calc(var(--u)*-4)) scale(1.1)}39.5%{transform:translateY(calc(var(--u)*1.2)) scale(.97)}43%,86%{opacity:1;transform:none}94%,100%{opacity:0;transform:translateY(calc(var(--u)*28)) scale(.6)}}
+@keyframes o1ldt{0%,33%{opacity:0;transform:translateX(calc(var(--u)*8))}41%,86%{opacity:1;transform:none}92%,100%{opacity:0;transform:translateX(calc(var(--u)*6))}}
+@keyframes o1lrp{0%,36%{opacity:0;transform:translateX(calc(var(--u)*8))}44%,86%{opacity:1;transform:none}92%,100%{opacity:0;transform:translateX(calc(var(--u)*6))}}
+/* Option 2: the 3D heart squashes and stretches like a jelly, with a clear size change */
+/* Option 3: the rainbow orb turns steadily and breathes, calm enough not to pull attention */
+.o2__heart{position:absolute;display:block;transform-origin:50% 62%;animation:o2jelly 2.6s infinite;will-change:transform}
+@keyframes o2jelly{0%,60%,100%{transform:scale(1,1) translateY(0)}9%{transform:scale(1.1,.92) translateY(calc(var(--u)*.5))}22%{transform:scale(.95,1.07) translateY(calc(var(--u)*-1.1))}35%{transform:scale(1.04,.98) translateY(0)}47%{transform:scale(.99,1.01)}}
+/* Option 3: the orb keeps its own soft color drift and only breathes slowly, no spinning */
+.o3__orb{position:absolute;left:calc(var(--u)*207.33);top:calc(var(--u)*77.45);width:calc(var(--u)*21.33);height:calc(var(--u)*21.33);transform:translateZ(0);animation:o3breathe 4.2s cubic-bezier(.45,0,.25,1) infinite}
+.o3__vid{position:absolute;inset:6.26%;width:87.48%;height:87.48%;border-radius:50%;object-fit:cover;display:block}
+.o3__ring{position:absolute;inset:0;width:100%;height:100%;display:block}
+@keyframes o3breathe{0%,100%{transform:translateZ(0) scale(1)}50%{transform:translateZ(0) scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.o1 *,.o2__heart,.o3__orb{animation:none!important}.o1 .o1__b,.o1 .o1__l{opacity:1}.o1 .o1__dot{display:none}}
+.mg-options .mg-option__txt{display:flex;flex-direction:column;align-items:center;gap:6px;width:100%}
 .mg-options .mg-option__tag{font-size:12px;line-height:16px}
 .mg-options .mg-option__title{font-size:15px;line-height:20px}
 .mg-options .mg-option__title img{width:20px;height:20px}
@@ -676,12 +707,12 @@
           <span class="mg-label mg-label--chip">SOLUTION</span>
           <h2 class="mg-title">I made three design decisions to help users find and enter Interactive Mode.</h2>
         </div>
-        <p class="mg-body">Users in a casual call won't look for a new feature. So the entry had to be easy to spot, easy to understand, and worth a tap.</p>
+        <p class="mg-body">Users in a casual call won't look for a new feature. So the entry had to be quick to find, familiar to use, and worth a tap.</p>
       </div>
       <div class="mgd">
         <div class="mgd__c">
           <span class="mgd__n">01</span>
-          <h3 class="mgd__t">Easy to spot</h3>
+          <h3 class="mgd__t">Quick discovery</h3>
           <p class="mgd__d">The entry sits inside the call, so users never have to leave it to find it.</p>
         </div>
         <div class="mgd__c">
@@ -705,48 +736,44 @@
         <div class="mg-text mg-text--g20">
           <div class="mg-head mg-head--g12">
             <span class="mg-label mg-label--chip">DESIGN SOLUTION 1: ENTRY POINT</span>
-            <h2 class="mg-title">Making Interactive Mode easier to discover<br>without disrupting the conversation</h2>
+            <h2 class="mg-title">In usability testing, button design shaped how easily users found Interactive Mode.</h2>
           </div>
-          <p class="mg-body">To balance seamlessness with discoverability, I explored three entry button designs and chose a curiosity-driven CTA.</p>
+          <p class="mg-body">I tidied the call UI around the three decisions and added a button that is quick to find, familiar, and curiosity-driven. Then I ran usability tests on three designs to see which one users noticed and tapped most.</p>
         </div>
         <div class="mg-options">
           <article class="mg-option">
             <div class="mg-option__head">
-              <span class="mg-option__tag">OPTION A</span>
-              <h3 class="mg-option__title"><img src="../../assets/images/mel-ai/icon-option-a.svg" width="22" height="22" alt="">Hidden behind an extra step</h3>
+              <span class="mg-option__tag">OPTION 1: ICON MENU</span>
             </div>
             <div class="mg-option__body">
-              <div class="mg-option__shot"><img src="../../assets/images/mel-ai/option-a.webp" width="250" height="130" alt="Mode menu hidden behind an extra icon" loading="lazy"></div>
-              <p class="mg-option__desc">Users had to tap an unfamiliar icon<br>before discovering the two modes.</p>
+              <div class="mg-option__shot"><div class="mg-live o1"><img src="../../assets/images/mel-ai/option-a-base.webp?v=1" width="250" height="130" alt="Tapping the star button opens a menu with Role-play and Date mode buttons" loading="lazy"><div class="mg-live__stage" style="--u: calc(100cqw / 250)"><span class="o1__l o1__l--rp">Role-play</span><span class="o1__b o1__b--rp"><svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h7A2.5 2.5 0 0 1 15 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 3 16.5z" fill="#fff"/><path d="M16.4 10.6l3.7-2.5c.5-.3 1.1 0 1.1.6v6.6c0 .6-.6.9-1.1.6l-3.7-2.5z" fill="#fff"/></svg></span><span class="o1__l o1__l--dt">Date mode</span><span class="o1__b o1__b--dt"><img src="../../assets/images/mel-ai/icon-date-heart.svg" alt=""></span><span class="o1__star"><svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><path d="M14.5 4.5l1.9 6 6 1.9-6 1.9-1.9 6-1.9-6-6-1.9 6-1.9z" fill="#fff"/><path d="M5.5 3.5v4M3.5 5.5h4M5.5 16.5v4M3.5 18.5h4" stroke="#fff" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg></span><span class="o1__dot"></span></div></div></div>
+              <div class="mg-option__txt"><h3 class="mg-option__title"><img src="../../assets/images/mel-ai/icon-option-a.svg" width="22" height="22" alt="">Low visibility</h3><p class="mg-option__desc">Users had to open a menu first, and the plain look blended into the call.</p></div>
             </div>
           </article>
           <article class="mg-option">
             <div class="mg-option__head">
-              <span class="mg-option__tag">OPTION B</span>
-              <h3 class="mg-option__title"><img src="../../assets/images/mel-ai/icon-option-b.svg" width="22" height="22" alt="">Too disruptive</h3>
+              <span class="mg-option__tag">OPTION 2: HEART BUTTON</span>
             </div>
             <div class="mg-option__body">
-              <div class="mg-option__shot"><div class="mg-live"><img src="../../assets/images/mel-ai/option-b.webp" width="250" height="130" alt="Prominent pink prompt with a heart button" loading="lazy">
+              <div class="mg-option__shot"><div class="mg-live"><img src="../../assets/images/mel-ai/option-b-base.webp?v=1" width="250" height="130" alt="Prominent pink prompt with a heart button" loading="lazy">
           <div class="mg-live__stage" style="--u: calc(100cqw / 250)">
-            <div class="mg-live__clip" style="left:calc(var(--u) * 211.34);top:calc(var(--u) * 77);width:calc(var(--u) * 21.33);height:calc(var(--u) * 21.33);border-radius:calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0);background:rgb(3,3,4)"><img class="mg-live__media" style="left:calc(var(--u) * 0);top:calc(var(--u) * 0);width:calc(var(--u) * 21.33);height:calc(var(--u) * 21.33);object-fit:cover" src="../../assets/images/mel-ai/anim/heart.webp" alt=""></div>
+            <img class="mg-live__ov o2__heart" style="left:calc(var(--u) * 211.34);top:calc(var(--u) * 77);width:calc(var(--u) * 21.33);height:calc(var(--u) * 21.33)" src="../../assets/images/mel-ai/anim/heart.webp?v=2" alt="">
           </div>
         </div></div>
-              <p class="mg-option__desc">The prominent prompt made the feature clear, but competed with the conversation.</p>
+              <div class="mg-option__txt"><h3 class="mg-option__title"><img src="../../assets/images/mel-ai/icon-option-b.svg" width="22" height="22" alt="">Too distracting</h3><p class="mg-option__desc">The 3D heart and bold motion pulled some users' eyes from the chat.</p></div>
             </div>
           </article>
           <article class="mg-option mg-option--selected">
             <div class="mg-option__head">
-              <span class="mg-option__tag mg-option__tag--selected">SELECTED DIRECTION</span>
-              <h3 class="mg-option__title"><img src="../../assets/images/mel-ai/icon-option-selected.svg" width="22" height="22" alt="">Curiosity-driven CTA</h3>
+              <span class="mg-option__tag mg-option__tag--selected">OPTION 3: BRAND ORB</span>
             </div>
             <div class="mg-option__body">
-              <div class="mg-option__shot"><div class="mg-live"><img src="../../assets/images/mel-ai/option-selected.webp" width="250" height="130" alt="Subtle animated branded CTA" loading="lazy">
+              <div class="mg-option__shot"><div class="mg-live"><img src="../../assets/images/mel-ai/option-selected-base.webp?v=1" width="250" height="130" alt="Subtle animated branded CTA" loading="lazy">
           <div class="mg-live__stage" style="--u: calc(100cqw / 250)">
-            <div class="mg-live__clip" style="left:calc(var(--u) * 208.7);top:calc(var(--u) * 78.71);width:calc(var(--u) * 18.67);height:calc(var(--u) * 18.67);border-radius:calc(var(--u) * 9.33) calc(var(--u) * 9.33) calc(var(--u) * 9.33) calc(var(--u) * 9.33)"><video class="mg-live__media" style="left:calc(var(--u) * -6.79);top:calc(var(--u) * -5.94);width:calc(var(--u) * 30.55);height:calc(var(--u) * 30.55);object-fit:fill" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/sphere.webm" type="video/webm"><source src="../../assets/images/thumb-mel/sphere.mp4" type="video/mp4"></video></div>
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/option-selected-01.webp" alt="" style="left:calc(var(--u) * 202.03);top:calc(var(--u) * 74.71);width:calc(var(--u) * 32.5);height:calc(var(--u) * 32);clip-path:inset(calc(var(--u) * 4) calc(var(--u) * 7.17) calc(var(--u) * 9.33) calc(var(--u) * 6.67) round calc(var(--u) * 9.33) calc(var(--u) * 9.33) calc(var(--u) * 9.33) calc(var(--u) * 9.33))">
+            <div class="o3__orb"><video class="o3__vid" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/sphere.webm" type="video/webm"><source src="../../assets/images/thumb-mel/sphere.mp4" type="video/mp4"></video><img class="o3__ring" src="../../assets/images/thumb-mel/sphere-ring.svg" alt=""></div>
           </div>
         </div></div>
-              <p class="mg-option__desc">An animated, branded CTA invited exploration without interrupting the conversation.</p>
+              <div class="mg-option__txt"><h3 class="mg-option__title"><img src="../../assets/images/mel-ai/icon-option-selected-blue.svg" width="22" height="22" alt="">Noticed, not distracting</h3><p class="mg-option__desc">It matches the other buttons yet stands out with Mel's brand and gentle motion. Users responded to it most.</p></div>
             </div>
           </article>
         </div>
