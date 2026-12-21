@@ -183,7 +183,7 @@
 @media (min-width: 1025px) {
   .mg-cover,
   .mg-stack > .mg-panel, .mg-stack > .mg-row, .mg-stack > .mg-explore,
-  .mg-stack > .mg-options, .mg-stack > .mg-panel-wrap--680, .mg-stack > .mgf-scroll, .mg-stack > .mgr, .mg-stack > .mgtt, .mg-stack > .mgd,
+  .mg-stack > .mgb, .mg-stack > .mg-options, .mg-stack > .mg-panel-wrap--680, .mg-stack > .mgf-scroll, .mg-stack > .mgr, .mg-stack > .mgtt, .mg-stack > .mgd,
   .mg-container > .mg-split, .mg-hypo .lt-hyp,
   .whats-next .work-grid { width: min(calc(100% + (100cqw - 1100px) / 2), 1280px); max-width: none; }
   /* cqw = section width without the scrollbar */
@@ -205,7 +205,7 @@
   }
   .mg-cover,
   .mg-stack > .mg-panel, .mg-stack > .mg-row, .mg-stack > .mg-explore,
-  .mg-stack > .mg-options, .mg-stack > .mg-panel-wrap--680, .mg-stack > .mgf-scroll, .mg-stack > .mgr, .mg-stack > .mgtt, .mg-stack > .mgd,
+  .mg-stack > .mgb, .mg-stack > .mg-options, .mg-stack > .mg-panel-wrap--680, .mg-stack > .mgf-scroll, .mg-stack > .mgr, .mg-stack > .mgtt, .mg-stack > .mgd,
   .mg-container > .mg-split, .mg-hypo .lt-hyp,
   .whats-next .work-grid { width: auto; max-width: 1280px; }
   .mg-hero__text, .mg-text, .mg-head, .mg-container > .mg-stack > .mg-text,
@@ -368,6 +368,14 @@
 .mg-options--motion .mg-option__shot .mg-live{aspect-ratio:250/84;overflow:hidden}
 .mg-options--motion .mg-option__shot .mg-live>img{position:absolute;left:0;top:calc(100cqw*-46/250);width:100%;height:auto}
 .mg-options--motion .mg-live__stage{transform:translateY(calc(100cqw*-46/250))}
+.mgb{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:stretch}
+.mgb__cards{display:flex;flex-direction:column;gap:20px}
+.mgb__cards .mgd__c{flex:1}
+.mgb__panel{display:flex;justify-content:center;align-items:flex-start;gap:12px;padding:32px 12px 0;position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(180deg,#F3F6F9 4%,#FCFCFD 100%)}
+.mgb__panel::after{content:"";position:absolute;inset:0;border-radius:18px;box-shadow:inset 0 0 0 1px var(--mg-card-line);pointer-events:none}
+.mgb__ph{width:calc(50% - 6px);filter:drop-shadow(0 10px 20px rgba(20,24,40,.16)) drop-shadow(0 2px 5px rgba(20,24,40,.08))}
+.mgb__ph video{display:block;width:100%;height:auto;aspect-ratio:450/844;border-radius:14px 14px 0 0;background:#fff}
+@media (max-width:1024px){.mgb{grid-template-columns:1fr}.mgb__panel{max-height:300px}}
 .mgd--2{grid-template-columns:repeat(2,1fr)}
 @media (max-width:1024px){.mgd{grid-template-columns:1fr;gap:40px}.mgd__c{padding:22px 22px 24px}.mgd__n{margin-bottom:20px}}
 .mgtt{display:grid;grid-template-columns:1fr 1fr;gap:28px}
@@ -813,17 +821,23 @@
       </div>
       <div class="mg-stack">
         <div class="mg-text mg-text--g20">
-          <h2 class="mg-title mg-title--tight">Why I chose Brand Icon</h2>
-          <p class="mg-body">The icon menu kept the call immersive but was hard to find. The heart button was easy to find but broke the immersion. Brand Icon was the only one that did both. I added a white gradient so it blends in with the other buttons, then tuned how much it should move.</p>
+          <h2 class="mg-title mg-title--tight">How I tuned Brand Icon</h2>
+          <p class="mg-body">Brand Icon had to feel like Mel and sit naturally in the call. Then I tested three motions with 5 users.</p>
+        </div>
+        <div class="mgb">
+          <div class="mgb__cards">
+            <div class="mgd__c"><span class="mgd__n">PRIORITIZED</span><h3 class="mgd__t">Balance over impact</h3><p class="mgd__d">An entry users notice, but never at the cost of the call.</p></div>
+            <div class="mgd__c"><span class="mgd__n">GAVE UP</span><h3 class="mgd__t">Maximum visibility</h3><p class="mgd__d">A bolder button gets noticed faster, but it would break the call.</p></div>
+          </div>
+          <div class="mgb__panel">
+            <div class="mgb__ph"><video autoplay muted loop playsinline preload="metadata" poster="../../assets/images/mel-ai/brand-open.webp" aria-label="Mel opening screen with a rainbow gradient that keeps shifting"><source src="../../assets/images/mel-ai/brand-open.webm" type="video/webm"><source src="../../assets/images/mel-ai/brand-open.mp4" type="video/mp4"></video></div>
+            <div class="mgb__ph"><video autoplay muted loop playsinline preload="metadata" poster="../../assets/images/mel-ai/brand-loading.webp" aria-label="Mel loading screen with a rainbow blob that keeps morphing"><source src="../../assets/images/mel-ai/brand-loading.webm" type="video/webm"><source src="../../assets/images/mel-ai/brand-loading.mp4" type="video/mp4"></video></div>
+          </div>
         </div>
         <div class="mg-options mg-options--motion" id="motion-cards">
-          <article class="mg-option"><div class="mg-option__head"><span class="mg-option__tag">MOTION 1: CONSTANT SWIRL</span></div><div class="mg-option__body"><div class="mg-option__shot"><div class="mg-live"><img src="../../assets/images/mel-ai/option-selected-base.webp?v=1" width="250" height="130" alt="Orb button with a constantly swirling gradient" loading="lazy"><div class="mg-live__stage" style="--u: calc(100cqw / 250)"><div class="o3__orb o3__orb--pulse"><div class="o3__glow o3__glow--still"></div><img class="o3__img" src="../../assets/images/mel-ai/orb-ring.webp?v=1" alt=""></div></div></div></div><div class="mg-option__txt"><h3 class="mg-option__title"><img src="../../assets/images/mel-ai/icon-option-a.svg" width="22" height="22" alt="">Easy to find, not immersive</h3><p class="mg-option__desc">A constant swirl that pulses in size. Easy to spot, but it kept pulling eyes from the chat.</p></div></div></article>
-          <article class="mg-option mg-option--selected"><div class="mg-option__head"><span class="mg-option__tag mg-option__tag--selected">MOTION 2: IDLE, THEN NUDGE</span></div><div class="mg-option__body"><div class="mg-option__shot"><div class="mg-live"><img src="../../assets/images/mel-ai/option-selected-base.webp?v=1" width="250" height="130" alt="Orb button that rests, then gives a soft double pulse" loading="lazy"><div class="mg-live__stage" style="--u: calc(100cqw / 250)"><div class="o3__orb o3__orb--nudge"><img class="o3__img" src="../../assets/images/mel-ai/orb-ring-slow.webp?v=1" alt=""></div></div></div></div><div class="mg-option__txt"><h3 class="mg-option__title"><img src="../../assets/images/mel-ai/icon-option-selected-blue.svg" width="22" height="22" alt="">Easy to find and immersive</h3><p class="mg-option__desc">4 of 5 users noticed it. 1 of 5 felt distracted.</p></div></div></article>
+          <article class="mg-option"><div class="mg-option__head"><span class="mg-option__tag">MOTION 1: PULSING SWIRL</span></div><div class="mg-option__body"><div class="mg-option__shot"><div class="mg-live"><img src="../../assets/images/mel-ai/option-selected-base.webp?v=1" width="250" height="130" alt="Orb button with a constantly swirling gradient" loading="lazy"><div class="mg-live__stage" style="--u: calc(100cqw / 250)"><div class="o3__orb o3__orb--pulse"><div class="o3__glow o3__glow--still"></div><img class="o3__img" src="../../assets/images/mel-ai/orb-ring.webp?v=1" alt=""></div></div></div></div><div class="mg-option__txt"><h3 class="mg-option__title"><img src="../../assets/images/mel-ai/icon-option-a.svg" width="22" height="22" alt="">Easy to find, not immersive</h3><p class="mg-option__desc">A constant swirl that pulses in size. Easy to spot, but it kept pulling eyes from the chat.</p></div></div></article>
+          <article class="mg-option mg-option--selected"><div class="mg-option__head"><span class="mg-option__tag mg-option__tag--selected">MOTION 2: SLOW SWIRL</span></div><div class="mg-option__body"><div class="mg-option__shot"><div class="mg-live"><img src="../../assets/images/mel-ai/option-selected-base.webp?v=1" width="250" height="130" alt="Orb button with a slowly swirling gradient" loading="lazy"><div class="mg-live__stage" style="--u: calc(100cqw / 250)"><div class="o3__orb o3__orb--nudge"><img class="o3__img" src="../../assets/images/mel-ai/orb-ring-slow.webp?v=1" alt=""></div></div></div></div><div class="mg-option__txt"><h3 class="mg-option__title"><img src="../../assets/images/mel-ai/icon-option-selected-blue.svg" width="22" height="22" alt="">Easy to find and immersive</h3><p class="mg-option__desc">4 of 5 noticed it. 1 of 5 felt distracted.</p></div></div></article>
           <article class="mg-option"><div class="mg-option__head"><span class="mg-option__tag">MOTION 3: RIPPLE</span></div><div class="mg-option__body"><div class="mg-option__shot"><div class="mg-live"><img src="../../assets/images/mel-ai/option-selected-base.webp?v=1" width="250" height="130" alt="Orb button with a ring that ripples out" loading="lazy"><div class="mg-live__stage" style="--u: calc(100cqw / 250)"><div class="o3__orb o3__orb--still o3__orb--glow o3__orb--ripple"><div class="o3__halo"></div><div class="o3__halo o3__halo--2"></div><img class="o3__img" src="../../assets/images/mel-ai/orb-plain-slow.webp?v=1" alt=""></div></div></div></div><div class="mg-option__txt"><h3 class="mg-option__title"><img src="../../assets/images/mel-ai/icon-option-a.svg" width="22" height="22" alt="">Easy to find, not immersive</h3><p class="mg-option__desc">A ring keeps rippling out of the button. Easy to notice, but it pulls eyes from the call.</p></div></div></article>
-        </div>
-        <div class="mgd mgd--2">
-          <div class="mgd__c"><span class="mgd__n">PRIORITIZED</span><h3 class="mgd__t">Balance over impact</h3><p class="mgd__d">An entry users notice, but never at the cost of the call.</p></div>
-          <div class="mgd__c"><span class="mgd__n">GAVE UP</span><h3 class="mgd__t">Maximum visibility</h3><p class="mgd__d">A bolder button gets noticed faster, but it would break the call.</p></div>
         </div>
       </div>
       <div class="mg-stack">
@@ -1162,5 +1176,6 @@
 </script>
 <script src="../cs-nav.js"></script>
 <script>document.querySelectorAll('.o3__vid--slow').forEach(function(v){var s=function(){v.playbackRate=.6};s();v.addEventListener('loadedmetadata',s);v.addEventListener('play',s)})</script>
+<script>document.querySelectorAll('.mgb__ph video').forEach(function(v){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}})</script>
 </body>
 </html>
