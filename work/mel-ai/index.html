@@ -307,15 +307,15 @@
 .o1 .o1__b--dt{left:calc(var(--u)*212.4);top:calc(var(--u)*40);animation:o1dt var(--t) cubic-bezier(.3,0,.2,1) infinite}
 .o1 .o1__b--rp{left:calc(var(--u)*212.4);top:calc(var(--u)*6.67);animation:o1rp var(--t) cubic-bezier(.3,0,.2,1) infinite}
 .o1 .o1__l{right:calc(var(--u)*47.3);color:#fff;font:500 calc(var(--u)*9.5)/1 'Manrope',sans-serif;white-space:nowrap;opacity:0}
-.o1 .o1__l--dt{top:calc(var(--u)*48.6);animation:o1ldt var(--t) infinite}
-.o1 .o1__l--rp{top:calc(var(--u)*15.3);animation:o1lrp var(--t) infinite}
+.o1 .o1__l--dt{top:calc(var(--u)*48.6);animation:o1ldt var(--t) cubic-bezier(.3,0,.2,1) infinite}
+.o1 .o1__l--rp{top:calc(var(--u)*15.3);animation:o1lrp var(--t) cubic-bezier(.3,0,.2,1) infinite}
 .o1 .o1__dot{left:calc(var(--u)*213);top:calc(var(--u)*74);width:calc(var(--u)*40);height:calc(var(--u)*40);border-radius:50%;background:rgba(255,255,255,.55);border:calc(var(--u)*1.5) solid rgba(255,255,255,.95);box-shadow:0 0 0 calc(var(--u)*.5) rgba(20,24,40,.14),0 calc(var(--u)*1.8) calc(var(--u)*6.5) rgba(10,14,30,.3);box-sizing:border-box;opacity:0;animation:o1dot var(--t) infinite}
+@keyframes o1ldt{0%,22%{opacity:0;transform:translateY(calc(var(--u)*34))}31%{opacity:1;transform:translateY(calc(var(--u)*-3.5))}36%{transform:translateY(calc(var(--u)*1))}40%,86%{opacity:1;transform:none}94%,100%{opacity:0;transform:translateY(calc(var(--u)*14))}}
+@keyframes o1lrp{0%,25%{opacity:0;transform:translateY(calc(var(--u)*68))}34.5%{opacity:1;transform:translateY(calc(var(--u)*-4))}39.5%{transform:translateY(calc(var(--u)*1.2))}43%,86%{opacity:1;transform:none}94%,100%{opacity:0;transform:translateY(calc(var(--u)*28))}}
 @keyframes o1star{0%,17%{transform:scale(1)}20.5%{transform:scale(.86)}26%{transform:scale(1.09)}31%,100%{transform:scale(1)}}
 @keyframes o1dot{0%,9%{opacity:0;transform:translate(calc(var(--u)*20),calc(var(--u)*22)) scale(1)}16%{opacity:1;transform:none}20.5%{transform:scale(.76)}26%{transform:scale(1)}31%{opacity:1}38%,100%{opacity:0;transform:translate(calc(var(--u)*5),calc(var(--u)*6)) scale(1.06)}}
 @keyframes o1dt{0%,22%{opacity:0;transform:translateY(calc(var(--u)*34)) scale(.35)}31%{opacity:1;transform:translateY(calc(var(--u)*-3.5)) scale(1.1)}36%{transform:translateY(calc(var(--u)*1)) scale(.97)}40%,86%{opacity:1;transform:none}94%,100%{opacity:0;transform:translateY(calc(var(--u)*14)) scale(.6)}}
 @keyframes o1rp{0%,25%{opacity:0;transform:translateY(calc(var(--u)*68)) scale(.35)}34.5%{opacity:1;transform:translateY(calc(var(--u)*-4)) scale(1.1)}39.5%{transform:translateY(calc(var(--u)*1.2)) scale(.97)}43%,86%{opacity:1;transform:none}94%,100%{opacity:0;transform:translateY(calc(var(--u)*28)) scale(.6)}}
-@keyframes o1ldt{0%,33%{opacity:0;transform:translateX(calc(var(--u)*8))}41%,86%{opacity:1;transform:none}92%,100%{opacity:0;transform:translateX(calc(var(--u)*6))}}
-@keyframes o1lrp{0%,36%{opacity:0;transform:translateX(calc(var(--u)*8))}44%,86%{opacity:1;transform:none}92%,100%{opacity:0;transform:translateX(calc(var(--u)*6))}}
 /* Option 2: the 3D heart squashes and stretches like a jelly, with a clear size change */
 /* Option 3: the rainbow orb turns steadily and breathes, calm enough not to pull attention */
 .o2__heart{position:absolute;display:block;transform-origin:50% 62%;animation:o2jelly 2.6s infinite;will-change:transform}
