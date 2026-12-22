@@ -200,6 +200,9 @@
   font-weight: 500;
   line-height: 21px;
   letter-spacing: -0.28px;
+  background: transparent;
+  color: var(--color-muted);
+  border-color: var(--color-line-light);
 }
 
 .sp-hero__tags .tag--fill {

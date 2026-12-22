@@ -24,6 +24,9 @@
   font-weight: 500;
   line-height: 21px;
   letter-spacing: -0.28px;
+  background: transparent;
+  color: var(--color-muted);
+  border-color: var(--color-line-light);
 }
 
 .government-page .cs-hero__title {

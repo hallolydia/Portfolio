@@ -88,7 +88,7 @@
   overflow: hidden;
   background:
     linear-gradient(-0.01deg, var(--mc-sky-50) 3.207%, var(--mc-navy-50) 22.456%, var(--mc-navy) 43.995%),
-    linear-gradient(47.92deg, var(--mc-purple-0) -14.072%, var(--mc-purple-1) 60.269%);
+    linear-gradient(46.15deg, var(--mc-purple-0) 14.072%, var(--mc-purple-1) 60.269%);
 }
 
 .mc-scene img,
@@ -114,7 +114,7 @@
   height: calc(var(--u) * 282.51);
   transform: translateX(-50%);
   mix-blend-mode: overlay;
-  background: linear-gradient(180deg, var(--mc-shade-0) -21.429%, var(--mc-shade-1) 21.071%, var(--mc-shade-2) 100%);
+  background: linear-gradient(180deg, var(--mc-shade-0) 21.429%, var(--mc-shade-1) 21.429%, var(--mc-shade-2) 100%);
   pointer-events: none;
 }
 
@@ -133,7 +133,7 @@
   border-radius: calc(var(--u) * 24) calc(var(--u) * 24) 0 0;
   /* Figma: 3.7px outside stroke; scale the original drop shadow with the artwork. */
   box-shadow:
-    0 0 0 calc(100cqw * 3.7 / 1280) var(--mc-frame),
+    0 0 0 calc(100cqw * 5.7 / 1280) var(--mc-frame),
     calc(var(--u) * -4) calc(var(--u) * 2) calc(var(--u) * 30) 0 var(--mc-shadow);
 }
 
@@ -194,7 +194,9 @@
   font-weight: 500;
   line-height: 21px;
   letter-spacing: -0.28px;
-  color: var(--mc-black);
+  background: transparent;
+  color: var(--color-muted);
+  border-color: var(--color-line-light);
 }
 
 .mc-hero__copy {
