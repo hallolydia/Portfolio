@@ -83,7 +83,7 @@
   .mg-hypo__title { font-size: 20px; font-weight: 600; }
   .mg-hypo__body { font-size: 15.5px; line-height: 24px; }
   /* Body text color: cool slate gray (Skye); TOC one step lighter */
-  .mg-page { --mg-body: #6b7280; --lt-toc: #9ca3af; --mg-card-line: transparent; --mg-panel-top: #F5F6F8; }
+  .mg-page { --mg-body: #6b7280; --lt-toc: #9ca3af; --mg-card-line: transparent; }
   /* Hero summary 18px → 15.5px */
   .mg-hero__summary { font-size: 15.5px; line-height: 1.5; }
   /* Hero text spacing (Marin-like): tighter title leading, tags → title 12px, title → summary 16px */
@@ -495,6 +495,27 @@
 .mgtt__i img{display:block;height:100%;width:auto;max-width:100%;object-fit:contain}
 .mgtt__t{margin:0;font-size:16px;line-height:1.3;font-weight:600;letter-spacing:-.01em;color:var(--mg-card-title)}
 .mgtt__d{margin:4px 0 0;font-size:14px;line-height:1.5;color:var(--mg-card-body)}
+/* ── Card type system (one scale for every card on this page) ──────────────
+   Label  : DM Mono 13/500, +.04em, uppercase, coral (muted gray / blue for option states)
+   Title L: Manrope 18/600, -.01em, --mg-card-title   (strategy, goal, result cards)
+   Title M: Manrope 15/600, -.01em                    (option and caption titles)
+   Body   : Manrope 14/400, 1.55, --mg-card-body      (regular cards)
+   Body S : Manrope 13/400, 1.5,  --mg-card-body      (compact cards, spec rows)
+   Inter stays only inside phone UI mockups. */
+.mg-page{--mg-card-muted:#7b838f}
+.mg-options .mg-option__tag{font-family:'DM Mono',monospace;font-size:13px;font-weight:500;line-height:1;letter-spacing:.04em;text-transform:uppercase}
+.mg-options .mg-option__title{font-size:15px;line-height:20px;font-weight:600;letter-spacing:-.01em}
+.mg-options .mg-option__desc{font-family:'Manrope',sans-serif;font-size:13px;line-height:1.5;letter-spacing:0;color:var(--mg-card-body)}
+.mgtt__t{font-size:18px}
+.mgtt__d{line-height:1.55}
+.mgw__n{font-size:13px;letter-spacing:.04em}
+.mgw__cap strong{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.mgt__lead{font:500 14px/1.55 'Manrope',sans-serif;color:var(--mg-card-title)}
+.mgt__spec{font:400 13px/20px 'Manrope',sans-serif;color:var(--mg-card-body)}
+.mgt__spec dt{font-size:12px;letter-spacing:.04em}
+.mg-result__label{font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-.01em;color:var(--mg-card-title)}
+.mg-result .mg-body{font-size:14px;line-height:1.55;color:var(--mg-card-body)}
+
 @media (max-width:768px){.mgtt{grid-template-columns:1fr;gap:40px}.mgtt__c{padding:20px 20px 22px}.mgtt__i{height:160px}}
 </style>
 </head>
