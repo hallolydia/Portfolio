@@ -26,10 +26,10 @@
     cam.querySelectorAll('video').forEach(v => v.play().catch(() => {}));
     const art = n => `assets/images/home-thumbs/${n}.webp`;
     const live = phone.querySelector('.tsl-front__video'); live.poster = art('mel-woman-poster'); live.preload = 'auto';
-    ['mel-tooltip', 'mel-3-modes', 'mel-detail-v2', 'mel-restaurant-clean', 'mel-detail-btn.png'].forEach(n => { new Image().src = n.includes('.') ? `assets/images/home-thumbs/${n}` : art(n); });
+    ['mel-3-modes', 'mel-detail-v2', 'mel-restaurant-clean', 'mel-detail-btn.png'].forEach(n => { new Image().src = n.includes('.') ? `assets/images/home-thumbs/${n}` : art(n); });
     phone.insertAdjacentHTML('beforeend', `
       <i class="v9-m v9-dim"></i>
-      <img class="v9-m v9-tip" src="${art('mel-tooltip')}" alt="">
+      <div class="v9-m v9-tip"><div class="v9-oc"><b class="v9-oc__t">Interactive mode</b><p class="v9-oc__b">Go on virtual dates and role-play with your AI!</p><div class="v9-oc__f"><span class="v9-oc__skip">Skip</span><i class="v9-oc__dots"><u></u><u></u><u class="on"></u><u></u></i><span class="v9-oc__next">Next<svg viewBox="0 0 6 6" width="6" height="6"><path d="M2 .8L4.2 3L2 5.2" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><svg class="v9-oc__tail" viewBox="0 0 12 6"><path d="M0 0H12L7.2 5Q6 6.3 4.8 5Z" fill="#fff"/></svg></div></div>
       <p class="v9-m v9-hi">Hi there!</p>
       <div class="v9-m v9-modes"><img src="${art('mel-3-modes')}" alt=""><b class="v9-card" style="background-image:url(${art('mel-3-modes')})"></b></div>
       <div class="v9-m v9-rest"><img src="${art('mel-restaurant-clean')}" alt=""></div>
@@ -66,7 +66,7 @@
     };
     /* touches: [appear, arrive, release, target x %, target y %, start x %, start y %] */
     const TAPS = [
-      [2300, 2950, 3200, 14.5, 82.2, 40, 76],     /* Skip */
+      [2300, 2950, 3200, 12.9, 81.7, 40, 76],     /* Skip */
       [4450, 5150, 5420, 88.6, 91.4, 70, 84],     /* rainbow button */
       [8150, 8850, 9100, 24.8, 65.3, 50, 76],     /* Fancy Restaurant */
       [10750, 11450, 11700, 50, 89.8, 66, 80]     /* GO ON A DATE */
