@@ -40,7 +40,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="../../styles.css" />
   <link rel="stylesheet" href="../case-study.css?v=8f0ff67cb8" />
-  <link rel="stylesheet" href="memecore.css" />
+  <link rel="stylesheet" href="memecore.css?v=flat6" />
 
 <style id="mc-layout">
 /* Case-study layout (Mel AI format): one 940px column, no laptop zoom, 100px section rhythm, left TOC */
@@ -230,11 +230,13 @@
 }
 /* Draft: new sizes only. Font family, weights and colors stay as the original page. */
 @media (min-width: 1025px) {
+  /* Section labels: same type as the Mel page (DM Mono 13/500, +0.52px); only the accent color differs. */
   .mc-label, .mc-label--spaced {
-    font-size: 14px;
-    letter-spacing: 0.06em;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.52px;
   }
-  .mc-goal__label { font-size: 14px; letter-spacing: 0.06em; }
+  .mc-goal__label { font-size: 13px; letter-spacing: 0.52px; }
   .mc-hero__title { font-size: 36px; line-height: 1.2; letter-spacing: -0.6px; }
   .mc-title, .mc-goal__title { font-size: 28px; line-height: 1.3; letter-spacing: -0.4px; }
   .mc-challenge__title, .mc-impl__title, .mc-subhead__title, .mc-card__title { font-size: 20px; line-height: 1.4; letter-spacing: -0.2px; }
@@ -575,14 +577,14 @@
       <div class="mc-pair">
         <article class="mc-card mc-card--shot">
           <div class="mc-card__shot-top">
-            <span class="mc-tag mc-tag--before">BEFORE</span>
+            <span class="mc-tag mc-tag--before">Before</span>
             <div class="mc-frame mc-frame--di2"><video class="mc-frame__media" muted loop playsinline preload="none" poster="../../assets/images/memecore/video/di2-before-poster.webp?v=4" data-lazy-video aria-label="Original homepage — users hovered over buildings to reveal page names"><source src="../../assets/images/memecore/video/di2-before.webm?v=4" type="video/webm"></video></div>
           </div>
           <p class="mc-body">Pages were hidden inside an illustrated map and appeared only on hover, making key content hard to find.</p>
         </article>
         <article class="mc-card mc-card--shot mc-card--shot-after">
           <div class="mc-card__shot-top">
-            <span class="mc-tag mc-tag--after">AFTER</span>
+            <span class="mc-tag mc-tag--after">After</span>
             <div class="mc-frame mc-frame--di2"><video class="mc-frame__media" muted loop playsinline preload="none" poster="../../assets/images/memecore/video/di2-after-poster.webp?v=4" data-lazy-video aria-label="Redesigned landing page — key messages surfaced in order of importance"><source src="../../assets/images/memecore/video/di2-after.webm?v=4" type="video/webm"></video></div>
           </div>
           <p class="mc-body">Key projects and business messages appear in order of importance, each linked to its detail page.</p>
@@ -708,7 +710,7 @@
             <article class="mc-panel mc-impl-card">
               <div class="mc-impl-card__body">
                 <div class="mc-impl-card__head">
-                  <span class="mc-tag mc-tag--before mc-tag--sm">BEFORE</span>
+                  <span class="mc-tag mc-tag--before mc-tag--sm">Before</span>
                   <p class="mc-body">The whole scene was a single GIF, so it couldn't be optimized further.</p>
                 </div>
                 <div class="mc-impl-art">
@@ -719,7 +721,7 @@
             </article>
             <article class="mc-panel mc-impl-card">
               <div class="mc-impl-card__body mc-impl-card__body--after">
-                <span class="mc-tag mc-tag--after mc-tag--sm">AFTER</span>
+                <span class="mc-tag mc-tag--after mc-tag--sm">After</span>
                 <p class="mc-impl-note" style="left:0;top:12.12%;width:29.85%">A static, compressed<br>WebP background.</p>
                 <p class="mc-impl-note" style="left:55.13%;top:11.52%;width:38.28%">Each key asset cut out and animated in CSS.</p>
                 <div class="mc-impl-art mc-impl-art--after">
@@ -758,11 +760,13 @@
           <h3 class="mc-impl__title"><span class="mc-subhead__num">02</span>&nbsp; Making information sections static, where clarity mattered more</h3>
           <div class="mc-pair">
             <div class="mc-art mc-art--round" style="--aw:626">
-              <img src="../../assets/images/memecore/impl-before-2.webp?v=4" width="626" height="290" alt="Before: information sections also used GIFs" loading="lazy">
+              <img src="../../assets/images/memecore/impl-before-2b.webp" width="626" height="290" alt="Before: information sections also used GIFs" loading="lazy">
               <video class="mc-art__clip mc-impl-gif" style="--x:330;--y:19;--w:224;--h:201.77;--r:0" muted loop playsinline preload="none" data-lazy-video aria-hidden="true"><source src="../../assets/images/memecore/anim/impl-a.webm" type="video/webm"></video>
+              <div class="mc-art__txt"><span class="mc-tag mc-tag--before">Before</span><p class="mc-body">Information sections also used GIFs.</p></div>
             </div>
             <div class="mc-art mc-art--round" style="--aw:626">
-              <img src="../../assets/images/memecore/impl-after-2.webp?v=4" width="626" height="290" alt="After: static visuals worked just as well, so they were converted to WebP" loading="lazy">
+              <img src="../../assets/images/memecore/impl-after-2b.webp" width="626" height="290" alt="After: static visuals worked just as well, so they were converted to WebP" loading="lazy">
+              <div class="mc-art__txt"><span class="mc-tag mc-tag--after">After</span><p class="mc-body">Static visuals worked just as well, so I converted them to WebP.</p></div>
             </div>
           </div>
         </div>

@@ -54,6 +54,9 @@
   --mc-beam-dim:      rgba(0, 0, 0, 0.55);
 }
 
+/* Body gray: matches the Mel page (#6b7280, 4.8:1 on white). Doubled class beats work/cs-polish.css, which sets #7b838f (3.8:1). */
+.mc-page.mc-page { --mc-body: #6b7280; }
+
 /* Shared content column: 1360 frame − 40px side padding = 1280 */
 .mc-container {
   max-width: 1360px;
@@ -287,13 +290,16 @@
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  font-size: 14px;
-  font-weight: 800;
-  line-height: 19.6px;
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 21px;
+  letter-spacing: 0.52px;
   color: var(--mc-accent);
 }
 
-.mc-label--spaced { letter-spacing: 0.42px; }
+/* Section labels share the Mel label type (DM Mono 13/500, +0.52px); only the accent color differs. */
+.mc-label--spaced { letter-spacing: 0.52px; }
 
 .mc-label--chip {
   align-self: flex-start;
@@ -379,7 +385,7 @@
   max-width: 1000px;
 }
 
-.mc-intro__text .mc-body { letter-spacing: -0.24px; }
+.mc-intro__text .mc-body { letter-spacing: 0; }
 
 .mc-intro__head {
   display: flex;
@@ -447,7 +453,7 @@
   align-items: center;
   overflow: hidden;
   border-radius: 24px;
-  background: linear-gradient(180deg, var(--mc-panel-top) -8.7%, var(--mc-white) 138.1%);
+  background: var(--mc-panel-top);
 }
 
 .mc-feedback__inner {
@@ -537,9 +543,9 @@
 
 .mc-lead strong { font-weight: 600; }
 
-.mc-body--tight { letter-spacing: -0.16px; }
-.mc-body--tighter { letter-spacing: -0.24px; }
-.mc-body--n010 { letter-spacing: -0.1px; }
+.mc-body--tight { letter-spacing: 0; }
+.mc-body--tighter { letter-spacing: 0; }
+.mc-body--n010 { letter-spacing: 0; }
 
 .mc-challenge__cards {
   display: flex;
@@ -554,7 +560,7 @@
   padding: 40px;
   border-radius: 24px;
   overflow: hidden;
-  background: linear-gradient(180deg, var(--mc-panel-top) 14%, var(--mc-white) 140.4%);
+  background: var(--mc-panel-top);
 }
 
 .mc-challenge__content {
@@ -744,6 +750,19 @@
   overflow: visible;
 }
 
+.mc-art__txt {
+  --u: calc(100cqw / var(--aw));
+  position: absolute;
+  left: calc(var(--u) * 52);
+  top: calc(var(--u) * 52);
+  width: calc(var(--u) * 220);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.mc-art__txt .mc-body { margin: 0; }
+
 .mc-art__clip {
   --u: calc(100cqw / var(--aw));
   position: absolute;
@@ -758,7 +777,7 @@
 
 .mc-panel {
   border-radius: 24px;
-  background: linear-gradient(180deg, var(--mc-panel-top) -8.7%, var(--mc-white) 138.1%);
+  background: var(--mc-panel-top);
 }
 
 .mc-pair {
@@ -818,15 +837,17 @@
 
 .mc-tag--muted { padding: 4px 8px; background: var(--mc-chip-muted); }
 
+/* Before / After chips: same shape and type as the Mel page (pill, 14/700); only the colors differ. */
 .mc-tag--before,
 .mc-tag--after {
   display: inline-flex;
   align-items: center;
-  height: 26px;
-  padding: 4px 8px;
-  font-size: 13px;
-  line-height: 18.2px;
-  letter-spacing: 0.26px;
+  height: auto;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 0;
 }
 
 .mc-tag--before { background: var(--mc-chip-ink); }
@@ -838,7 +859,7 @@
   flex-direction: column;
   padding: 56px;
   border-radius: 24px;
-  background: linear-gradient(180deg, var(--mc-panel-top) -8.7%, var(--mc-white) 138.1%);
+  background: var(--mc-panel-top);
 }
 
 .mc-card--hyp { gap: 36px; padding: 52px; }
@@ -872,7 +893,7 @@
   gap: 20px;
   padding: 52px 28px;
   border-radius: 24px;
-  background: linear-gradient(180deg, var(--mc-panel-top) 14%, var(--mc-white) 140.4%);
+  background: var(--mc-panel-top);
 }
 
 .mc-phase__head {
@@ -1104,10 +1125,10 @@
 }
 
 .mc-tag--sm {
-  height: 26px;
-  font-size: 13px;
-  line-height: 18.2px;
-  letter-spacing: 0.26px;
+  height: auto;
+  font-size: 14px;
+  line-height: 1;
+  letter-spacing: 0;
 }
 
 .mc-impl-card { padding: 40px; }
@@ -1340,7 +1361,7 @@
 .mc-tl__date { position: absolute; top: -0.4px; left: 50%; transform: translateX(-50%); margin: 0; white-space: nowrap; font-size: 13px; font-weight: 600; line-height: 15.6px; letter-spacing: 0.26px; color: var(--mc-tl-date); }
 .mc-tl__date--lg { top: 1.6px; font-size: 14px; line-height: 16.8px; letter-spacing: 0.28px; }
 .mc-tl__dot { position: absolute; top: 30.6px; left: 50%; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: var(--mc-white); box-shadow: 0 0.82px 8.17px 0 var(--mc-tl-glow); }
-.mc-tl__card { flex: 1 1 auto; display: flex; flex-direction: column; gap: 20px; padding: 32px; border-radius: 24px; background: linear-gradient(180deg, var(--mc-panel-top) 14%, var(--mc-white) 140.4%); }
+.mc-tl__card { flex: 1 1 auto; display: flex; flex-direction: column; gap: 20px; padding: 32px; border-radius: 24px; background: var(--mc-panel-top); }
 .mc-tl__col:first-child .mc-tl__card { gap: 16px; }
 .mc-tl__head { display: flex; flex-direction: column; gap: 10px; }
 .mc-tl__pill { display: block; padding: 4px 12px; border-radius: 6px; background: var(--mc-accent); color: var(--mc-white); font-size: 14px; font-weight: 700; line-height: 19.6px; letter-spacing: 0.42px; text-align: center; }
