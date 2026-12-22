@@ -183,7 +183,7 @@
 @media (min-width: 1025px) {
   .mg-cover,
   .mg-stack > .mg-panel, .mg-stack > .mg-row, .mg-stack > .mg-explore,
-  .mg-stack > .mgb, .mg-stack > .mg-options, .mg-stack > .mg-panel-wrap--680, .mg-stack > .mgf-scroll, .mg-stack > .mgr, .mg-stack > .mgtt, .mg-stack > .mgd,
+  .mg-stack > .mgb, .mg-stack > .mgw, .mg-stack > .mg-options, .mg-stack > .mg-panel-wrap--680, .mg-stack > .mgf-scroll, .mg-stack > .mgr, .mg-stack > .mgtt, .mg-stack > .mgd,
   .mg-container > .mg-split, .mg-hypo .lt-hyp,
   .whats-next .work-grid { width: min(calc(100% + (100cqw - 1100px) / 2), 1280px); max-width: none; }
   /* cqw = section width without the scrollbar */
@@ -205,7 +205,7 @@
   }
   .mg-cover,
   .mg-stack > .mg-panel, .mg-stack > .mg-row, .mg-stack > .mg-explore,
-  .mg-stack > .mgb, .mg-stack > .mg-options, .mg-stack > .mg-panel-wrap--680, .mg-stack > .mgf-scroll, .mg-stack > .mgr, .mg-stack > .mgtt, .mg-stack > .mgd,
+  .mg-stack > .mgb, .mg-stack > .mgw, .mg-stack > .mg-options, .mg-stack > .mg-panel-wrap--680, .mg-stack > .mgf-scroll, .mg-stack > .mgr, .mg-stack > .mgtt, .mg-stack > .mgd,
   .mg-container > .mg-split, .mg-hypo .lt-hyp,
   .whats-next .work-grid { width: auto; max-width: 1280px; }
   .mg-hero__text, .mg-text, .mg-head, .mg-container > .mg-stack > .mg-text,
@@ -376,6 +376,105 @@
 .mgb__ph{width:calc(50% - 6px);filter:drop-shadow(0 10px 20px rgba(20,24,40,.16)) drop-shadow(0 2px 5px rgba(20,24,40,.08))}
 .mgb__ph video{display:block;width:100%;height:auto;aspect-ratio:450/844;border-radius:14px 14px 0 0;background:#fff}
 @media (max-width:1024px){.mgb{grid-template-columns:1fr}.mgb__panel{max-height:300px}}
+.mg-result .mg-body + .mg-body{margin-top:12px}
+.mg-row--g32 > .mg-result:only-child{max-width:calc(50% - 16px)}
+.mgw{display:grid;grid-template-columns:1fr 2fr;gap:20px;--k:1.4865}
+.mgw--ix{grid-template-columns:1fr 1.35fr}
+.mgw--ix .mgw__card:last-child .mgw__dev{margin-right:150px}
+.mgz{position:relative;width:220px;height:476px;border-radius:17.8px;overflow:hidden;isolation:isolate;background:#15161b;box-shadow:0 0 0 2.7px #fff,0 12px 24px rgba(20,24,40,.16),0 2px 6px rgba(20,24,40,.08);--T:9s}
+.mgz__l,.mgz__o{position:absolute;inset:0;width:100%;height:100%}
+.mgz__l{z-index:2}.mgz__o{z-index:1}
+.mgz__l{animation:mgz-l var(--T) ease-in-out infinite}
+.mgz__o{display:block;object-fit:cover;animation:mgz-o var(--T) ease-in-out infinite;will-change:opacity,filter}
+.mgz__bg{position:absolute;inset:-9px;width:calc(100% + 18px);height:calc(100% + 18px);object-fit:cover;filter:blur(18px) saturate(.5) brightness(.85)}
+.mgz__shade{position:absolute;inset:0;background:linear-gradient(rgba(10,11,16,.18),rgba(10,11,16,.12) 40%,rgba(10,11,16,.3) 70%,rgba(10,11,16,.52) 100%)}
+.mgz__ui{position:absolute;left:0;top:0;width:100%;height:auto}
+.mgz__txt{position:absolute;left:21.5px;bottom:85px;color:#fff;font:500 16.3px/1.4 Manrope,sans-serif;letter-spacing:-.01em}
+.mgz__txt span{display:block}
+@keyframes mgz-l{0%,34%{opacity:1}43%,94%{opacity:0}100%{opacity:1}}
+@keyframes mgz-o{0%,32.9%{opacity:0;filter:blur(14px);transform:scale(1.05)}33%{opacity:1;filter:blur(14px);transform:scale(1.05)}46%{opacity:1;filter:blur(0);transform:none}99.5%{opacity:1;filter:blur(0);transform:none}100%{opacity:0;filter:blur(0);transform:none}}
+.mgx{--u:calc(220px/240);position:relative;width:220px;height:calc(var(--u)*519.68)}
+.mgx__scr{position:absolute;inset:0;overflow:hidden;border-radius:calc(var(--u)*16);background:#121212;isolation:isolate}
+.mgx__chat{transition:transform .6s cubic-bezier(.32,.72,0,1)}
+.mgx.is-mode .mgx__chat{transform:translateX(-26%)}
+.mgx__dim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .6s cubic-bezier(.32,.72,0,1)}
+.mgx.is-mode .mgx__dim{opacity:.4}
+.mgx__mode{position:absolute;inset:0;transform:translateX(102%);transition:transform .6s cubic-bezier(.32,.72,0,1);box-shadow:-10px 0 24px rgba(0,0,0,.35);background:#000}
+.mgx.is-mode .mgx__mode{transform:none}
+.mgx__mode img{display:block;width:100%;height:100%;object-fit:cover}
+.mgx__hit{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;border-radius:50%;z-index:6;-webkit-tap-highlight-color:transparent}
+.mgx__hit--entry{left:calc(203.9*var(--u) + 8.96*var(--u) - 22px);top:calc(467.2*var(--u) + 8.96*var(--u) - 22px);width:44px;height:44px}
+.mgx__hit--back{left:0;top:calc(var(--u)*0 + 20px);width:44px;height:36px;border-radius:12px;display:none}
+.mgx.is-mode .mgx__hit--back{display:block}
+.mgx.is-mode .mgx__hit--entry{display:none}
+.mgx__tap{position:absolute;z-index:9;left:var(--tx,195px);top:var(--ty,436px);width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;pointer-events:none;opacity:0;background:rgba(255,255,255,.55);border:1.5px solid rgba(255,255,255,.95);box-shadow:0 0 0 1px rgba(20,24,40,.12),0 3px 12px rgba(10,14,30,.28);transition:left .95s cubic-bezier(.45,0,.2,1),top .95s cubic-bezier(.45,0,.2,1),opacity .28s ease,transform .22s cubic-bezier(.3,1.2,.5,1)}
+.mgx__tap.is-jump{transition:none}
+.mgx__tap.is-on{opacity:1}
+.mgx__tap.is-on.is-press{transform:scale(.76)}
+.mgx__tap.is-out{opacity:0;transform:scale(1.2);transition:opacity .4s ease,transform .4s ease}
+.mgx__box{position:absolute;z-index:5;left:6px;width:208px;border:1.5px solid var(--mg-accent);border-radius:9px;pointer-events:none;opacity:0;transform:scale(.97);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+.mgx__box--a{top:24px;height:30px}
+.mgx__box--b{top:60px;height:326px}
+.mgx.a1 .mgx__box--a,.mgx.a2 .mgx__box--b{opacity:1;transform:none}
+.mgx__call{position:absolute;z-index:5;left:calc(100% + 8px);display:flex;align-items:center;height:30px;padding-left:36px;font-size:13px;line-height:1;color:var(--mg-card-body);white-space:nowrap;opacity:0;transform:translateX(-8px);transition:opacity .45s ease .12s,transform .45s cubic-bezier(.2,.8,.2,1) .12s}
+.mgx__call::before{content:"";position:absolute;left:-6px;top:50%;width:30px;border-top:1.5px dashed var(--mg-accent);opacity:.6}
+.mgx__call::after{content:"";position:absolute;left:24px;top:0;height:100%;border-left:2px solid var(--mg-accent)}
+.mgx__call--a{top:calc(39px - 15px)}
+.mgx__call--b{top:calc(223px - 15px)}
+.mgx.a1 .mgx__call--a,.mgx.a2 .mgx__call--b{opacity:1;transform:none}
+@media (max-width:1024px){.mgw--ix{grid-template-columns:1fr}.mgw--ix .mgw__card:last-child .mgw__dev{margin-right:0}}
+@media (max-width:640px){.mgx__call{display:none}}
+@media (prefers-reduced-motion:reduce){.mgz__l,.mgz__o{animation:none}.mgz__o{opacity:0}.mgx__chat,.mgx__mode,.mgx__dim{transition:none}}
+.mgt{--T:10s}
+.mgt__card{position:absolute;z-index:5;left:9.4px;width:201.2px;bottom:65.8px;box-sizing:border-box;padding:11px;border-radius:10px;background:#fff;color:#03060E;opacity:0;animation:mgt-card var(--T) ease-out infinite;filter:drop-shadow(0 8px 18px rgba(0,0,0,.32))}
+.mgt__ct{display:block;font:700 9.7px/12px Inter,sans-serif;letter-spacing:-.01em}
+.mgt__cb{margin:3px 0 0;font:400 7.7px/10.3px Inter,sans-serif;color:#3a3f4d}
+.mgt__cf{position:relative;display:flex;justify-content:space-between;align-items:center;height:18px;margin-top:10px}
+.mgt__skip{font:600 7.7px/1 Inter,sans-serif;color:#646E8A}
+.mgt__dots{display:flex;gap:3px;align-items:center}
+.mgt__dots u{display:block;width:3.5px;height:3.5px;border-radius:2px;background:#d5d9e2}.mgt__dots u.on{width:10px;background:#03060E}
+.mgt__next{display:inline-flex;align-items:center;gap:3px;height:18px;padding:0 9px 0 11px;border-radius:99px;background:#03060E;color:#fff;font:600 7.7px/1 Inter,sans-serif}
+.mgt__ctail{position:absolute;right:9.1px;bottom:-4.8px}
+.mgt__tip{position:absolute;z-index:5;left:10.4px;top:381.3px;width:200.3px;height:28.9px;border-radius:7.04px;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(8.8px);backdrop-filter:blur(8.8px);color:#03060E;font:400 7.7px/28.9px Inter,Manrope,sans-serif;text-align:center;white-space:nowrap;opacity:0;transform-origin:185px 33px;animation:mgt-tip var(--T) cubic-bezier(.2,.8,.2,1) infinite}
+.mgt__tipt{position:absolute;z-index:5;left:190.77px;top:409.7px;width:9.4px;height:5.6px;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(8.8px);backdrop-filter:blur(8.8px);clip-path:path("M0 0H9.4V.5L5.57 4.8Q4.7 5.6 3.83 4.8L0 .5Z");opacity:0;transform-origin:4.7px 5.4px;animation:mgt-tip var(--T) cubic-bezier(.2,.8,.2,1) infinite}
+.mgt__dim{position:absolute;inset:0;z-index:3;background:linear-gradient(rgba(0,0,0,.58),rgba(0,0,0,.58) 72%,rgba(0,0,0,0) 90%);opacity:0;pointer-events:none;animation:mgt-dim var(--T) ease-in-out infinite}
+.mgt__tap{position:absolute;z-index:6;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:rgba(255,255,255,.55);border:1.5px solid rgba(255,255,255,.95);box-shadow:0 0 0 1px rgba(20,24,40,.12),0 3px 12px rgba(10,14,30,.28);opacity:0;pointer-events:none;left:30px;top:390px;animation:mgt-tap var(--T) cubic-bezier(.45,0,.2,1) infinite}
+@keyframes mgt-dim{0%{opacity:0}3%,62%{opacity:1}65%,100%{opacity:0}}
+@keyframes mgt-card{0%{opacity:0}3%,62%{opacity:1}65%,100%{opacity:0}}
+@keyframes mgt-tap{0%,46%{opacity:0;left:62px;top:414px;transform:scale(1)}53%{opacity:1;left:30px;top:390px;transform:scale(1)}57%,60.5%{opacity:1;left:30px;top:390px;transform:scale(.76)}65%,100%{opacity:0;left:30px;top:390px;transform:scale(1.2)}}
+@keyframes mgt-tip{0%{opacity:0;transform:translateY(5px) scale(.97)}3%{opacity:1;transform:none}62%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.4,0,1,1)}65%,100%{opacity:0;transform:translateY(3px) scale(.985)}}
+@media (max-width:1024px){.mgw--even{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.mgt__dim,.mgt__card,.mgt__tip,.mgt__tipt,.mgt__ring,.mgt__tap{animation:none}.mgt--onb .mgt__dim,.mgt--onb .mgt__card,.mgt--tip .mgt__tip,.mgt--tip .mgt__tipt{opacity:1}}
+.mgt__info{width:100%;max-width:330px;text-align:left}
+.mgt__lead{margin:0 0 18px;font:400 13px/19.5px Inter,sans-serif;color:var(--mg-card-title)}
+.mgt__spec{display:grid;grid-template-columns:44px 1fr;gap:0 12px;margin:0;font:400 13px/18px Inter,sans-serif;color:var(--mg-body)}
+.mgt__spec dt{font-family:'DM Mono',monospace;font-size:11.5px;font-weight:500;color:var(--mg-accent-ink);padding-top:1px}
+.mgt__spec dd{margin:0}
+.mgw--even{grid-template-columns:1fr 1fr}
+.mgw__card{position:relative;display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 24px 28px;border-radius:24px;background:linear-gradient(180deg,#F3F6F9 4%,#FCFCFD 100%)}
+.mgw__card::after{content:"";position:absolute;inset:0;border-radius:24px;box-shadow:inset 0 0 0 1px var(--mg-card-line);pointer-events:none}
+.mgw__chip{padding:8px 18px;border-radius:999px;background:var(--mg-accent);color:var(--mg-white);font-size:14px;font-weight:700;line-height:1}
+.mgw__chip--before{background:var(--mg-card-body)}
+.mgw__row{display:flex;justify-content:center;align-items:flex-start;gap:112px;width:100%}
+.mgw__dev{display:flex;flex-direction:column;align-items:center;gap:22px;width:220px}
+.mgw__dev .mgw__cap{min-height:0}
+.mgw__cap{margin:0;text-align:center;font-size:14px;line-height:1.55;color:var(--mg-card-body);text-wrap:balance}
+.mgw__cap strong{font-weight:700;color:var(--mg-card-title)}
+.mgw__n{font-family:'DM Mono',monospace;font-size:12px;font-weight:500;color:var(--mg-accent-ink);margin-right:2px}
+.mgw__card > .mgw__cap{max-width:260px}
+.mgc{position:relative;width:calc(148px*var(--k));height:calc(320.469px*var(--k));filter:drop-shadow(0 12px 24px rgba(20,24,40,.18)) drop-shadow(0 2px 6px rgba(20,24,40,.1))}
+.mgc__still{display:block;width:100%;height:100%;object-fit:cover;border-radius:calc(12px*var(--k));box-shadow:0 0 0 calc(3px*var(--k)*.6) var(--mg-white)}
+.mgl{--u:calc(220px/240);position:relative;width:220px;height:calc(var(--u)*519.68);border-radius:calc(var(--u)*16);box-shadow:0 0 0 calc(var(--u)*3) #fff9f9,0 12px 24px rgba(20,24,40,.16),0 2px 6px rgba(20,24,40,.08);container-type:normal}
+.mgl__clip{position:absolute;inset:0;overflow:hidden;border-radius:calc(var(--u)*16);background:#121212}
+.mgl__zone{position:absolute;left:calc(var(--u)*5);width:calc(var(--u)*230);border:1.5px solid var(--mg-accent);border-radius:calc(var(--u)*9);pointer-events:none}
+.mgl__zone--ai{top:calc(var(--u)*23);height:calc(var(--u)*40)}
+.mgl__zone--user{top:calc(var(--u)*451);height:calc(var(--u)*50)}
+.mgl__call{position:absolute;left:calc(100% + 8px);display:flex;align-items:center;height:30px;padding-left:22px;font-size:13px;line-height:1;color:var(--mg-card-body);white-space:nowrap}
+.mgl__call::before{content:"";position:absolute;left:-6px;top:50%;width:18px;border-top:1.5px dashed var(--mg-accent);opacity:.6}
+.mgl__call::after{content:"";position:absolute;left:12px;top:0;height:100%;border-left:2px solid var(--mg-accent)}
+.mgl__call--ai{top:calc(var(--u)*43 - 15px)}
+.mgl__call--user{top:calc(var(--u)*476 - 15px)}
+@media (max-width:1024px){.mgw{grid-template-columns:1fr}.mgw__row{flex-wrap:wrap;gap:40px}}
 .mgd--2{grid-template-columns:repeat(2,1fr)}
 @media (max-width:1024px){.mgd{grid-template-columns:1fr;gap:40px}.mgd__c{padding:22px 22px 24px}.mgd__n{margin-bottom:20px}}
 .mgtt{display:grid;grid-template-columns:1fr 1fr;gap:28px}
@@ -423,7 +522,7 @@
           <span class="tag">Business Impact</span>
         </div>
         <div class="mg-hero__copy">
-          <h1 class="mg-hero__title">Extending AI date conversations<br class="lt-br"> from 5 to 30 minutes</h1>
+          <h1 class="mg-hero__title">Raising Interactive Mode entry<br class="lt-br"> from 13% to 68%</h1>
           <p class="mg-hero__summary">Mel users could go on role-play dates with their AI partner, but only 13% had ever tried it.<br>I redesigned the way in with an entry button that lives inside the video call.</p>
         </div>
       </div>
@@ -480,7 +579,7 @@
             <ul class="pd-did">
               <li>Analyzed behavior data from 1,000+ users</li>
               <li>Redesigned how users enter Interactive Mode</li>
-              <li>Designed scenario options and suggested replies</li>
+              <li>Designed the entry button, its motion and a contextual nudge</li>
               <li>Prototyped with PM and ML engineers</li>
             </ul>
           </div>
@@ -533,8 +632,8 @@
           <h2 class="mg-title">Helping users start AI dates and keep conversations going on Mel,<br class="lt-br"> from the makers of Tinder.</h2>
         </div>
         <div class="overview-copy" style="--overview-accent:var(--mg-accent)">
-          <p class="mg-body"><a class="mg-inline-link" href="https://mtch.com/" target="_blank" rel="noopener">Match Group&nbsp;&#8599;&#xFE0E;</a> <span class="mg-inline-gap">built</span> <a class="mg-inline-link" href="https://mel.us/" target="_blank" rel="noopener">Mel&nbsp;&#8599;&#xFE0E;</a>, an AI video dating app for people tired of traditional dating and already turning to AI for companionship. Only <strong>13.3% of users entered Interactive Mode</strong>, where starting a date by talking was hard and conversations often ran dry.</p>
-          <p class="mg-body">I designed <strong>a dedicated entry button, scenario options, and suggested replies</strong>, increasing entry rates <strong>5×</strong> and average conversation time from <strong>5.4 to 29.5 minutes (5.5×)</strong>.</p>
+          <p class="mg-body"><a class="mg-inline-link" href="https://mtch.com/" target="_blank" rel="noopener">Match Group&nbsp;&#8599;&#xFE0E;</a> <span class="mg-inline-gap">built</span> <a class="mg-inline-link" href="https://mel.us/" target="_blank" rel="noopener">Mel&nbsp;&#8599;&#xFE0E;</a>, an AI video dating app for people tired of traditional dating and already turning to AI for companionship. Only <strong>13% of users entered Interactive Mode</strong>. The only way in was to ask the AI for a date out loud, and most users never found it.</p>
+          <p class="mg-body">I designed <strong>an entry button and a contextual nudge</strong> inside the call, raising entry from <strong>13% to 68%</strong>.</p>
         </div>
       </div>
       <div class="mg-row">
@@ -614,7 +713,7 @@
       <div class="mg-text">
         <div class="mg-head">
           <span class="mg-label mg-label--chip">PROBLEM</span>
-          <h2 class="mg-title mg-title--tight">The minimal UI made calls feel real,<br class="lt-br"> but only 13.3% of users found Interactive Mode.</h2>
+          <h2 class="mg-title mg-title--tight">The minimal UI made calls feel real,<br class="lt-br"> but only 13% of users found Interactive Mode.</h2>
         </div>
         <p class="mg-body">Behavioral data from 1,000+ users showed the drop-off. User testing showed three reasons why.</p>
       </div>
@@ -681,9 +780,9 @@
       <div class="mg-text">
         <div class="mg-head">
           <span class="mg-label mg-label--chip">WHY IT MATTERS</span>
-          <h2 class="mg-title">Interactive Mode kept users engaged and powered subscriptions,<br class="lt-br"> yet most never tried it.</h2>
+          <h2 class="mg-title">Interactive Mode was Mel's path to subscriptions,<br class="lt-br"> yet most users never tried it.</h2>
         </div>
-        <p class="mg-body">Mel was planning a subscription model based on call time, and 90.1% of 30+ minute conversations were role-play with the AI. For users, it was what made the AI partner worth coming back to. For Mel, it was the subscription model itself.</p>
+        <p class="mg-body">Mel was planning a subscription based on call time, but calls averaged only 5 minutes against a 10-minute target. Among users who talked for 30+ minutes, 90.1% were role-playing with the AI. That insight led us to build Interactive Mode. Every user who entered it was one more step toward a paying subscriber.</p>
       </div>
       <div class="mg-row">
         <div class="mg-panel mg-panel--line">
@@ -732,7 +831,7 @@
           <span class="mg-label mg-label--chip">GOAL</span>
           <h2 class="mg-title">Help 50% of call users find and enter Interactive Mode.</h2>
         </div>
-        <p class="mg-body">Entry rate is the share of call users who enter Interactive Mode. The goal was to <strong>raise it from 13.3% to 50%.</strong></p>
+        <p class="mg-body">Entry rate is the share of call users who enter Interactive Mode. The goal was to <strong>raise it from 13% to 50%.</strong></p>
       </div>
       <div class="mg-panel mg-panel--goal">
         <img src="../../assets/images/mel-ai/goal-flow4.webp?v=1" width="3560" height="898" alt="Goal flow: 01 start a call, 02 find Interactive Mode, 03 enter and engage, 04 keep chatting. The design focus is steps 02 and 03." loading="lazy">
@@ -748,12 +847,12 @@
           <span class="mg-label mg-label--chip">DESIGN STRATEGY</span>
           <h2 class="mg-title">I made three design decisions to help users find and enter Interactive Mode.</h2>
         </div>
-        <p class="mg-body">Users in a casual call won't look for a new feature. So the entry had to be quick to find, familiar to use, and worth a tap.</p>
+        <p class="mg-body">Users in a casual call won't look for a new feature, and they didn't expect to start one by speaking. So the entry had to be visible, familiar and worth a tap.</p>
       </div>
       <div class="mgd">
         <div class="mgd__c">
           <span class="mgd__n">01</span>
-          <h3 class="mgd__t">Quick discovery</h3>
+          <h3 class="mgd__t">Visible discovery</h3>
           <p class="mgd__d">The entry sits inside the call, so users never have to leave it to find it.</p>
         </div>
         <div class="mgd__c">
@@ -775,11 +874,68 @@
     <div class="mg-container mg-solution__inner">
       <div class="mg-stack">
         <div class="mg-text mg-text--g20">
+          <h2 class="mg-title mg-title--tight">I moved the entry button to the bottom right.</h2>
+          <p class="mg-body">Before, Interactive Mode had no button. Users could only enter through the AI's spoken hint, which blended into the call. Now every control the user touches shares one bar at the bottom, and the entry sits at its right end, where the thumb lands first. The AI's name and sound stay at the top.</p>
+        </div>
+        <div class="mgw">
+          <div class="mgw__card">
+            <span class="mgw__chip mgw__chip--before">Before</span>
+            <div class="mgw__row">
+              <div class="mgw__dev">
+                <div class="mgc"><img class="mgc__still" src="../../assets/images/mel-ai/entry-before.webp" width="466" height="1014" alt="Before: call screen with round controls clustered at the bottom center" loading="lazy"></div>
+                <p class="mgw__cap">No button. The only way in was the AI's spoken hint.</p>
+              </div>
+            </div>
+          </div>
+          <div class="mgw__card">
+            <span class="mgw__chip">After</span>
+            <div class="mgw__row">
+              <div class="mgw__dev">
+                <div class="mg-live mgl"><div class="mgl__clip"><div class="mg-live__stage">
+                <div class="mg-live__clip" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 0.0);width:calc(var(--u) * 240);height:calc(var(--u) * 519.68);border-radius:calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 0) calc(var(--u) * 0)"><video class="mg-live__media" style="left:calc(var(--u) * -11.56);top:calc(var(--u) * 0);width:calc(var(--u) * 292.32);height:calc(var(--u) * 519.68);object-fit:fill" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/woman.webm" type="video/webm"><source src="../../assets/images/thumb-mel/woman.mp4" type="video/mp4"></video></div>
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-23.webp" alt="" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 0.01);width:calc(var(--u) * 240);height:calc(var(--u) * 77);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) round calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 0) calc(var(--u) * 0))">
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-24.webp" alt="" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 442.88);width:calc(var(--u) * 240);height:calc(var(--u) * 77);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0.2) calc(var(--u) * 0))">
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-25.webp" alt="" style="left:calc(var(--u) * 9.98);top:calc(var(--u) * 459.52);width:calc(var(--u) * 33.5);height:calc(var(--u) * 35)">
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-26.webp" alt="" style="left:calc(var(--u) * 103.1);top:calc(var(--u) * 459.52);width:calc(var(--u) * 33.5);height:calc(var(--u) * 35)">
+                <div class="mg-live__clip" style="left:calc(var(--u) * 203.9);top:calc(var(--u) * 467.2);width:calc(var(--u) * 17.92);height:calc(var(--u) * 17.92);border-radius:calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96)"><video class="mg-live__media" style="left:calc(var(--u) * -6.52);top:calc(var(--u) * -5.7);width:calc(var(--u) * 29.32);height:calc(var(--u) * 29.32);object-fit:fill" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/sphere.webm" type="video/webm"><source src="../../assets/images/thumb-mel/sphere.mp4" type="video/mp4"></video></div>
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-27.webp" alt="" style="left:calc(var(--u) * 202.62);top:calc(var(--u) * 465.91);width:calc(var(--u) * 20.5);height:calc(var(--u) * 20.5);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0.02) calc(var(--u) * 0.02) calc(var(--u) * 0))">
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-30.webp" alt="" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 0.01);width:calc(var(--u) * 240);height:calc(var(--u) * 56.5);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) round calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 0) calc(var(--u) * 0))">
+              </div></div><span class="mgl__zone mgl__zone--ai"></span><span class="mgl__zone mgl__zone--user"></span><span class="mgl__call mgl__call--ai">AI Zone</span><span class="mgl__call mgl__call--user">User Zone</span></div>
+                <p class="mgw__cap"><span class="mgw__n">01</span> <strong>Entry button</strong><br>Always visible in the bottom bar, next to familiar controls.</p>
+              </div>
+              <div class="mgw__dev">
+                <div class="mg-live mgl"><div class="mgl__clip"><div class="mg-live__stage">
+                <div class="mg-live__clip" style="left:calc(var(--u) * 17.92);top:calc(var(--u) * 467.2);width:calc(var(--u) * 17.92);height:calc(var(--u) * 17.92);border-radius:calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96)"><video class="mg-live__media" style="left:calc(var(--u) * -6.52);top:calc(var(--u) * -5.7);width:calc(var(--u) * 29.32);height:calc(var(--u) * 29.32);object-fit:fill" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/sphere.webm" type="video/webm"><source src="../../assets/images/thumb-mel/sphere.mp4" type="video/mp4"></video></div>
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-01.webp" alt="" style="left:calc(var(--u) * 11.52);top:calc(var(--u) * 463.36);width:calc(var(--u) * 31);height:calc(var(--u) * 31);clip-path:inset(calc(var(--u) * 3.84) calc(var(--u) * 6.68) calc(var(--u) * 9.24) calc(var(--u) * 6.4) round calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96))">
+                <div class="mg-live__clip" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 0.0);width:calc(var(--u) * 240);height:calc(var(--u) * 519.68);border-radius:calc(var(--u) * 16.46) calc(var(--u) * 16.46) calc(var(--u) * 0) calc(var(--u) * 0)"><video class="mg-live__media" style="left:calc(var(--u) * -11.56);top:calc(var(--u) * 0);width:calc(var(--u) * 292.32);height:calc(var(--u) * 519.68);object-fit:fill" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/woman.webm" type="video/webm"><source src="../../assets/images/thumb-mel/woman.mp4" type="video/mp4"></video></div>
+                <div class="mg-live__clip" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 0.0);width:calc(var(--u) * 240);height:calc(var(--u) * 519.68);border-radius:calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0);-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 62%,#000 88%);mask-image:linear-gradient(to bottom,transparent 0,transparent 62%,#000 88%)"><img class="mg-live__media" style="left:calc(var(--u) * -20);top:calc(var(--u) * 366);width:calc(var(--u) * 280);height:calc(var(--u) * 164.27);object-fit:fill;filter:blur(calc(var(--u) * 37.33))" src="../../assets/images/mel-ai/anim/twotone.webp" alt=""></div>
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-02.webp" alt="" style="left:calc(var(--u) * -10.88);top:calc(var(--u) * 424.08);width:calc(var(--u) * 292);height:calc(var(--u) * 96);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 41.12) calc(var(--u) * 0.4) calc(var(--u) * 10.88))">
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-03.webp" alt="" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 354.0);width:calc(var(--u) * 240);height:calc(var(--u) * 75)">
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-04.webp" alt="" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 0.0);width:calc(var(--u) * 240);height:calc(var(--u) * 77);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) round calc(var(--u) * 16.46) calc(var(--u) * 16.46) calc(var(--u) * 0) calc(var(--u) * 0))">
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-05.webp" alt="" style="left:calc(var(--u) * 195.84);top:calc(var(--u) * 459.8);width:calc(var(--u) * 33.5);height:calc(var(--u) * 35)">
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-06.webp" alt="" style="left:calc(var(--u) * 103.04);top:calc(var(--u) * 459.8);width:calc(var(--u) * 33.5);height:calc(var(--u) * 35)">
+                <div class="mg-live__clip" style="left:calc(var(--u) * 17.92);top:calc(var(--u) * 467.48);width:calc(var(--u) * 17.92);height:calc(var(--u) * 17.92);border-radius:calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96)"><video class="mg-live__media" style="left:calc(var(--u) * -6.52);top:calc(var(--u) * -5.7);width:calc(var(--u) * 29.32);height:calc(var(--u) * 29.32);object-fit:fill" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/sphere.webm" type="video/webm"><source src="../../assets/images/thumb-mel/sphere.mp4" type="video/mp4"></video></div>
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-07.webp" alt="" style="left:calc(var(--u) * 11.52);top:calc(var(--u) * 463.64);width:calc(var(--u) * 31);height:calc(var(--u) * 31);clip-path:inset(calc(var(--u) * 2.56) calc(var(--u) * 5.4) calc(var(--u) * 7.96) calc(var(--u) * 5.12))">
+                <div class="mg-live__glass" style="left:calc(var(--u) * 13.71);top:calc(var(--u) * 429.0);width:calc(var(--u) * 212.57);height:calc(var(--u) * 57.6);border-radius:calc(var(--u) * 9.6) calc(var(--u) * 9.6) calc(var(--u) * 9.6) calc(var(--u) * 9.6);background:rgba(0,0,0,0.5);-webkit-backdrop-filter:blur(calc(var(--u) * 9.6));backdrop-filter:blur(calc(var(--u) * 9.6))"></div>
+                <div class="mg-live__glass" style="left:calc(var(--u) * 24.69);top:calc(var(--u) * 442.71);width:calc(var(--u) * 115.2);height:calc(var(--u) * 30.17);border-radius:calc(var(--u) * 17.92) calc(var(--u) * 17.92) calc(var(--u) * 17.92) calc(var(--u) * 17.92);background:rgba(255,255,255,1);-webkit-backdrop-filter:blur(calc(var(--u) * 9.6));backdrop-filter:blur(calc(var(--u) * 9.6))"></div>
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-08.webp" alt="" style="left:calc(var(--u) * 54.79);top:calc(var(--u) * 452.45);width:calc(var(--u) * 55);height:calc(var(--u) * 11)">
+                <div class="mg-live__glass" style="left:calc(var(--u) * 148.11);top:calc(var(--u) * 442.71);width:calc(var(--u) * 67.2);height:calc(var(--u) * 30.17);border-radius:calc(var(--u) * 17.92) calc(var(--u) * 17.92) calc(var(--u) * 17.92) calc(var(--u) * 17.92);background:rgba(28,27,28,0.8);-webkit-backdrop-filter:blur(calc(var(--u) * 9.6));backdrop-filter:blur(calc(var(--u) * 9.6))"></div>
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-09.webp" alt="" style="left:calc(var(--u) * 165.73);top:calc(var(--u) * 454.1);width:calc(var(--u) * 32.5);height:calc(var(--u) * 7)">
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-10.webp" alt="" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 0.0);width:calc(var(--u) * 240.5);height:calc(var(--u) * 56.5);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0.5) calc(var(--u) * 0) calc(var(--u) * 0) round calc(var(--u) * 16.46) calc(var(--u) * 16.46) calc(var(--u) * 0) calc(var(--u) * 0))">
+              </div></div></div>
+                <p class="mgw__cap"><span class="mgw__n">02</span> <strong>Contextual nudge</strong><br>The AI's hint, now shown on screen when it fits.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mg-stack">
+        <div class="mg-text mg-text--g20">
           <div class="mg-head mg-head--g12">
             <span class="mg-label mg-label--chip">DESIGN EXPLORATION: ENTRY POINT</span>
             <h2 class="mg-title">In usability testing, button design shaped<br class="lt-br"> how easily users found Interactive Mode.</h2>
           </div>
-          <p class="mg-body">I tidied the call UI around the three decisions and added a button that is quick to find, familiar, and curiosity-driven. Then I ran usability tests on three designs to see which one users noticed and tapped most.</p>
+          <p class="mg-body">I tidied the call UI around the three decisions and added a button that is visible, familiar, and curiosity-driven. Then I ran usability tests on three designs to see which one users noticed and tapped most.</p>
         </div>
         <div class="mg-options">
           <article class="mg-option">
@@ -840,147 +996,112 @@
           <article class="mg-option"><div class="mg-option__head"><span class="mg-option__tag">MOTION 3: RIPPLE</span></div><div class="mg-option__body"><div class="mg-option__shot"><div class="mg-live"><img src="../../assets/images/mel-ai/option-selected-base.webp?v=1" width="250" height="130" alt="Orb button with a ring that ripples out" loading="lazy"><div class="mg-live__stage" style="--u: calc(100cqw / 250)"><div class="o3__orb o3__orb--still o3__orb--glow o3__orb--ripple"><div class="o3__halo"></div><div class="o3__halo o3__halo--2"></div><img class="o3__img" src="../../assets/images/mel-ai/orb-plain-slow.webp?v=1" alt=""></div></div></div></div><div class="mg-option__txt"><h3 class="mg-option__title"><img src="../../assets/images/mel-ai/icon-option-a.svg" width="22" height="22" alt="">Easy to find, not immersive</h3><p class="mg-option__desc">A ring keeps rippling out of the button. Easy to notice, but it pulls eyes from the call.</p></div></div></article>
         </div>
       </div>
-      <div class="mg-stack">
-        <div class="mg-text mg-text--g20">
-          <h2 class="mg-title mg-title--tight">Three clear ways into Interactive Mode during a conversation</h2>
-          <p class="mg-body">Onboarding explains the unfamiliar pattern, a persistent button keeps the mode visible, and a contextual nudge makes the switch clear.</p>
-        </div>
-        <div class="mg-panel">
-          <div class="mg-live"><img src="../../assets/images/mel-ai/entry-after.webp" width="1280" height="688" alt="After: first-time onboarding, persistent entry button and contextual entry nudge" loading="lazy">
-          <div class="mg-live__stage" style="--u: calc(100cqw / 1280)">
-            <div class="mg-live__clip" style="left:calc(var(--u) * 884.92);top:calc(var(--u) * 639.2);width:calc(var(--u) * 17.92);height:calc(var(--u) * 17.92);border-radius:calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96)"><video class="mg-live__media" style="left:calc(var(--u) * -6.52);top:calc(var(--u) * -5.7);width:calc(var(--u) * 29.32);height:calc(var(--u) * 29.32);object-fit:fill" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/sphere.webm" type="video/webm"><source src="../../assets/images/thumb-mel/sphere.mp4" type="video/mp4"></video></div>
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-01.webp" alt="" style="left:calc(var(--u) * 878.52);top:calc(var(--u) * 635.36);width:calc(var(--u) * 31);height:calc(var(--u) * 31);clip-path:inset(calc(var(--u) * 3.84) calc(var(--u) * 6.68) calc(var(--u) * 9.24) calc(var(--u) * 6.4) round calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96))">
-            <div class="mg-live__clip" style="left:calc(var(--u) * 867);top:calc(var(--u) * 172);width:calc(var(--u) * 240);height:calc(var(--u) * 519.68);border-radius:calc(var(--u) * 16.46) calc(var(--u) * 16.46) calc(var(--u) * 0) calc(var(--u) * 0)"><video class="mg-live__media" style="left:calc(var(--u) * -11.56);top:calc(var(--u) * 0);width:calc(var(--u) * 292.32);height:calc(var(--u) * 519.68);object-fit:fill" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/woman.webm" type="video/webm"><source src="../../assets/images/thumb-mel/woman.mp4" type="video/mp4"></video></div>
-            <div class="mg-live__clip" style="left:calc(var(--u) * 867);top:calc(var(--u) * 172);width:calc(var(--u) * 240);height:calc(var(--u) * 519.68);border-radius:calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0);-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 62%,#000 88%);mask-image:linear-gradient(to bottom,transparent 0,transparent 62%,#000 88%)"><img class="mg-live__media" style="left:calc(var(--u) * -20);top:calc(var(--u) * 366);width:calc(var(--u) * 280);height:calc(var(--u) * 164.27);object-fit:fill;filter:blur(calc(var(--u) * 37.33))" src="../../assets/images/mel-ai/anim/twotone.webp" alt=""></div>
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-02.webp" alt="" style="left:calc(var(--u) * 856.12);top:calc(var(--u) * 596.08);width:calc(var(--u) * 292);height:calc(var(--u) * 96);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 41.12) calc(var(--u) * 0.4) calc(var(--u) * 10.88))">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-03.webp" alt="" style="left:calc(var(--u) * 867);top:calc(var(--u) * 526);width:calc(var(--u) * 240);height:calc(var(--u) * 75)">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-04.webp" alt="" style="left:calc(var(--u) * 867);top:calc(var(--u) * 172);width:calc(var(--u) * 240);height:calc(var(--u) * 77);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) round calc(var(--u) * 16.46) calc(var(--u) * 16.46) calc(var(--u) * 0) calc(var(--u) * 0))">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-05.webp" alt="" style="left:calc(var(--u) * 1062.84);top:calc(var(--u) * 631.8);width:calc(var(--u) * 33.5);height:calc(var(--u) * 35)">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-06.webp" alt="" style="left:calc(var(--u) * 970.04);top:calc(var(--u) * 631.8);width:calc(var(--u) * 33.5);height:calc(var(--u) * 35)">
-            <div class="mg-live__clip" style="left:calc(var(--u) * 884.92);top:calc(var(--u) * 639.48);width:calc(var(--u) * 17.92);height:calc(var(--u) * 17.92);border-radius:calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96)"><video class="mg-live__media" style="left:calc(var(--u) * -6.52);top:calc(var(--u) * -5.7);width:calc(var(--u) * 29.32);height:calc(var(--u) * 29.32);object-fit:fill" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/sphere.webm" type="video/webm"><source src="../../assets/images/thumb-mel/sphere.mp4" type="video/mp4"></video></div>
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-07.webp" alt="" style="left:calc(var(--u) * 878.52);top:calc(var(--u) * 635.64);width:calc(var(--u) * 31);height:calc(var(--u) * 31);clip-path:inset(calc(var(--u) * 2.56) calc(var(--u) * 5.4) calc(var(--u) * 7.96) calc(var(--u) * 5.12))">
-            <div class="mg-live__glass" style="left:calc(var(--u) * 880.71);top:calc(var(--u) * 601);width:calc(var(--u) * 212.57);height:calc(var(--u) * 57.6);border-radius:calc(var(--u) * 9.6) calc(var(--u) * 9.6) calc(var(--u) * 9.6) calc(var(--u) * 9.6);background:rgba(0,0,0,0.5);-webkit-backdrop-filter:blur(calc(var(--u) * 9.6));backdrop-filter:blur(calc(var(--u) * 9.6))"></div>
-            <div class="mg-live__glass" style="left:calc(var(--u) * 891.69);top:calc(var(--u) * 614.71);width:calc(var(--u) * 115.2);height:calc(var(--u) * 30.17);border-radius:calc(var(--u) * 17.92) calc(var(--u) * 17.92) calc(var(--u) * 17.92) calc(var(--u) * 17.92);background:rgba(255,255,255,1);-webkit-backdrop-filter:blur(calc(var(--u) * 9.6));backdrop-filter:blur(calc(var(--u) * 9.6))"></div>
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-08.webp" alt="" style="left:calc(var(--u) * 921.79);top:calc(var(--u) * 624.45);width:calc(var(--u) * 55);height:calc(var(--u) * 11)">
-            <div class="mg-live__glass" style="left:calc(var(--u) * 1015.11);top:calc(var(--u) * 614.71);width:calc(var(--u) * 67.2);height:calc(var(--u) * 30.17);border-radius:calc(var(--u) * 17.92) calc(var(--u) * 17.92) calc(var(--u) * 17.92) calc(var(--u) * 17.92);background:rgba(28,27,28,0.8);-webkit-backdrop-filter:blur(calc(var(--u) * 9.6));backdrop-filter:blur(calc(var(--u) * 9.6))"></div>
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-09.webp" alt="" style="left:calc(var(--u) * 1032.73);top:calc(var(--u) * 626.1);width:calc(var(--u) * 32.5);height:calc(var(--u) * 7)">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-10.webp" alt="" style="left:calc(var(--u) * 867);top:calc(var(--u) * 172);width:calc(var(--u) * 240.5);height:calc(var(--u) * 56.5);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0.5) calc(var(--u) * 0) calc(var(--u) * 0) round calc(var(--u) * 16.46) calc(var(--u) * 16.46) calc(var(--u) * 0) calc(var(--u) * 0))">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-11.webp" alt="" style="left:calc(var(--u) * 1093.53);top:calc(var(--u) * 601);width:calc(var(--u) * 132.5);height:calc(var(--u) * 57);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 119.03) calc(var(--u) * 0) calc(var(--u) * 0))">
-            <div class="mg-live__clip" style="left:calc(var(--u) * 56);top:calc(var(--u) * 172);width:calc(var(--u) * 240);height:calc(var(--u) * 519.68);border-radius:calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 0) calc(var(--u) * 0)"><video class="mg-live__media" style="left:calc(var(--u) * -11.56);top:calc(var(--u) * 0);width:calc(var(--u) * 292.32);height:calc(var(--u) * 519.68);object-fit:fill" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/woman.webm" type="video/webm"><source src="../../assets/images/thumb-mel/woman.mp4" type="video/mp4"></video></div>
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-12.webp" alt="" style="left:calc(var(--u) * 56);top:calc(var(--u) * 172.01);width:calc(var(--u) * 240);height:calc(var(--u) * 77);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) round calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 0) calc(var(--u) * 0))">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-13.webp" alt="" style="left:calc(var(--u) * 56);top:calc(var(--u) * 614.88);width:calc(var(--u) * 240);height:calc(var(--u) * 77);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0.2) calc(var(--u) * 0))">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-14.webp" alt="" style="left:calc(var(--u) * 56);top:calc(var(--u) * 558.05);width:calc(var(--u) * 240);height:calc(var(--u) * 74)">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-15.webp" alt="" style="left:calc(var(--u) * 56);top:calc(var(--u) * 200.16);width:calc(var(--u) * 240);height:calc(var(--u) * 28.5)">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-16.webp" alt="" style="left:calc(var(--u) * 54);top:calc(var(--u) * 171.4);width:calc(var(--u) * 245);height:calc(var(--u) * 520);clip-path:inset(calc(var(--u) * 0.6) calc(var(--u) * 3) calc(var(--u) * 0) calc(var(--u) * 2) round calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 0) calc(var(--u) * 0))">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-17.webp" alt="" style="left:calc(var(--u) * 56);top:calc(var(--u) * 534);width:calc(var(--u) * 240);height:calc(var(--u) * 93)">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-18.webp" alt="" style="left:calc(var(--u) * 66.24);top:calc(var(--u) * 632.12);width:calc(var(--u) * 33.5);height:calc(var(--u) * 35)">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-19.webp" alt="" style="left:calc(var(--u) * 159.36);top:calc(var(--u) * 632.12);width:calc(var(--u) * 33.5);height:calc(var(--u) * 35)">
-            <div class="mg-live__clip" style="left:calc(var(--u) * 260.16);top:calc(var(--u) * 639.8);width:calc(var(--u) * 17.92);height:calc(var(--u) * 17.92);border-radius:calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96)"><video class="mg-live__media" style="left:calc(var(--u) * -6.52);top:calc(var(--u) * -5.7);width:calc(var(--u) * 29.32);height:calc(var(--u) * 29.32);object-fit:fill" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/sphere.webm" type="video/webm"><source src="../../assets/images/thumb-mel/sphere.mp4" type="video/mp4"></video></div>
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-20.webp" alt="" style="left:calc(var(--u) * 258.88);top:calc(var(--u) * 638.52);width:calc(var(--u) * 20.5);height:calc(var(--u) * 20.5);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0.02) calc(var(--u) * 0.02) calc(var(--u) * 0))">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-21.webp" alt="" style="left:calc(var(--u) * 56);top:calc(var(--u) * 172.01);width:calc(var(--u) * 240);height:calc(var(--u) * 28.5);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) round calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 0) calc(var(--u) * 0))">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-22.webp" alt="" style="left:calc(var(--u) * 286);top:calc(var(--u) * 534);width:calc(var(--u) * 121);height:calc(var(--u) * 93);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 111) calc(var(--u) * 0) calc(var(--u) * 0))">
-            <div class="mg-live__clip" style="left:calc(var(--u) * 471);top:calc(var(--u) * 172);width:calc(var(--u) * 240);height:calc(var(--u) * 519.68);border-radius:calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 0) calc(var(--u) * 0)"><video class="mg-live__media" style="left:calc(var(--u) * -11.56);top:calc(var(--u) * 0);width:calc(var(--u) * 292.32);height:calc(var(--u) * 519.68);object-fit:fill" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/woman.webm" type="video/webm"><source src="../../assets/images/thumb-mel/woman.mp4" type="video/mp4"></video></div>
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-23.webp" alt="" style="left:calc(var(--u) * 471);top:calc(var(--u) * 172.01);width:calc(var(--u) * 240);height:calc(var(--u) * 77);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) round calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 0) calc(var(--u) * 0))">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-24.webp" alt="" style="left:calc(var(--u) * 471);top:calc(var(--u) * 614.88);width:calc(var(--u) * 240);height:calc(var(--u) * 77);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0.2) calc(var(--u) * 0))">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-25.webp" alt="" style="left:calc(var(--u) * 480.98);top:calc(var(--u) * 631.52);width:calc(var(--u) * 33.5);height:calc(var(--u) * 35)">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-26.webp" alt="" style="left:calc(var(--u) * 574.1);top:calc(var(--u) * 631.52);width:calc(var(--u) * 33.5);height:calc(var(--u) * 35)">
-            <div class="mg-live__clip" style="left:calc(var(--u) * 674.9);top:calc(var(--u) * 639.2);width:calc(var(--u) * 17.92);height:calc(var(--u) * 17.92);border-radius:calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96)"><video class="mg-live__media" style="left:calc(var(--u) * -6.52);top:calc(var(--u) * -5.7);width:calc(var(--u) * 29.32);height:calc(var(--u) * 29.32);object-fit:fill" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/sphere.webm" type="video/webm"><source src="../../assets/images/thumb-mel/sphere.mp4" type="video/mp4"></video></div>
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-27.webp" alt="" style="left:calc(var(--u) * 673.62);top:calc(var(--u) * 637.91);width:calc(var(--u) * 20.5);height:calc(var(--u) * 20.5);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0.02) calc(var(--u) * 0.02) calc(var(--u) * 0))">
-            <div class="mg-live__glass" style="left:calc(var(--u) * 481.24);top:calc(var(--u) * 589);width:calc(var(--u) * 218.52);height:calc(var(--u) * 31.48);border-radius:calc(var(--u) * 7.68) calc(var(--u) * 7.68) calc(var(--u) * 7.68) calc(var(--u) * 7.68);background:rgba(255,255,255,0.7);-webkit-backdrop-filter:blur(calc(var(--u) * 9.6));backdrop-filter:blur(calc(var(--u) * 9.6))"></div>
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-28.webp" alt="" style="left:calc(var(--u) * 490.98);top:calc(var(--u) * 599.24);width:calc(var(--u) * 199.5);height:calc(var(--u) * 11)">
-            <div class="mg-live__glass" style="left:calc(var(--u) * 678);top:calc(var(--u) * 620.48);width:calc(var(--u) * 10.5);height:calc(var(--u) * 5.5);background:rgb(199,198,197);-webkit-mask:url(../../assets/images/mel-ai/live/entry-after-29.webp) center/100% 100% no-repeat;mask:url(../../assets/images/mel-ai/live/entry-after-29.webp) center/100% 100% no-repeat"></div>
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-30.webp" alt="" style="left:calc(var(--u) * 471);top:calc(var(--u) * 172.01);width:calc(var(--u) * 240);height:calc(var(--u) * 56.5);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) round calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 0) calc(var(--u) * 0))">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-31.webp" alt="" style="left:calc(var(--u) * 695);top:calc(var(--u) * 630);width:calc(var(--u) * 119.5);height:calc(var(--u) * 34);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 103.5) calc(var(--u) * 0) calc(var(--u) * 0))">
-          </div>
-        </div>
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- Design Solution 2: Conversational Engagement — scenario (Figma 6730:88034) -->
-  <section class="mg-section">
-    <div class="mg-container mg-stack">
-      <div class="mg-text">
-        <div class="mg-head">
-          <span class="mg-label mg-label--chip">DESIGN SOLUTION 2-1: CONVERSATIONAL ENGAGEMENT</span>
-          <h2 class="mg-title">Reducing the effort to start and sustain a scenario</h2>
-        </div>
-        <p class="mg-body">Describing a desired scenario through conversation was unfamiliar UX to users, making it difficult to get started.<br class="lt-br"> We introduced two ways to start and supported both high-intent users and users who needed inspiration.</p>
-      </div>
-      <div class="mg-panel-wrap--680">
-        <div class="mg-panel">
-          <div class="mg-live"><img src="../../assets/images/mel-ai/scenario.webp?v=4" width="1280" height="650" alt="Before: describe a whole scenario by voice. After: create your own or choose a preset" loading="lazy">
-          <div class="mg-live__stage" style="--u: calc(100cqw / 1280)">
-            <div class="mg-live__clip" style="left:calc(var(--u) * 1000);top:calc(var(--u) * 176);width:calc(var(--u) * 240);height:calc(var(--u) * 473.68);border-radius:calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 0) calc(var(--u) * 0)"><video class="mg-live__media" style="left:calc(var(--u) * 0);top:calc(var(--u) * 0);width:calc(var(--u) * 240);height:calc(var(--u) * 519.68);object-fit:cover" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/mel-ai/video/restaurant.webm" type="video/webm"><source src="../../assets/images/mel-ai/video/restaurant.mp4" type="video/mp4"></video></div>
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/scenario-01.webp" alt="" style="left:calc(var(--u) * 1000);top:calc(var(--u) * 176.01);width:calc(var(--u) * 240);height:calc(var(--u) * 77);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) round calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 0) calc(var(--u) * 0))">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/scenario-02.webp" alt="" style="left:calc(var(--u) * 1000);top:calc(var(--u) * 406.48);width:calc(var(--u) * 240);height:calc(var(--u) * 243.5);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0.3) calc(var(--u) * 0))">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/scenario-03.webp?v=4" alt="" style="left:calc(var(--u) * 1000);top:calc(var(--u) * 537.6);width:calc(var(--u) * 240);height:calc(var(--u) * 74.5)">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/scenario-04.webp" alt="" style="left:calc(var(--u) * 1000);top:calc(var(--u) * 609.91);width:calc(var(--u) * 240);height:calc(var(--u) * 64);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 24.23) calc(var(--u) * 0))">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/scenario-05.webp" alt="" style="left:calc(var(--u) * 1000);top:calc(var(--u) * 204.16);width:calc(var(--u) * 240);height:calc(var(--u) * 28.5)">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/scenario-06.webp" alt="" style="left:calc(var(--u) * 1000);top:calc(var(--u) * 176);width:calc(var(--u) * 240);height:calc(var(--u) * 28.5);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) round calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 0) calc(var(--u) * 0))">
-            <div class="mg-live__clip" style="left:calc(var(--u) * 456.48);top:calc(var(--u) * 325.31);width:calc(var(--u) * 209.42);height:calc(var(--u) * 89.02);border-radius:calc(var(--u) * 8.23) calc(var(--u) * 8.23) calc(var(--u) * 8.23) calc(var(--u) * 8.23);background:rgb(255,255,255)"><img class="mg-live__media" style="left:calc(var(--u) * 47.62);top:calc(var(--u) * -14.34);width:calc(var(--u) * 116.6);height:calc(var(--u) * 117.07);object-fit:fill" src="../../assets/images/mel-ai/anim/create.webp" alt=""></div>
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/scenario-07.webp" alt="" style="left:calc(var(--u) * 623.59);top:calc(var(--u) * 372);width:calc(var(--u) * 26);height:calc(var(--u) * 26)">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/scenario-08.webp" alt="" style="left:calc(var(--u) * 472.55);top:calc(var(--u) * 371.17);width:calc(var(--u) * 83);height:calc(var(--u) * 26)">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/scenario-10.webp" alt="" style="left:calc(var(--u) * 349.75);top:calc(var(--u) * 335.5);width:calc(var(--u) * 817);height:calc(var(--u) * 375);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 60.82) calc(var(--u) * 106.73))">
-          </div>
-        </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Suggested replies (Figma 6730:88298) -->
-  <section class="mg-section">
-    <div class="mg-container mg-stack">
-      <div class="mg-text">
-        <div class="mg-head">
-          <span class="mg-label mg-label--chip">DESIGN SOLUTION 2-2: CONVERSATIONAL ENGAGEMENT</span>
-          <h2 class="mg-title">Helping users keep the conversation moving</h2>
-        </div>
-        <p class="mg-body">Even with a scenario, users paused over what to say.<br class="lt-br"> <strong>Context-aware suggested replies</strong> gave them an easy next line.</p>
-      </div>
-      <div class="mg-panel mg-panel--replies">
-        <div class="mg-live"><img src="../../assets/images/mel-ai/replies.webp?v=4" width="1248" height="700" alt="Before: users came up with their own replies. After: context-aware suggested replies" loading="lazy">
-          <div class="mg-live__stage" style="--u: calc(100cqw / 1248)">
-            <div class="mg-live__clip" style="left:calc(var(--u) * 723);top:calc(var(--u) * 188);width:calc(var(--u) * 240);height:calc(var(--u) * 519.68);border-radius:calc(var(--u) * 16.46) calc(var(--u) * 16.46) calc(var(--u) * 0) calc(var(--u) * 0)"><video class="mg-live__media" style="left:calc(var(--u) * 0);top:calc(var(--u) * 0);width:calc(var(--u) * 240);height:calc(var(--u) * 519.68);object-fit:cover" autoplay muted data-hold="3000" playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/mel-ai/video/replies.webm?v=3" type="video/webm"><source src="../../assets/images/mel-ai/video/replies.mp4?v=3" type="video/mp4"></video></div>
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/replies-01.webp" alt="" style="left:calc(var(--u) * 732.03);top:calc(var(--u) * 287.3);width:calc(var(--u) * 320.5);height:calc(var(--u) * 524.5);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 89.53) calc(var(--u) * 104.12) calc(var(--u) * 0))">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/replies-02.webp" alt="" style="left:calc(var(--u) * 732.03);top:calc(var(--u) * 287.3);width:calc(var(--u) * 320.5);height:calc(var(--u) * 524.5);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 89.53) calc(var(--u) * 104.12) calc(var(--u) * 0))">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Conversation history (Figma 6730:88381) -->
+  <!-- Iteration: onboarding, tooltip, clear switch -->
   <section class="mg-section">
     <div class="mg-container mg-stack">
       <div class="mg-text mg-text--g20">
-        <h2 class="mg-title">Helping users return to past conversations with context</h2>
-        <p class="mg-body">Once users left, there was no way back to a past scenario.<br class="lt-br"> <strong>My Conversation</strong> saves each session with its latest image and an AI summary, so users can pick up where they left off.</p>
+        <div class="mg-head"><span class="mg-label mg-label--chip">ITERATION</span>
+        <h2 class="mg-title">The button drew curiosity, but users didn't know what it did</h2></div>
+        <p class="mg-body">I had designed the button to invite rather than explain, and it did get taps. But many users didn't know what the mode was. So I added <strong>onboarding for first-time chat room users</strong> and <strong>a tooltip for users who hadn't tried the mode</strong>. Each one appears only to the users who need it.</p>
       </div>
-      <div class="mg-panel">
-        <div class="mg-live"><img src="../../assets/images/mel-ai/history.webp" width="1280" height="600" alt="My Conversation saves past sessions with the latest image and an AI-generated summary" loading="lazy">
-          <div class="mg-live__stage" style="--u: calc(100cqw / 1280)">
-            <div class="mg-live__clip" style="left:calc(var(--u) * 68);top:calc(var(--u) * 81);width:calc(var(--u) * 240);height:calc(var(--u) * 519.68);border-radius:calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 0) calc(var(--u) * 0)"><video class="mg-live__media" style="left:calc(var(--u) * 0);top:calc(var(--u) * 0);width:calc(var(--u) * 240);height:calc(var(--u) * 519.68);object-fit:cover" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/mel-ai/video/rooftop.webm" type="video/webm"><source src="../../assets/images/mel-ai/video/rooftop.mp4" type="video/mp4"></video></div>
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/history-01.webp" alt="" style="left:calc(var(--u) * 68);top:calc(var(--u) * 81);width:calc(var(--u) * 240);height:calc(var(--u) * 77);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) round calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 0) calc(var(--u) * 0))">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/history-02.webp" alt="" style="left:calc(var(--u) * 68);top:calc(var(--u) * 459.88);width:calc(var(--u) * 240);height:calc(var(--u) * 141);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0.2) calc(var(--u) * 0))">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/history-03.webp" alt="" style="left:calc(var(--u) * 68);top:calc(var(--u) * 109.97);width:calc(var(--u) * 240);height:calc(var(--u) * 28.5)">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/history-04.webp" alt="" style="left:calc(var(--u) * 68);top:calc(var(--u) * 394.6);width:calc(var(--u) * 240);height:calc(var(--u) * 206.5);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0.42) calc(var(--u) * 0))">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/history-05.webp?v=4" alt="" style="left:calc(var(--u) * 68);top:calc(var(--u) * 455.05);width:calc(var(--u) * 240);height:calc(var(--u) * 80.5)">
-            <div class="mg-live__glass" style="left:calc(var(--u) * 78.24);top:calc(var(--u) * 541.82);width:calc(var(--u) * 156.8);height:calc(var(--u) * 30.72);border-radius:calc(var(--u) * 25.6) calc(var(--u) * 25.6) calc(var(--u) * 25.6) calc(var(--u) * 25.6);background:rgba(255,255,255,0.9);-webkit-backdrop-filter:blur(calc(var(--u) * 16));backdrop-filter:blur(calc(var(--u) * 16))"></div>
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/history-06.webp" alt="" style="left:calc(var(--u) * 88.48);top:calc(var(--u) * 546.94);width:calc(var(--u) * 20.5);height:calc(var(--u) * 20.5)">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/history-07.webp" alt="" style="left:calc(var(--u) * 114.44);top:calc(var(--u) * 553.01);width:calc(var(--u) * 73);height:calc(var(--u) * 10)">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/history-08.webp" alt="" style="left:calc(var(--u) * 241.44);top:calc(var(--u) * 541.82);width:calc(var(--u) * 61.5);height:calc(var(--u) * 33.5)">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/history-09.webp" alt="" style="left:calc(var(--u) * 68);top:calc(var(--u) * 81);width:calc(var(--u) * 240);height:calc(var(--u) * 28.5);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) round calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 0) calc(var(--u) * 0))">
-            <div class="mg-live__clip" style="left:calc(var(--u) * 411.48);top:calc(var(--u) * 119.23);width:calc(var(--u) * 209.42);height:calc(var(--u) * 89.02);border-radius:calc(var(--u) * 8.23) calc(var(--u) * 8.23) calc(var(--u) * 8.23) calc(var(--u) * 8.23);background:rgb(255,255,255)"><img class="mg-live__media" style="left:calc(var(--u) * 47.62);top:calc(var(--u) * -14.34);width:calc(var(--u) * 116.6);height:calc(var(--u) * 117.07);object-fit:fill" src="../../assets/images/mel-ai/anim/create.webp" alt=""></div>
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/history-10.webp" alt="" style="left:calc(var(--u) * 578.59);top:calc(var(--u) * 165.91);width:calc(var(--u) * 26);height:calc(var(--u) * 26)">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/history-11.webp" alt="" style="left:calc(var(--u) * 427.55);top:calc(var(--u) * 165.09);width:calc(var(--u) * 83);height:calc(var(--u) * 26)">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/history-12.webp" alt="" style="left:calc(var(--u) * 396);top:calc(var(--u) * 81);width:calc(var(--u) * 240);height:calc(var(--u) * 56);clip-path:inset(calc(var(--u) * 38.23) calc(var(--u) * 15.11) calc(var(--u) * 0) calc(var(--u) * 15.48) round calc(var(--u) * 8.23) calc(var(--u) * 8.23) calc(var(--u) * 0) calc(var(--u) * 0))">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/history-13.webp" alt="" style="left:calc(var(--u) * 396);top:calc(var(--u) * 81);width:calc(var(--u) * 240.5);height:calc(var(--u) * 56.5);clip-path:inset(calc(var(--u) * 38.23) calc(var(--u) * 15.61) calc(var(--u) * 0) calc(var(--u) * 15.48) round calc(var(--u) * 8.23) calc(var(--u) * 8.23) calc(var(--u) * 0) calc(var(--u) * 0))">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/history-14.webp" alt="" style="left:calc(var(--u) * 80);top:calc(var(--u) * 106);width:calc(var(--u) * 312);height:calc(var(--u) * 215);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 84) calc(var(--u) * 0) calc(var(--u) * 0))">
+      <div class="mgw mgw--even">
+          <div class="mgw__card">
+            <span class="mgw__chip">1. First-time onboarding</span>
+            <div class="mgw__row">
+              <div class="mgw__dev">
+                <div class="mg-live mgl mgt mgt--onb"><div class="mgx__scr"><div class="mgl__clip"><div class="mg-live__stage">
+                <div class="mg-live__clip" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 0.0);width:calc(var(--u) * 240);height:calc(var(--u) * 519.68);border-radius:calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 0) calc(var(--u) * 0)"><video class="mg-live__media" style="left:calc(var(--u) * -11.56);top:calc(var(--u) * 0);width:calc(var(--u) * 292.32);height:calc(var(--u) * 519.68);object-fit:fill" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/woman.webm" type="video/webm"><source src="../../assets/images/thumb-mel/woman.mp4" type="video/mp4"></video></div>
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-23.webp" alt="" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 0.01);width:calc(var(--u) * 240);height:calc(var(--u) * 77);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) round calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 0) calc(var(--u) * 0))">
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-24.webp" alt="" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 442.88);width:calc(var(--u) * 240);height:calc(var(--u) * 77);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0.2) calc(var(--u) * 0))">
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-25.webp" alt="" style="left:calc(var(--u) * 9.98);top:calc(var(--u) * 459.52);width:calc(var(--u) * 33.5);height:calc(var(--u) * 35)">
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-26.webp" alt="" style="left:calc(var(--u) * 103.1);top:calc(var(--u) * 459.52);width:calc(var(--u) * 33.5);height:calc(var(--u) * 35)">
+                <div class="mg-live__clip" style="left:calc(var(--u) * 203.9);top:calc(var(--u) * 467.2);width:calc(var(--u) * 17.92);height:calc(var(--u) * 17.92);border-radius:calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96)"><video class="mg-live__media" style="left:calc(var(--u) * -6.52);top:calc(var(--u) * -5.7);width:calc(var(--u) * 29.32);height:calc(var(--u) * 29.32);object-fit:fill" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/sphere.webm" type="video/webm"><source src="../../assets/images/thumb-mel/sphere.mp4" type="video/mp4"></video></div>
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-27.webp" alt="" style="left:calc(var(--u) * 202.62);top:calc(var(--u) * 465.91);width:calc(var(--u) * 20.5);height:calc(var(--u) * 20.5);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0.02) calc(var(--u) * 0.02) calc(var(--u) * 0))">
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-30.webp" alt="" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 0.01);width:calc(var(--u) * 240);height:calc(var(--u) * 56.5);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) round calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 0) calc(var(--u) * 0))">
+              </div></div>
+                  <div class="mgt__dim"></div>
+                  <div class="mgt__card"><b class="mgt__ct">Interactive mode</b><p class="mgt__cb">Go on virtual dates and role-play with your AI!</p><div class="mgt__cf"><span class="mgt__skip">Skip</span><i class="mgt__dots"><u></u><u></u><u class="on"></u><u></u></i><span class="mgt__next">Next <svg viewBox="0 0 8 8" width="6" height="6" aria-hidden="true"><path d="M2.5 1.2 5.3 4 2.5 6.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><svg class="mgt__ctail" viewBox="0 0 12 6" width="12" height="6" aria-hidden="true"><path d="M0 0H12L7.2 5Q6 6.3 4.8 5Z" fill="#fff"/></svg></div>
+                  <span class="mgt__tap"></span></div></div>
+                </div>
+              </div>
+            <div class="mgt__info"><p class="mgt__lead">Explains what the mode is the first time users enter a chat room.</p><dl class="mgt__spec"><dt>Who</dt><dd>Users opening a chat room for the first time</dd><dt>When</dt><dd>As soon as they enter the chat room</dd><dt>Stays</dt><dd>Until they tap Skip</dd></dl></div>
           </div>
-        </div>
+          <div class="mgw__card">
+            <span class="mgw__chip">2. Tooltip</span>
+            <div class="mgw__row">
+              <div class="mgw__dev">
+                <div class="mg-live mgl mgt mgt--tip"><div class="mgx__scr"><div class="mgl__clip"><div class="mg-live__stage">
+                <div class="mg-live__clip" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 0.0);width:calc(var(--u) * 240);height:calc(var(--u) * 519.68);border-radius:calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 0) calc(var(--u) * 0)"><video class="mg-live__media" style="left:calc(var(--u) * -11.56);top:calc(var(--u) * 0);width:calc(var(--u) * 292.32);height:calc(var(--u) * 519.68);object-fit:fill" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/woman.webm" type="video/webm"><source src="../../assets/images/thumb-mel/woman.mp4" type="video/mp4"></video></div>
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-23.webp" alt="" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 0.01);width:calc(var(--u) * 240);height:calc(var(--u) * 77);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) round calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 0) calc(var(--u) * 0))">
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-24.webp" alt="" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 442.88);width:calc(var(--u) * 240);height:calc(var(--u) * 77);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0.2) calc(var(--u) * 0))">
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-25.webp" alt="" style="left:calc(var(--u) * 9.98);top:calc(var(--u) * 459.52);width:calc(var(--u) * 33.5);height:calc(var(--u) * 35)">
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-26.webp" alt="" style="left:calc(var(--u) * 103.1);top:calc(var(--u) * 459.52);width:calc(var(--u) * 33.5);height:calc(var(--u) * 35)">
+                <div class="mg-live__clip" style="left:calc(var(--u) * 203.9);top:calc(var(--u) * 467.2);width:calc(var(--u) * 17.92);height:calc(var(--u) * 17.92);border-radius:calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96)"><video class="mg-live__media" style="left:calc(var(--u) * -6.52);top:calc(var(--u) * -5.7);width:calc(var(--u) * 29.32);height:calc(var(--u) * 29.32);object-fit:fill" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/sphere.webm" type="video/webm"><source src="../../assets/images/thumb-mel/sphere.mp4" type="video/mp4"></video></div>
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-27.webp" alt="" style="left:calc(var(--u) * 202.62);top:calc(var(--u) * 465.91);width:calc(var(--u) * 20.5);height:calc(var(--u) * 20.5);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0.02) calc(var(--u) * 0.02) calc(var(--u) * 0))">
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-30.webp" alt="" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 0.01);width:calc(var(--u) * 240);height:calc(var(--u) * 56.5);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) round calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 0) calc(var(--u) * 0))">
+              </div></div>
+                  
+                  <div class="mgt__tip">Go on virtual dates and role-play with your AI!</div><i class="mgt__tipt"></i></div></div>
+                </div>
+              </div>
+            <div class="mgt__info"><p class="mgt__lead">Reminds users the mode exists, then gets out of the way.</p><dl class="mgt__spec"><dt>Who</dt><dd>Users who haven't tried the mode</dd><dt>When</dt><dd>After 5 conversation turns</dd><dt>Stays</dt><dd>6 seconds, then it disappears on its own</dd></dl></div>
+          </div>
+      </div>
+      <div class="mg-text mg-text--g20">
+        <h2 class="mg-title">Making the switch into Interactive Mode clear</h2>
+        <p class="mg-body">After a tap, the call went from a loading screen straight into the date, so nothing told users the mode had changed. Now they land on a dedicated Interactive mode screen first, with a clear title, a way back, and choices for what to play.</p>
+      </div>
+      <div class="mgw mgw--ix">
+          <div class="mgw__card">
+            <span class="mgw__chip mgw__chip--before">Before</span>
+            <div class="mgw__row">
+              <div class="mgw__dev">
+                <div class="mgz" role="img" aria-label="Before: a loading screen, then straight into the date with no sign that the mode changed">
+                  <div class="mgz__l">
+                    <img class="mgz__bg" src="../../assets/images/mel-ai/flow/p1.webp" alt="">
+                    <div class="mgz__shade"></div>
+                    <img class="mgz__ui" src="../../assets/images/mel-ai/flow/p3ui.webp" width="297" height="70" alt="">
+                    <div class="mgz__txt"><span>Getting ready</span><span>for your date<b class="mgf__dots" style="font-weight:500"><i>.</i><i>.</i><i>.</i></b></span></div>
+                  </div>
+                  <img class="mgz__o" src="../../assets/images/mel-ai/switch-on.webp" width="485" height="1051" alt="">
+                </div>
+                <p class="mgw__cap">A loading screen, then straight into the date. Nothing said the mode had changed.</p>
+              </div>
+            </div>
+          </div>
+          <div class="mgw__card">
+            <span class="mgw__chip">After</span>
+            <div class="mgw__row">
+              <div class="mgw__dev">
+                <div class="mg-live mgl mgx" id="mgx">
+                  <div class="mgx__scr">
+                    <div class="mgl__clip mgx__chat"><div class="mg-live__stage">
+                <div class="mg-live__clip" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 0.0);width:calc(var(--u) * 240);height:calc(var(--u) * 519.68);border-radius:calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 0) calc(var(--u) * 0)"><video class="mg-live__media" style="left:calc(var(--u) * -11.56);top:calc(var(--u) * 0);width:calc(var(--u) * 292.32);height:calc(var(--u) * 519.68);object-fit:fill" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/woman.webm" type="video/webm"><source src="../../assets/images/thumb-mel/woman.mp4" type="video/mp4"></video></div>
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-23.webp" alt="" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 0.01);width:calc(var(--u) * 240);height:calc(var(--u) * 77);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) round calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 0) calc(var(--u) * 0))">
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-24.webp" alt="" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 442.88);width:calc(var(--u) * 240);height:calc(var(--u) * 77);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0.2) calc(var(--u) * 0))">
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-25.webp" alt="" style="left:calc(var(--u) * 9.98);top:calc(var(--u) * 459.52);width:calc(var(--u) * 33.5);height:calc(var(--u) * 35)">
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-26.webp" alt="" style="left:calc(var(--u) * 103.1);top:calc(var(--u) * 459.52);width:calc(var(--u) * 33.5);height:calc(var(--u) * 35)">
+                <div class="mg-live__clip" style="left:calc(var(--u) * 203.9);top:calc(var(--u) * 467.2);width:calc(var(--u) * 17.92);height:calc(var(--u) * 17.92);border-radius:calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96)"><video class="mg-live__media" style="left:calc(var(--u) * -6.52);top:calc(var(--u) * -5.7);width:calc(var(--u) * 29.32);height:calc(var(--u) * 29.32);object-fit:fill" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/sphere.webm" type="video/webm"><source src="../../assets/images/thumb-mel/sphere.mp4" type="video/mp4"></video></div>
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-27.webp" alt="" style="left:calc(var(--u) * 202.62);top:calc(var(--u) * 465.91);width:calc(var(--u) * 20.5);height:calc(var(--u) * 20.5);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0.02) calc(var(--u) * 0.02) calc(var(--u) * 0))">
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-30.webp" alt="" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 0.01);width:calc(var(--u) * 240);height:calc(var(--u) * 56.5);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) round calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 0) calc(var(--u) * 0))">
+              </div></div>
+                    <div class="mgx__dim"></div>
+                    <div class="mgx__mode"><img src="../../assets/images/mel-ai/switch-after.webp" width="396" height="857" alt="The Interactive mode screen with Date and Role-play tabs and date scenarios"></div>
+                  </div>
+                  <span class="mgx__box mgx__box--a"></span><span class="mgx__box mgx__box--b"></span>
+                  <button class="mgx__hit mgx__hit--entry" type="button" aria-label="Open Interactive mode"></button>
+                  <button class="mgx__hit mgx__hit--back" type="button" aria-label="Back to the call"></button>
+                  <span class="mgx__tap" aria-hidden="true"></span>
+                  <span class="mgx__call mgx__call--a">Clear title and a way back</span>
+                  <span class="mgx__call mgx__call--b">Choices for what to play</span>
+                </div>
+                <p class="mgw__cap">Entering opens a dedicated screen. Back returns to the call.</p>
+              </div>
+            </div>
+          </div>
       </div>
     </div>
   </section>
@@ -990,24 +1111,24 @@
     <div class="mg-container mg-stack mg-stack--60">
       <div class="mg-head">
         <span class="mg-label">RESULT</span>
-        <h2 class="mg-title">More users entered Interactive Mode and spent more time using it</h2>
+        <h2 class="mg-title">More users found and entered Interactive Mode</h2>
       </div>
       <div class="mg-row mg-row--g32">
         <article class="mg-result mg-result--fade">
           <div class="mg-result__top">
             <p class="mg-result__label">Increase in entry rate</p>
             <p class="mg-result__num">5<span class="mg-result__x">x</span></p>
-            <p class="mg-result__change"><span>13.38%</span><span>→</span><span>68.15%</span></p>
+            <p class="mg-result__change"><span>13.3%</span><span>→</span><span>68.15%</span></p>
           </div>
-          <p class="mg-body">Far more users tried the mode right after joining a call.</p>
+          <p class="mg-body">Above the 50% goal.</p>
         </article>
         <article class="mg-result mg-result--fade">
           <div class="mg-result__top">
-            <p class="mg-result__label">Conversation time longer</p>
+            <p class="mg-result__label">Longer conversation time</p>
             <p class="mg-result__num">5.5<span class="mg-result__x mg-result__x--400">x</span></p>
             <p class="mg-result__change"><span>5.4 min</span><span>→</span><span>29.5 min</span></p>
           </div>
-          <p class="mg-body">Scenarios and suggested replies cut the pauses, stretching chats to nearly 30 minutes.</p>
+          <p class="mg-body">Measured after launch, alongside other changes in the same release.</p>
         </article>
       </div>
     </div>
@@ -1022,7 +1143,7 @@
             <span class="mg-label">LESSONS LEARNED</span>
             <h2 class="mg-title">Using data to uncover user needs behind unexpected responses</h2>
           </div>
-          <p class="mg-body"><strong>Let observed behavior lead.</strong> We assumed users wanted calls that feel real, but our longest conversations were imaginative role-play. In a market with no established mental models, I now start from what users actually do.<br><br><strong>Validate, don't just ship.</strong> Time constraints ruled out formal A/B testing here. Next time, I would test each change systematically before scaling it.</p>
+          <p class="mg-body"><strong>Test a principle against behavior.</strong> Keeping the call immersive was the right constraint, but it explained why calls felt real, not why users stayed. The longest conversations were imaginative role-play, and most users never found it. Now I check what keeps users around before I treat a principle as untouchable.<br><br><strong>Validate, don't just ship.</strong> Time constraints ruled out formal A/B testing here. Next time, I would test each change systematically before scaling it.</p>
         </div>
         <div class="mg-panel">
           <div class="mg-live"><img src="../../assets/images/mel-ai/lessons.webp" width="610" height="404" alt="Iterations for an intuitive Interactive Mode UI" loading="lazy">
@@ -1125,7 +1246,7 @@
 <script>
 /* TEST ONLY: build left TOC from section labels */
 (function () {
-  var map = {'TRY IT':'Try it',OVERVIEW:'Overview',CONTEXT:'Context',PROBLEM:'Problem','WHY IT MATTERS':'Why It Matters','TRADE-OFF':'Trade-off',GOAL:'Goal',EXPLORATION:'Exploration',HYPOTHESIS:'Hypothesis',SOLUTION:'Solution','DESIGN STRATEGY':'Solution',RESULT:'Result','LESSONS LEARNED':'Lessons Learned'};
+  var map = {'TRY IT':'Try it',OVERVIEW:'Overview',CONTEXT:'Context',PROBLEM:'Problem','WHY IT MATTERS':'Why It Matters','TRADE-OFF':'Trade-off',GOAL:'Goal',EXPLORATION:'Exploration',HYPOTHESIS:'Hypothesis',SOLUTION:'Solution','DESIGN STRATEGY':'Solution',RESULT:'Result','LESSONS LEARNED':'Lessons Learned',ITERATION:'Iteration'};
   var nav = document.createElement('nav'); nav.className = 'lt-toc'; nav.setAttribute('aria-label','On this page');
   var items = [];
   document.querySelectorAll('section .mg-label').forEach(function (l) {
@@ -1176,6 +1297,23 @@
 </script>
 <script src="../cs-nav.js"></script>
 <script>document.querySelectorAll('.o3__vid--slow').forEach(function(v){var s=function(){v.playbackRate=.6};s();v.addEventListener('loadedmetadata',s);v.addEventListener('play',s)})</script>
-<script>document.querySelectorAll('.mgb__ph video').forEach(function(v){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}})</script>
+<script>(function(){var r=document.getElementById('mgx');if(!r)return;var tap=r.querySelector('.mgx__tap'),eB=r.querySelector('.mgx__hit--entry'),bB=r.querySelector('.mgx__hit--back');var T=[],auto=true,vis=false,reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var E={x:(203.9+8.96)*220/240,y:(467.2+8.96)*220/240},B={x:22,y:38};
+function at(t,f){T.push(setTimeout(f,t))}function clr(){T.forEach(clearTimeout);T=[]}
+function ring(p){tap.style.setProperty('--tx',p.x+'px');tap.style.setProperty('--ty',p.y+'px')}
+function off(){tap.className='mgx__tap'}
+function ann(on){r.classList.remove('a1','a2');if(on){at(750,function(){r.classList.add('a1')});at(1850,function(){r.classList.add('a2')})}}
+function go(on){r.classList.toggle('is-mode',on);ann(on)}
+function touch(p,done,t0){at(t0,function(){tap.className='mgx__tap is-jump';ring({x:p.x+42,y:p.y+96});void tap.offsetWidth});
+at(t0+40,function(){tap.className='mgx__tap is-on';ring(p)});at(t0+1250,function(){tap.classList.add('is-press')});
+at(t0+1560,function(){tap.className='mgx__tap is-out';done()});at(t0+2100,off)}
+function cycle(){if(!auto||!vis)return;clr();go(false);off();
+touch(E,function(){go(true)},700);at(8400,function(){touch(B,function(){go(false)},0)});at(12000,cycle)}
+function manual(on){auto=false;clr();off();go(on)}
+[[eB,E],[bB,B]].forEach(function(x){x[0].addEventListener('mouseenter',function(){if(auto)return;tap.className='mgx__tap is-jump';ring(x[1]);void tap.offsetWidth;tap.className='mgx__tap is-on'});x[0].addEventListener('mouseleave',function(){if(auto)return;off()});x[0].addEventListener('mousedown',function(){if(!auto)tap.classList.add('is-press')});x[0].addEventListener('mouseup',function(){tap.classList.remove('is-press')})});
+eB.addEventListener('click',function(){manual(true)});bB.addEventListener('click',function(){manual(false)});
+if('IntersectionObserver' in window&&!reduce){new IntersectionObserver(function(en){vis=en[0].isIntersecting;if(vis&&auto)cycle();else if(!vis&&auto){clr();go(false);off()}},{threshold:.5}).observe(r)}
+})();</script>
+<script>document.querySelectorAll('.mgb__ph video,.mgw video').forEach(function(v){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}})</script>
 </body>
 </html>
