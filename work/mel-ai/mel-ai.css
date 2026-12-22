@@ -341,7 +341,7 @@
   gap: 20px;
   padding: 36px;
   border-radius: 24px;
-  background: linear-gradient(180deg, var(--mg-panel-top) 0%, var(--mg-white) 100%);
+  background: var(--mg-panel-top);
 }
 
 .mg-explore__content {
@@ -501,7 +501,7 @@
   gap: 32px;
   padding: 32px 24px;
   border-radius: 24px;
-  background: linear-gradient(180deg, var(--mg-panel-top) 0%, var(--mg-white) 100%);
+  background: var(--mg-panel-top);
 }
 
 .mg-option--selected {
@@ -590,7 +590,7 @@
 }
 
 .mg-result--fade {
-  background: linear-gradient(180deg, var(--mg-panel-top) 0%, var(--mg-white) 100%);
+  background: var(--mg-panel-top);
 }
 
 .mg-result__top {

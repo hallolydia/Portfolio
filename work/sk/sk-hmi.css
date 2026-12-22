@@ -19,8 +19,8 @@
   --sk-tag-ink:       #000000;
   --sk-chip-dark:     #4f555f;
 
-  --sk-panel:         #f3f6f9;
-  --sk-panel-top:     #f3f6f9;
+  --sk-panel:         #f5f6f8;
+  --sk-panel-top:     #f5f6f8;
   --sk-fade:          rgba(244, 247, 250, 1);
   --sk-fade-0:        rgba(244, 247, 250, 0);
   --sk-muted:         #686f71;
@@ -162,8 +162,7 @@
   --g0: -8.7%;
   --g1: 138.1%;
   background:
-    linear-gradient(180deg, var(--sk-panel-top) var(--g0), var(--sk-white) var(--g1)),
-    var(--sk-panel);
+    var(--sk-panel-top);
 }
 
 .sk-panel--a { --g0: -6%;    --g1: 139.4%; }
@@ -788,12 +787,9 @@
   overflow: hidden;
 }
 
-/* After card: white glow behind the header, continuing into the image band */
+/* After card: flat gray like the other cards (the white glow overlay was removed) */
 .sk-ba__card--glow {
-  background:
-    url("../../assets/images/skon/img-skon-fd1-after-head.webp") top center / 100% auto no-repeat,
-    linear-gradient(180deg, var(--sk-panel-top) var(--g0), var(--sk-white) var(--g1)),
-    var(--sk-panel);
+  background: var(--sk-panel-top);
 }
 
 .sk-ba__head,
@@ -876,10 +872,7 @@
   padding: 40px 50px 0;
   border-radius: 24px;
   overflow: hidden;
-  background:
-    url("../../assets/images/skon/img-skon-fd2-components-head.webp") top center / 100% auto no-repeat,
-    linear-gradient(180deg, var(--sk-panel-top) var(--g0), var(--sk-white) var(--g1)),
-    var(--sk-panel);
+  background: var(--sk-panel-top);
 }
 
 .sk-components__head {

@@ -34,7 +34,7 @@
   --mc-quote-by:      #7e889c;
   --mc-accent-text:   #7443df;
   --mc-chip-dark:     #616773;
-  --mc-panel-top:     #f3f6f9;
+  --mc-panel-top:     #f5f6f8;
   --mc-card-shadow:   rgba(129, 133, 143, 0.2);
   --mc-heading:       #111111;
   --mc-chip-ink:      #4f555f;
@@ -1278,7 +1278,7 @@
   flex-direction: column;
   padding: 56px;
   border-radius: 24px;
-  background: linear-gradient(180deg, var(--mc-panel-top) -8.7%, var(--mc-white) 188.6%);
+  background: var(--mc-panel-top);
 }
 
 .mc-stat__label {

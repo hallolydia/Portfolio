@@ -12,7 +12,7 @@
   --sp-accent:      #0db78d;
   --sp-accent-bg:   #ceffec;
   --sp-num:         #2ed0a8;
-  --sp-panel-top:   #f3f6f9;
+  --sp-panel-top:   #f5f6f8;
   --sp-meta-key:    #4d5159;
   --sp-meta-value:  #787e88;
   --sp-stat-title:  #616773;
@@ -371,7 +371,7 @@
   min-width: 0;
   padding: 40px;
   border-radius: 24px;
-  background: linear-gradient(180deg, var(--sp-panel-top) -8.7%, var(--sp-white) 188.6%);
+  background: var(--sp-panel-top);
   display: flex;
   flex-direction: column;
   gap: 28px;

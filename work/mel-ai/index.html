@@ -83,7 +83,7 @@
   .mg-hypo__title { font-size: 20px; font-weight: 600; }
   .mg-hypo__body { font-size: 15.5px; line-height: 24px; }
   /* Body text color: cool slate gray (Skye); TOC one step lighter */
-  .mg-page { --mg-body: #6b7280; --lt-toc: #9ca3af; }
+  .mg-page { --mg-body: #6b7280; --lt-toc: #9ca3af; --mg-card-line: transparent; --mg-panel-top: #F5F6F8; }
   /* Hero summary 18px → 15.5px */
   .mg-hero__summary { font-size: 15.5px; line-height: 1.5; }
   /* Hero text spacing (Marin-like): tighter title leading, tags → title 12px, title → summary 16px */
@@ -372,7 +372,7 @@
 .mg-options .mg-option__title img{width:20px;height:20px}
 .mg-options .mg-option__desc{font-size:13px;line-height:1.5;letter-spacing:0}
 .mgd{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.mgd__c{border-radius:18px;background:linear-gradient(180deg,#F3F6F9 4%,#FCFCFD 100%);box-shadow:inset 0 0 0 1px var(--mg-card-line);padding:24px 28px 28px}
+.mgd__c{border-radius:18px;background:var(--mg-panel-top);box-shadow:inset 0 0 0 1px var(--mg-card-line);padding:24px 28px 28px}
 .mgd__n{display:block;margin-bottom:28px;font-family:'DM Mono',monospace;font-size:13px;line-height:1;font-weight:500;letter-spacing:.04em;color:var(--mg-accent-ink)}
 .mgd__t{margin:0;font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-.01em;color:var(--mg-card-title)}
 .mgd__d{margin:8px 0 0;font-size:14px;line-height:1.55;color:var(--mg-card-body)}
@@ -382,7 +382,7 @@
 .mgb{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:stretch}
 .mgb__cards{display:flex;flex-direction:column;gap:20px}
 .mgb__cards .mgd__c{flex:1}
-.mgb__panel{display:flex;justify-content:center;align-items:flex-start;gap:12px;padding:32px 12px 0;position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(180deg,#F3F6F9 4%,#FCFCFD 100%)}
+.mgb__panel{display:flex;justify-content:center;align-items:flex-start;gap:12px;padding:32px 12px 0;position:relative;overflow:hidden;border-radius:18px;background:var(--mg-panel-top)}
 .mgb__panel::after{content:"";position:absolute;inset:0;border-radius:18px;box-shadow:inset 0 0 0 1px var(--mg-card-line);pointer-events:none}
 .mgb__ph{width:calc(50% - 6px);filter:drop-shadow(0 10px 20px rgba(20,24,40,.16)) drop-shadow(0 2px 5px rgba(20,24,40,.08))}
 .mgb__ph video{display:block;width:100%;height:auto;aspect-ratio:450/844;border-radius:14px 14px 0 0;background:#fff}
@@ -463,7 +463,7 @@
 .mgt__spec dd{margin:0}
 .mgi__sw{margin-top:56px}
 .mgw--even{grid-template-columns:1fr 1fr}
-.mgw__card{position:relative;display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 24px 28px;border-radius:24px;background:linear-gradient(180deg,#F3F6F9 4%,#FCFCFD 100%)}
+.mgw__card{position:relative;display:flex;flex-direction:column;align-items:center;gap:28px;padding:28px 24px 28px;border-radius:24px;background:var(--mg-panel-top)}
 .mgw__card::after{content:"";position:absolute;inset:0;border-radius:24px;box-shadow:inset 0 0 0 1px var(--mg-card-line);pointer-events:none}
 .mgw__chip{padding:8px 18px;border-radius:999px;background:var(--mg-accent);color:var(--mg-white);font-size:14px;font-weight:700;line-height:1}
 .mgw__chip--before{background:var(--mg-card-body)}
@@ -490,7 +490,7 @@
 .mgd--2{grid-template-columns:repeat(2,1fr)}
 @media (max-width:1024px){.mgd{grid-template-columns:1fr;gap:40px}.mgd__c{padding:22px 22px 24px}.mgd__n{margin-bottom:20px}}
 .mgtt{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.mgtt__c{border-radius:18px;background:linear-gradient(180deg,#F3F6F9 4%,#FCFCFD 100%);box-shadow:inset 0 0 0 1px var(--mg-card-line);padding:22px 28px 26px}
+.mgtt__c{border-radius:18px;background:var(--mg-panel-top);box-shadow:inset 0 0 0 1px var(--mg-card-line);padding:22px 28px 26px}
 .mgtt__i{height:168px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
 .mgtt__i img{display:block;height:100%;width:auto;max-width:100%;object-fit:contain}
 .mgtt__t{margin:0;font-size:16px;line-height:1.3;font-weight:600;letter-spacing:-.01em;color:var(--mg-card-title)}
@@ -764,8 +764,8 @@
           <h3 class="mgr__t"><span class="mgr__n">01.</span> Low discoverability</h3>
           <p class="mgr__d">The AI's hint blended into the conversation.</p>
           <div class="mgp" aria-hidden="true"><div class="mgp__in">
-            <img class="mgp__bg" src="../../assets/images/mel-ai/flow/r1b.webp?v=2" alt="" loading="lazy" style="left:calc(var(--u)*5.3);top:calc(var(--u)*14.4);width:calc(var(--u)*577.5)">
-            <img src="../../assets/images/mel-ai/flow/r1b.webp?v=2" alt="" loading="lazy" style="left:calc(var(--u)*5.3);top:calc(var(--u)*14.4);width:calc(var(--u)*577.5);clip-path:inset(67.84% 2.91% 10.37% 5.09% round calc(var(--u)*18.9))">
+            <img class="mgp__bg" src="../../assets/images/mel-ai/flow/r1b.webp?v=3" alt="" loading="lazy" style="left:calc(var(--u)*5.3);top:calc(var(--u)*14.4);width:calc(var(--u)*577.5)">
+            <img src="../../assets/images/mel-ai/flow/r1b.webp?v=3" alt="" loading="lazy" style="left:calc(var(--u)*5.3);top:calc(var(--u)*14.4);width:calc(var(--u)*577.5);clip-path:inset(67.84% 2.91% 10.37% 5.09% round calc(var(--u)*18.9))">
             <i class="mgp__ol" style="left:calc(var(--u)*36);top:calc(var(--u)*421);width:calc(var(--u)*528.7);height:calc(var(--u)*127.6);border-radius:calc(var(--u)*18)"></i>
             <i class="mgp__stem" style="left:calc(var(--u)*99.7);top:calc(var(--u)*548.6);height:calc(var(--u)*23.4)"></i><i class="mgp__dot" style="left:calc(var(--u)*101);top:calc(var(--u)*548.6)"></i><span class="mgp__st mgp__st--w" style="left:calc(var(--u)*299.3);top:calc(var(--u)*464.9);font-size:calc(var(--u)*17.1)">If the chat gets boring, we can jump into role-playing!</span><span class="mgp__st mgp__st--p" style="left:calc(var(--u)*299.3);top:calc(var(--u)*500);font-size:calc(var(--u)*17.6)">just try saying “Let’s role-playing”</span><span class="mgp__lb" style="left:calc(var(--u)*40);top:calc(var(--u)*580)">Hint shown as a plain subtitle</span>
           </div></div>
