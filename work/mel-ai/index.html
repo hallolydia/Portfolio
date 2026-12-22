@@ -234,6 +234,8 @@
 .mgf__lab{position:absolute;top:51px;display:flex;align-items:flex-start;gap:6px;font:700 24px/28px Manrope,sans-serif;color:#33353d;white-space:nowrap}
 .mgf__lab i{font-style:normal;color:#E5726E;flex:none}
 .mgf__lab span{display:block}
+.mgf__tm{position:absolute;transform:translate(-50%,-50%);font:600 12.7px/1 Inter,Manrope,sans-serif;color:#fff;white-space:nowrap}
+.mgf__ch{position:absolute;transform:translate(-50%,-50%);font:500 9.7px/1 Inter,Manrope,sans-serif;color:#85858b;white-space:nowrap}
 .mgf__sub{position:absolute;transform:translateX(-50%);font:500 19px/26px Inter,Manrope,sans-serif;white-space:nowrap;letter-spacing:0}
 .mgf__sub--w{color:#fff}
 .mgf__sub--p{color:#F6C9CE;font-weight:400}
@@ -279,6 +281,9 @@
 .mgp__stem{position:absolute;width:calc(var(--u)*2.5);background:var(--mg-accent);border-radius:2px}
 .mgp__ol{position:absolute;border:calc(var(--u)*2.5) solid var(--mg-accent);box-sizing:border-box;box-shadow:0 0 calc(var(--u)*36) rgba(245,120,116,.18)}
 .mgp__dot{position:absolute;width:calc(var(--u)*12);height:calc(var(--u)*12);border-radius:50%;background:var(--mg-accent);transform:translate(-50%,-50%);box-shadow:0 0 0 calc(var(--u)*6) rgba(245,120,116,.25)}
+.mgp__st{position:absolute;transform:translate(-50%,-50%);font-family:Inter,Manrope,sans-serif;font-weight:500;line-height:1.2;white-space:nowrap;z-index:2}
+.mgp__st--w{color:#fff}
+.mgp__st--p{color:#F6C9CE;font-weight:400}
 .mgp__lb{position:absolute;color:#fff;font-size:max(12px,calc(var(--u)*27));font-weight:500;line-height:1.25;letter-spacing:-.01em;white-space:nowrap}
 .mgp__tag{position:absolute;color:#9a9da3;font-size:max(11px,calc(var(--u)*25));font-weight:400;line-height:1.2;white-space:nowrap}
 .mgp__tag--on{color:#e9eaec;font-weight:600}
@@ -725,12 +730,14 @@
         <p class="mg-body">Behavioral data from 1,000+ users showed the drop-off. User testing showed three reasons why.</p>
       </div>
       <div class="mgf-scroll"><div class="mgf" id="mgFlow" role="img" aria-label="Four steps: the AI shows how to start, the user starts Interactive Mode by talking, the app switches modes, and Interactive Mode is on">
-        <img class="mgf__base" src="../../assets/images/mel-ai/flow/base.webp?v=11" width="2000" height="769" alt="" loading="lazy">
+        <img class="mgf__base" src="../../assets/images/mel-ai/flow/base.webp?v=12" width="2000" height="769" alt="" loading="lazy">
         <div class="mgf__s" aria-hidden="true">
           <div class="mgf__lab" style="left:152px"><i>01</i><span>AI shows you how to start<br>the conversation</span></div>
           <div class="mgf__lab" style="left:687px"><i>02</i><span>Users start the mode<br>by talking</span></div>
           <div class="mgf__lab" style="left:1168px"><i>03</i><span>Switching to<br>Interactive Mode</span></div>
           <div class="mgf__lab" style="left:1625px"><i>04</i><span>Interactive Mode on</span></div>
+          <span class="mgf__tm" style="left:206px;top:165px">9:41</span><span class="mgf__tm" style="left:713px;top:165px">9:41</span><span class="mgf__tm" style="left:1172px;top:165px">9:41</span><span class="mgf__tm" style="left:1645px;top:165px">9:41</span>
+          <span class="mgf__ch" style="left:318px;top:189px">Alec, 22</span><span class="mgf__ch" style="left:830px;top:199.5px">Listening...</span>
           <span class="mgf__sub mgf__sub--w" style="left:311px;top:619px;font-size:16.4px">If the chat gets boring, we can jump into role-playing!</span>
           <span class="mgf__sub mgf__sub--p" style="left:307px;top:650px;font-size:16.4px">just try saying “Let’s role-playing”</span>
           <span class="mgf__sub mgf__sub--w" style="left:823px;top:619px;font-size:18.6px">I want to do some role-playing now.</span>
@@ -757,20 +764,20 @@
           <h3 class="mgr__t"><span class="mgr__n">01.</span> Low discoverability</h3>
           <p class="mgr__d">The AI's hint blended into the conversation.</p>
           <div class="mgp" aria-hidden="true"><div class="mgp__in">
-            <img class="mgp__bg" src="../../assets/images/mel-ai/flow/r1b.webp" alt="" loading="lazy" style="left:calc(var(--u)*5.3);top:calc(var(--u)*14.4);width:calc(var(--u)*577.5)">
-            <img src="../../assets/images/mel-ai/flow/r1b.webp" alt="" loading="lazy" style="left:calc(var(--u)*5.3);top:calc(var(--u)*14.4);width:calc(var(--u)*577.5);clip-path:inset(67.84% 2.91% 10.37% 5.09% round calc(var(--u)*18.9))">
+            <img class="mgp__bg" src="../../assets/images/mel-ai/flow/r1b.webp?v=2" alt="" loading="lazy" style="left:calc(var(--u)*5.3);top:calc(var(--u)*14.4);width:calc(var(--u)*577.5)">
+            <img src="../../assets/images/mel-ai/flow/r1b.webp?v=2" alt="" loading="lazy" style="left:calc(var(--u)*5.3);top:calc(var(--u)*14.4);width:calc(var(--u)*577.5);clip-path:inset(67.84% 2.91% 10.37% 5.09% round calc(var(--u)*18.9))">
             <i class="mgp__ol" style="left:calc(var(--u)*36);top:calc(var(--u)*421);width:calc(var(--u)*528.7);height:calc(var(--u)*127.6);border-radius:calc(var(--u)*18)"></i>
-            <i class="mgp__stem" style="left:calc(var(--u)*99.7);top:calc(var(--u)*548.6);height:calc(var(--u)*23.4)"></i><i class="mgp__dot" style="left:calc(var(--u)*101);top:calc(var(--u)*548.6)"></i><span class="mgp__lb" style="left:calc(var(--u)*40);top:calc(var(--u)*580)">Hint shown as a plain subtitle</span>
+            <i class="mgp__stem" style="left:calc(var(--u)*99.7);top:calc(var(--u)*548.6);height:calc(var(--u)*23.4)"></i><i class="mgp__dot" style="left:calc(var(--u)*101);top:calc(var(--u)*548.6)"></i><span class="mgp__st mgp__st--w" style="left:calc(var(--u)*299.3);top:calc(var(--u)*464.9);font-size:calc(var(--u)*17.1)">If the chat gets boring, we can jump into role-playing!</span><span class="mgp__st mgp__st--p" style="left:calc(var(--u)*299.3);top:calc(var(--u)*500);font-size:calc(var(--u)*17.6)">just try saying “Let’s role-playing”</span><span class="mgp__lb" style="left:calc(var(--u)*40);top:calc(var(--u)*580)">Hint shown as a plain subtitle</span>
           </div></div>
         </div>
         <div class="mgr__i">
           <h3 class="mgr__t"><span class="mgr__n">02.</span> Unfamiliar pattern</h3>
           <p class="mgr__d">Users didn't expect a spoken phrase to start a mode.</p>
           <div class="mgp" aria-hidden="true"><div class="mgp__in">
-            <img class="mgp__bg" src="../../assets/images/mel-ai/flow/q2.webp" alt="" loading="lazy" style="left:calc(var(--u)*110);top:calc(var(--u)*-77);width:calc(var(--u)*380)">
-            <img src="../../assets/images/mel-ai/flow/q2.webp" alt="" loading="lazy" style="left:calc(var(--u)*110);top:calc(var(--u)*-77);width:calc(var(--u)*380);clip-path:inset(81.17% 21.75% 13.00% 22.02% round calc(var(--u)*6));transform:scale(1.3);transform-origin:50.14% 84.1%">
+            <img class="mgp__bg" src="../../assets/images/mel-ai/flow/q2.webp?v=2" alt="" loading="lazy" style="left:calc(var(--u)*110);top:calc(var(--u)*-77);width:calc(var(--u)*380)">
+            <img src="../../assets/images/mel-ai/flow/q2.webp?v=2" alt="" loading="lazy" style="left:calc(var(--u)*110);top:calc(var(--u)*-77);width:calc(var(--u)*380);clip-path:inset(81.17% 21.75% 13.00% 22.02% round calc(var(--u)*6));transform:scale(1.3);transform-origin:50.14% 84.1%">
             <i class="mgp__ol" style="left:calc(var(--u)*162.1);top:calc(var(--u)*430.6);width:calc(var(--u)*276.8);height:calc(var(--u)*46.9);border-radius:calc(var(--u)*14)"></i>
-            <i class="mgp__stem" style="left:calc(var(--u)*299.3);top:calc(var(--u)*477.5);height:calc(var(--u)*94.5)"></i><i class="mgp__dot" style="left:calc(var(--u)*300.5);top:calc(var(--u)*477.5)"></i><span class="mgp__lb" style="left:calc(var(--u)*40);top:calc(var(--u)*580)">Users hesitated to start by voice</span>
+            <i class="mgp__stem" style="left:calc(var(--u)*299.3);top:calc(var(--u)*477.5);height:calc(var(--u)*94.5)"></i><i class="mgp__dot" style="left:calc(var(--u)*300.5);top:calc(var(--u)*477.5)"></i><span class="mgp__st mgp__st--w" style="left:calc(var(--u)*299.5);top:calc(var(--u)*454.4);font-size:calc(var(--u)*15.8)">Umm... What I want to say is...</span><span class="mgp__lb" style="left:calc(var(--u)*40);top:calc(var(--u)*580)">Users hesitated to start by voice</span>
           </div></div>
         </div>
         <div class="mgr__i">
