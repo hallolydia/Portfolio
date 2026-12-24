@@ -373,7 +373,11 @@
 .mg-options .mg-option__title{font-size:15px;line-height:20px}
 .mg-options .mg-option__title img{width:20px;height:20px}
 .mg-options .mg-option__desc{font-size:13px;line-height:1.5;letter-spacing:0}
-.mgd{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.mgd{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;position:relative}
+.mgd__op{position:absolute;top:50%;width:28px;height:28px;margin-top:-14px;display:flex;align-items:center;justify-content:center;color:#9aa1ab;z-index:1}
+.mgd__op svg{width:16px;height:16px}
+.mgd__op--1{left:calc((100% - 56px)/3)}
+.mgd__op--2{left:calc((100% - 56px)/3*2 + 28px)}
 .mgd__c{border-radius:18px;background:var(--mg-panel-top);box-shadow:inset 0 0 0 1px var(--mg-card-line);padding:24px 28px 28px}
 .mgd__n{display:block;margin-bottom:28px;font-family:'DM Mono',monospace;font-size:13px;line-height:1;font-weight:500;letter-spacing:.04em;color:var(--mg-accent-ink)}
 .mgd__t{margin:0;font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-.01em;color:var(--mg-card-title)}
@@ -490,7 +494,7 @@
 .mgl__call--user{top:calc(var(--u)*476 - 15px)}
 @media (max-width:1024px){.mgw{grid-template-columns:1fr}.mgw__row{flex-wrap:wrap;gap:40px}}
 .mgd--2{grid-template-columns:repeat(2,1fr)}
-@media (max-width:1024px){.mgd{grid-template-columns:1fr;gap:40px}.mgd__c{padding:22px 22px 24px}.mgd__n{margin-bottom:20px}}
+@media (max-width:1024px){.mgd__op{display:none}.mgd{grid-template-columns:1fr;gap:40px}.mgd__c{padding:22px 22px 24px}.mgd__n{margin-bottom:20px}}
 .mgtt{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .mgtt__c{border-radius:18px;background:var(--mg-panel-top);box-shadow:inset 0 0 0 1px var(--mg-card-line);padding:22px 28px 26px}
 .mgtt__i{height:168px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
@@ -517,6 +521,19 @@
 .mgt__spec dt{font-size:12px;letter-spacing:.04em}
 .mg-result__label{font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-.01em;color:var(--mg-card-title)}
 .mg-result .mg-body{font-size:14px;line-height:1.55;color:var(--mg-card-body)}
+
+/* ── Root cause card, strategy connectors, result emphasis ── */
+.mgrc{margin-top:64px;padding:36px 40px;border-radius:18px;background:var(--mg-panel-top);display:flex;flex-direction:column;gap:14px}
+.mgrc__n{font-family:'DM Mono',monospace;font-size:13px;font-weight:500;line-height:1;letter-spacing:.04em;color:var(--mg-accent-ink)}
+.mgrc__t{margin:0;max-width:940px;font-size:24px;line-height:1.35;font-weight:600;letter-spacing:-.01em;color:var(--mg-card-title)}
+.mgrc__t b{font-weight:600;color:var(--mg-accent-ink)}
+.mgrc__d{margin:-2px 0 0;font-size:16px;line-height:1.5;font-weight:400;color:var(--mg-card-title)}
+@media (max-width:768px){.mgrc{padding:28px 24px 32px}.mgrc__t{font-size:20px}}
+.mg-row--g32 .mg-result{justify-content:space-between;gap:20px}
+.mg-row--g32 .mg-result--hero{flex:1.45 1 0}
+.mg-row--g32 .mg-result--sub{flex:1 1 0}
+.mg-result--sub .mg-result__label{font-size:16px;font-weight:500}
+.mg-result--sub .mg-result__num{font-size:40px;height:72px;line-height:64px;margin-top:-8px}
 
 @media (max-width:768px){.mgtt{grid-template-columns:1fr;gap:40px}.mgtt__c{padding:20px 20px 22px}.mgtt__i{height:160px}}
 </style>
@@ -671,21 +688,7 @@
           <p class="mg-body">I designed <strong>an entry button and a contextual nudge</strong> inside the call, raising entry from <strong>13% to 68%</strong>.</p>
         </div>
       </div>
-      <div class="mg-row">
-        <figure class="mg-figure">
-          <div class="mg-panel">
-            <img src="../../assets/images/mel-ai/bg-burnout.svg?v=18" width="626" height="300" alt="Pie chart: 79% of users often feel burnt out from dating" loading="lazy">
           </div>
-          <figcaption class="mg-source">Dating Advice.com, 2024</figcaption>
-        </figure>
-        <figure class="mg-figure">
-          <div class="mg-panel">
-            <img src="../../assets/images/mel-ai/bg-market.svg?v=13" width="626" height="300" alt="AI character chat market grew from $1.6B in 2020 to $5.7B in 2024; 67% use it to create their ideal partner" loading="lazy">
-          </div>
-          <figcaption class="mg-source">Tidio, 2024</figcaption>
-        </figure>
-      </div>
-    </div>
   </section>
 
     <!-- What is Mel? (Figma 6730:87242) -->
@@ -816,6 +819,11 @@
           </div></div>
         </div>
       </div>
+      <div class="mgrc">
+        <span class="mgrc__n">ROOT CAUSE</span>
+        <p class="mgrc__t">The minimal UI that kept calls real<br class="lt-br"> <b>also hid the way into Interactive Mode.</b></p>
+        <p class="mgrc__d">Users had to rely on a spoken hint from the AI to discover and enter the mode.</p>
+      </div>
     </div>
   </section>
 
@@ -825,9 +833,9 @@
       <div class="mg-text">
         <div class="mg-head">
           <span class="mg-label mg-label--chip">WHY IT MATTERS</span>
-          <h2 class="mg-title">Interactive Mode was Mel's path to subscriptions,<br class="lt-br"> yet most users never tried it.</h2>
+          <h2 class="mg-title">Interactive Mode kept users in longer conversations,<br class="lt-br"> yet most never tried it.</h2>
         </div>
-        <p class="mg-body">Mel was planning a subscription based on call time, but calls averaged only 5 minutes against a 10-minute target. Among users who talked for 30+ minutes, 90.1% were role-playing with the AI. That insight led us to build Interactive Mode. Every user who entered it was one more step toward a paying subscriber.</p>
+        <p class="mg-body">Mel's subscription plan depended on call time, but calls averaged only 5 minutes against a 10-minute target. The longest calls were role-play (90.1%), so we built Interactive Mode to support it.</p>
       </div>
       <div class="mg-row">
         <div class="mg-panel mg-panel--line">
@@ -892,7 +900,7 @@
           <span class="mg-label mg-label--chip">DESIGN STRATEGY</span>
           <h2 class="mg-title">I made three design decisions to help users find and enter Interactive Mode.</h2>
         </div>
-        <p class="mg-body">Users in a casual call won't look for a new feature, and they didn't expect to start one by speaking. So the entry had to be visible, familiar and worth a tap.</p>
+        <p class="mg-body">Problems 01 and 02 became two strategies: make the entry visible, and make it familiar. Together they let the button invite a tap instead of explaining.</p>
       </div>
       <div class="mgd">
         <div class="mgd__c">
@@ -906,10 +914,11 @@
           <p class="mgd__d">Role-play is new, so the entry is a button users already know.</p>
         </div>
         <div class="mgd__c">
-          <span class="mgd__n">03</span>
+          <span class="mgd__n">DESIGN CHOICE</span>
           <h3 class="mgd__t">Curiosity-driven</h3>
-          <p class="mgd__d">The goal is the first tap, so the entry invites instead of explaining.</p>
+          <p class="mgd__d">A button that explains needs words and space, and a call can't spare either. So the entry invites a tap instead.</p>
         </div>
+        <i class="mgd__op mgd__op--1" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M6 2v8M2 6h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></i><i class="mgd__op mgd__op--2" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 6h8M7 3l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
       </div>
     </div>
   </section>
@@ -980,7 +989,7 @@
             <span class="mg-label mg-label--chip">DESIGN EXPLORATION: ENTRY POINT</span>
             <h2 class="mg-title">In usability testing, button design shaped<br class="lt-br"> how easily users found Interactive Mode.</h2>
           </div>
-          <p class="mg-body">I tidied the call UI around the three decisions and added a button that is visible, familiar, and curiosity-driven. Then I ran usability tests on three designs to see which one users noticed and tapped most.</p>
+          <p class="mg-body">I tidied the call UI around the three decisions and added a button that is visible, familiar, and curiosity-driven. Then I ran usability tests on three designs to see which one users noticed and tapped most. The most eye-catching button wasn't the best one.</p>
         </div>
         <div class="mg-options">
           <article class="mg-option">
@@ -1023,7 +1032,7 @@
       <div class="mg-stack">
         <div class="mg-text mg-text--g20">
           <h2 class="mg-title mg-title--tight">How I tuned Brand Icon</h2>
-          <p class="mg-body">Brand Icon had to feel like Mel and sit naturally in the call. Then I tested three motions with 5 users.</p>
+          <p class="mg-body">I kept Mel's rainbow and added a soft white gradient so it blends with the other call buttons, then tested three motions with 5 users.</p>
         </div>
         <div class="mgb">
           <div class="mgb__cards">
@@ -1050,7 +1059,7 @@
       <div class="mg-text mg-text--g20">
         <div class="mg-head"><span class="mg-label mg-label--chip">ITERATION</span>
         <h2 class="mg-title">The button drew curiosity, but users didn't know what it did</h2></div>
-        <p class="mg-body">I had designed the button to invite rather than explain, and it did get taps. But many users didn't know what the mode was. So I added <strong>onboarding for first-time chat room users</strong> and <strong>a tooltip for users who hadn't tried the mode</strong>. Each one appears only to the users who need it.</p>
+        <p class="mg-body">Curiosity got the tap, but not the understanding. That was the cost of not explaining. So I added <strong>onboarding for first-time chat room users</strong> and <strong>a tooltip for users who hadn't tried the mode</strong>. Each one appears only to the users who need it.</p>
       </div>
       <div class="mgw mgw--even">
           <div class="mgw__card">
@@ -1097,7 +1106,7 @@
       </div>
       <div class="mg-text mg-text--g20 mgi__sw">
         <h2 class="mg-title">Making the switch into Interactive Mode clear</h2>
-        <p class="mg-body">After a tap, the call went from a loading screen straight into the date, so nothing told users the mode had changed. Now they land on a dedicated Interactive mode screen first, with a clear title, a way back, and choices for what to play.</p>
+        <p class="mg-body">Users missed that the mode had changed: after a tap, the call went from a loading screen straight into the date. Now they land first on a dedicated Interactive mode screen, with a clear title, a way back, and choices for what to play.</p>
       </div>
       <div class="mgw mgw--ix">
           <div class="mgw__card">
@@ -1159,17 +1168,17 @@
         <h2 class="mg-title">More users found and entered Interactive Mode</h2>
       </div>
       <div class="mg-row mg-row--g32">
-        <article class="mg-result mg-result--fade">
+        <article class="mg-result mg-result--fade mg-result--hero">
           <div class="mg-result__top">
-            <p class="mg-result__label">Increase in entry rate</p>
+            <p class="mg-result__label">Entry rate</p>
             <p class="mg-result__num">5<span class="mg-result__x">x</span></p>
             <p class="mg-result__change"><span>13.3%</span><span>→</span><span>68.15%</span></p>
           </div>
-          <p class="mg-body">Above the 50% goal.</p>
+          <p class="mg-body">Goal 50%. Beat it by 18 points.</p>
         </article>
-        <article class="mg-result mg-result--fade">
+        <article class="mg-result mg-result--fade mg-result--sub">
           <div class="mg-result__top">
-            <p class="mg-result__label">Longer conversation time</p>
+            <p class="mg-result__label">Average call time</p>
             <p class="mg-result__num">5.5<span class="mg-result__x mg-result__x--400">x</span></p>
             <p class="mg-result__change"><span>5.4 min</span><span>→</span><span>29.5 min</span></p>
           </div>
