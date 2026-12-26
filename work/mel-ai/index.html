@@ -531,133 +531,10 @@
 .mg-row--g32 .mg-result{justify-content:space-between;gap:20px}
 .mg-row--g32 .mg-result--hero{flex:1.45 1 0}
 .mg-row--g32 .mg-result--sub{flex:1 1 0}
+.mg-result--sub .mg-result__label{font-size:16px;font-weight:500}
+.mg-result--sub .mg-result__num{font-size:40px;height:72px;line-height:64px;margin-top:-8px}
 
 @media (max-width:768px){.mgtt{grid-template-columns:1fr;gap:40px}.mgtt__c{padding:20px 20px 22px}.mgtt__i{height:160px}}
-
-/* ── v6 additions ── */
-.rs-cv{display:flex;gap:16px;align-items:flex-start;margin-top:18px}.rs-cv .rs-th{width:112px;border-radius:14px}.rs-cv__b{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:8px}
-.rs-b{margin:0;padding:10px 12px;border-radius:14px;background:var(--mg-white);box-shadow:inset 0 0 0 1px var(--mg-card-line);font-size:13px;line-height:1.45;color:var(--mg-card-title)}
-.rs-b--u{margin-left:18px;background:var(--mg-selected-top);box-shadow:inset 0 0 0 1px var(--mg-blue-line)}
-.rs-b__w{display:block;margin-bottom:4px;font-family:'DM Mono',monospace;font-size:11px;line-height:1;font-weight:500;letter-spacing:.04em;color:var(--mg-card-body)}
-.rs-chips{margin:2px 0 0;display:flex;gap:8px}.rs-chips span{padding:6px 12px;border-radius:999px;background:var(--mg-card-title);color:#fff;font-size:12px;line-height:1.2;font-weight:600}.rs-chips span+span{background:#e9ebf0;color:var(--mg-card-body)}
-.rs-fl{display:flex;align-items:flex-start;padding:32px 28px;border-radius:18px;background:var(--mg-panel-top);box-shadow:inset 0 0 0 1px var(--mg-card-line)}
-.rs-fl__s{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}.rs-fl__s .rs-th{width:104px;border-radius:14px;margin-bottom:6px}.rs-fl__s b{font-size:15px;line-height:1.3;font-weight:600;color:var(--mg-card-title)}.rs-fl__s small{font-size:12px;line-height:1.45;color:var(--mg-card-body);max-width:170px}
-.rs-fl__x{flex:0 0 30px;align-self:center;margin-top:-60px;text-align:center;font:500 20px/1 'DM Mono',monospace;color:var(--mg-card-body)}
-.rs-own{padding:5px 8px;border-radius:6px;font:500 11px/1 'DM Mono',monospace;letter-spacing:.04em}.rs-own--ai{background:var(--mg-accent-bg);color:var(--mg-accent-ink)}.rs-own--u{background:var(--mg-selected-top);color:var(--mg-blue)}.rs-own--r{background:#e9ebf0;color:var(--mg-card-body)}
-.rs-lim{margin:-24px 0 0;font-size:14px;line-height:1.5;color:var(--mg-card-body)}
-@media (max-width:900px){.rs-in{grid-template-columns:1fr}.rs-fl{display:grid;grid-template-columns:1fr 1fr;gap:28px 16px;padding:24px 20px}.rs-fl__x{display:none}}
-</style>
-<style id="restructure">.vf{display:none}
-.rs-fig{display:block}
-.rs-fig__n{display:block;margin-bottom:16px;font-family:'DM Mono',monospace;font-size:13px;line-height:1;font-weight:500;letter-spacing:.04em;color:var(--mg-accent-ink)}
-/* phone thumbs */
-.rs-th{position:relative;display:block;flex:0 0 auto;width:56px;aspect-ratio:9/19;border-radius:10px;overflow:hidden;background:#111;box-shadow:0 4px 12px rgba(20,24,40,.18);container-type:inline-size}
-.rs-th>img:not(.rs-ov){display:block;width:100%;height:100%;object-fit:cover;object-position:top}
-.rs-ov{position:absolute}
-.rs-ov--card{left:3%;width:94%;bottom:16%;height:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.3))}
-.rs-ov--tip{left:5%;right:5%;bottom:13%;padding:3cqw 4cqw;border-radius:3cqw;background:rgba(255,255,255,.82);color:#03060E;font:400 5.4cqw/1.3 Inter,Manrope,sans-serif}
-/* stats */
-.rs-st{display:flex;justify-content:center;gap:80px;padding:8px 0 4px}
-.rs-dn{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:240px;text-align:center}
-.rs-dn__r{position:relative;width:180px;height:180px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),#e6e8ee 0);display:flex;align-items:center;justify-content:center}
-.rs-dn__r::before{content:"";position:absolute;inset:18px;border-radius:50%;background:#fff}
-.rs-dn__r b{position:relative;font-size:38px;line-height:1;font-weight:700;letter-spacing:-.02em;color:var(--mg-text)}
-.rs-dn p{margin:0;font-size:14px;line-height:1.45;color:var(--mg-card-body)}
-/* before / after diagram */
-.rs-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.rs-col{border-radius:18px;background:var(--mg-panel-top);box-shadow:inset 0 0 0 1px var(--mg-card-line);padding:22px 22px 24px;display:flex;flex-direction:column}
-.rs-col__k{margin:0 0 8px;font-family:'DM Mono',monospace;font-size:12px;line-height:1;font-weight:500;letter-spacing:.04em;color:var(--mg-stat-sub)}
-.rs-col__k--a{color:var(--mg-accent-ink)}
-.rs-col__t{margin:0 0 16px;font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-.01em;color:var(--mg-card-title)}
-.rs-cap{margin:14px 0 0;font-size:14px;line-height:1.5;color:var(--mg-card-body);text-align:center}
-.rs-r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.rs-n2{display:flex;align-items:center;gap:14px;border-radius:12px;background:var(--mg-white);box-shadow:inset 0 0 0 1px var(--mg-card-line);padding:12px 14px;text-align:left}
-.rs-n2__t{display:flex;flex-direction:column;gap:3px}
-.rs-n2__t b{font-size:14px;line-height:1.3;font-weight:600;color:var(--mg-card-title)}
-.rs-n2__t small{font-size:12px;line-height:1.4;color:var(--mg-card-body)}
-.rs-n2--v{flex-direction:column;text-align:center;gap:10px;padding:14px 10px}
-.rs-n2--v .rs-n2__t{align-items:center}
-.rs-n2--v .rs-th{width:64px}
-.rs-n2--ai{background:var(--mg-accent-bg);box-shadow:inset 0 0 0 1px var(--mg-card-line-accent)}.rs-n2--ai b{color:var(--mg-accent-ink)}
-.rs-n2--u{background:var(--mg-selected-top);box-shadow:inset 0 0 0 1px var(--mg-blue-line)}.rs-n2--u b{color:var(--mg-blue)}
-.rs-n2--end{background:var(--mg-card-title);box-shadow:none}.rs-n2--end b{color:#fff}.rs-n2--end small{color:#c9ceda}
-.rs-a{display:flex;justify-content:center;align-items:center;height:22px;color:var(--mg-muted)}
-.rs-a svg{width:12px;height:14px}
-.rs-ha{flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:24px;color:var(--mg-muted)}
-.rs-ha svg{width:16px;height:16px}
-/* decision 02 tree */
-.rs-t{display:flex;flex-direction:column}
-.rs-t__row{display:flex;flex-direction:column;gap:8px}
-.rs-t__k{font-family:'DM Mono',monospace;font-size:12px;line-height:1;font-weight:500;letter-spacing:.04em;color:var(--mg-stat-sub)}
-.rs-t__g{display:grid;gap:12px}
-.rs-t__g--1{grid-template-columns:minmax(0,420px)}
-.rs-t__g--2{grid-template-columns:1fr 1fr}
-.rs-t .rs-a{margin:6px 0}
-/* decision 03 chain */
-.rs-ch{display:flex;align-items:stretch}
-.rs-ch__n{flex:1 1 0;border-radius:14px;background:var(--mg-panel-top);box-shadow:inset 0 0 0 1px var(--mg-card-line);padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px}
-.rs-ch__n--w{background:var(--mg-accent-bg);box-shadow:inset 0 0 0 1px var(--mg-card-line-accent)}
-.rs-ch__n--r{flex:1.5 1 0;background:var(--mg-selected-top);box-shadow:inset 0 0 0 1px var(--mg-blue-line)}
-.rs-ch__k{font-family:'DM Mono',monospace;font-size:12px;line-height:1;font-weight:500;letter-spacing:.04em;color:var(--mg-stat-sub)}
-.rs-ch__n--w .rs-ch__k{color:var(--mg-accent-ink)}.rs-ch__n--r .rs-ch__k{color:var(--mg-blue)}
-.rs-ch__n b{font-size:16px;line-height:1.35;font-weight:600;letter-spacing:-.01em;color:var(--mg-card-title)}
-.rs-ch__n small{font-size:13px;line-height:1.5;color:var(--mg-card-body)}
-.rs-ch__ph{display:flex;gap:14px;justify-content:space-between}
-.rs-ch__ph figure{margin:0;display:flex;flex-direction:column;gap:8px;align-items:center;font-size:13px;font-weight:600;color:var(--mg-card-title)}
-.rs-ch__ph .rs-th{width:72px}
-.rs-ch .rs-ha{width:28px}
-/* who decides */
-.rs-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 24px}
-.rs-4__h{padding-top:10px;border-top:2px solid var(--mg-blue);font-family:'DM Mono',monospace;font-size:12px;line-height:1;font-weight:500;letter-spacing:.04em;color:var(--mg-blue);grid-column:2 / span 3;margin-bottom:6px}
-.rs-4__h--ai{grid-column:1;border-top-color:var(--mg-accent-ink);color:var(--mg-accent-ink)}
-.rs-p{margin:0;display:flex;flex-direction:column;gap:10px}
-.rs-p .rs-th{width:100%;max-width:130px;border-radius:14px}
-.rs-p figcaption{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
-.rs-p figcaption b{font-size:14px;line-height:1.3;font-weight:600;color:var(--mg-card-title)}
-.rs-p figcaption small{font-size:12px;line-height:1.4;color:var(--mg-card-body)}
-.rs-chip{padding:4px 10px;border-radius:999px;font-family:'DM Mono',monospace;font-size:12px;line-height:16px;font-weight:500;letter-spacing:.04em}
-.rs-chip--ai{background:var(--mg-accent-bg);color:var(--mg-accent-ink)}
-.rs-chip--ui{background:var(--mg-selected-top);color:var(--mg-blue)}
-.rs-chip--rule{background:var(--mg-panel-top);box-shadow:inset 0 0 0 1px var(--mg-card-line);color:var(--mg-card-body)}
-.rs-pl{font-family:'DM Mono',monospace;font-size:12px;line-height:1;font-weight:500;letter-spacing:.04em;color:var(--mg-accent-ink)}
-/* ai behavior */
-.rs-ai{display:flex;align-items:flex-start;justify-content:center;gap:18px}
-.rs-ai>.rs-ha{margin-top:100px}
-.rs-ai .rs-p{width:170px}
-.rs-ai .rs-p .rs-th{max-width:140px}
-.rs-ai__m{align-self:flex-start;margin-top:42px;width:250px;border-radius:14px;background:var(--mg-accent-bg);box-shadow:inset 0 0 0 1px var(--mg-card-line-accent);padding:18px 20px 20px}
-.rs-ai__k{display:block;margin-bottom:10px;font-family:'DM Mono',monospace;font-size:12px;line-height:1;font-weight:500;letter-spacing:.04em;color:var(--mg-accent-ink)}
-.rs-ai__m ul{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.7;font-weight:600;color:var(--mg-card-title)}
-.rs-note{margin:24px 0 0;text-align:center;font-size:14px;line-height:1.5;color:var(--mg-card-body)}
-.rs-pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.rs-pc{border-radius:14px;background:var(--mg-panel-top);box-shadow:inset 0 0 0 1px var(--mg-card-line);padding:20px 22px 22px}
-.rs-pc--a{background:var(--mg-selected-top);box-shadow:inset 0 0 0 1px var(--mg-blue-line)}
-.rs-pc__k{display:block;margin-bottom:10px;font-family:'DM Mono',monospace;font-size:12px;line-height:1;font-weight:500;letter-spacing:.04em;color:var(--mg-stat-sub)}
-.rs-pc--a .rs-pc__k{color:var(--mg-blue)}
-.rs-pc h3{margin:0 0 6px;font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-.01em;color:var(--mg-card-title)}
-.rs-pc p{margin:0;font-size:14px;line-height:1.55;color:var(--mg-card-body)}
-.rs-bl{display:flex;align-items:flex-start;justify-content:center;gap:14px}
-.rs-bl figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--mg-card-title)}
-.rs-bl .rs-th{width:120px}
-.rs-bl>.rs-ha{margin-top:100px}
-.rs-bl figure:nth-of-type(2) .rs-th img{filter:blur(7px);transform:scale(1.08)}
-.rs-goal{display:flex;align-items:baseline;gap:16px;border-top:1px solid var(--mg-divider);padding-top:20px}
-.rs-goal__k{font-family:'DM Mono',monospace;font-size:13px;font-weight:500;letter-spacing:.04em;color:var(--mg-accent-ink)}
-.rs-goal__l{flex:1;font-size:14px;color:var(--mg-card-body)}
-.rs-goal__v{font-size:28px;font-weight:700;letter-spacing:-.02em;color:var(--mg-text)}
-.rs-goal__v i{font-style:normal;color:var(--mg-muted)}
-.rs-foot{margin:-24px 0 0;font-size:13px;line-height:1.5;color:var(--mg-stat-sub)}
-@media (max-width:1024px){
-  .rs-2,.rs-pair,.rs-t__g--2{grid-template-columns:1fr}
-  .rs-st{gap:24px;flex-wrap:wrap}
-  .rs-ch{flex-direction:column;gap:6px}.rs-ch .rs-ha{transform:rotate(90deg);margin:0 auto}
-  .rs-4{grid-template-columns:repeat(2,1fr)}.rs-4__h,.rs-4__h--ai{grid-column:1/-1}
-  .rs-ai,.rs-bl{flex-direction:column;align-items:center}.rs-ai>.rs-ha,.rs-bl>.rs-ha{margin-top:0;transform:rotate(90deg)}
-  .rs-ai__m{margin-top:0}
-}
-.rs-t .rs-n2{background:var(--mg-panel-top);box-shadow:inset 0 0 0 1px var(--mg-card-line)}.rs-t .rs-n2--ai{background:var(--mg-accent-bg);box-shadow:inset 0 0 0 1px var(--mg-card-line-accent)}.rs-t .rs-n2--u{background:var(--mg-selected-top);box-shadow:inset 0 0 0 1px var(--mg-blue-line)}
-.rs-two{display:flex;align-items:flex-start;gap:18px;margin-top:6px}.rs-two .rs-th{width:120px;max-width:none}.rs-two>.rs-ha{margin-top:100px}.rs-j{display:flex;flex-direction:column;gap:20px;padding-top:8px}.rs-j__k{font-family:'DM Mono',monospace;font-size:13px;font-weight:500;letter-spacing:.04em;color:var(--mg-accent-ink)}.rs-j__t{margin:0;font-size:22px;line-height:1.3;font-weight:600;letter-spacing:-.01em;color:var(--mg-card-title)}.hl .chg2{outline:2px dashed #ff6365;outline-offset:8px;border-radius:12px}
-.rs-in{display:grid;grid-template-columns:1fr 1fr;gap:16px}.rs-in .mgd__c{display:flex;flex-direction:column}.rs-in .mgd__n{margin-bottom:20px}.rs-in svg{display:block;width:100%;max-width:300px;margin:auto auto 0;padding-top:22px}.rs-in h4{margin:0}@media (max-width:700px){.rs-in{grid-template-columns:1fr}}.rs-duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}.rs-duo .mgd__n{margin-bottom:20px}.rs-duo__u .mgd__n,.rs-3__c--u .mgd__n{color:var(--mg-blue)}.rs-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.rs-3 .mgd__n{margin-bottom:20px}.rs-3__c--r .mgd__n{color:var(--mg-card-body)}.rs-3__ph{display:flex;gap:14px;margin-top:22px}.rs-3__ph figure{margin:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}.rs-3__ph .rs-th{width:96px;border-radius:14px}.rs-3__ph figcaption{font-size:12px;line-height:1.3;color:var(--mg-card-body)}@media (max-width:1024px){.rs-3{grid-template-columns:1fr}}@media (max-width:700px){.rs-duo{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="page-mel-ai mg-page">
@@ -697,7 +574,7 @@
         </div>
         <div class="mg-hero__copy">
           <h1 class="mg-hero__title">Increasing AI Date and Role-Play Adoption<br class="lt-br"> from 13% to 68%</h1>
-          <p class="mg-hero__summary">Mel users could go on virtual dates and role-play with their AI partner, but only 13% had tried Interactive Mode. I redesigned how users discover and start these experiences through direct controls and more natural AI suggestions.</p>
+          <p class="mg-hero__summary">Mel users could go on role-play dates with their AI partner, but only 13% had ever tried it.<br>I redesigned the way in with an entry button that lives inside the video call.</p>
         </div>
       </div>
       <div class="mg-cover">
@@ -752,10 +629,9 @@
             <p class="mg-overview__label">WHAT I DID</p>
             <ul class="pd-did">
               <li>Analyzed behavior data from 1,000+ users</li>
-              <li>Redesigned how users discover and enter Interactive Mode</li>
+              <li>Redesigned how users enter Interactive Mode</li>
               <li>Designed the entry button, its motion and a contextual nudge</li>
-              <li>Worked with ML engineers to broaden intent recognition and refine AI suggestions</li>
-              <li>Prototyped interactions with PMs and ML engineers</li>
+              <li>Prototyped with PM and ML engineers</li>
             </ul>
           </div>
         </div>
@@ -807,25 +683,11 @@
           <h2 class="mg-title">Helping users start AI dates and keep conversations going on Mel,<br class="lt-br"> from the makers of Tinder.</h2>
         </div>
         <div class="overview-copy" style="--overview-accent:var(--mg-accent)">
-          <p class="mg-body"><a class="mg-inline-link" href="https://mtch.com/" target="_blank" rel="noopener">Match Group&nbsp;&#8599;&#xFE0E;</a> <span class="mg-inline-gap">built</span> <a class="mg-inline-link" href="https://mel.us/" target="_blank" rel="noopener">Mel&nbsp;&#8599;&#xFE0E;</a>, an AI video dating app for people tired of traditional dating and already turning to AI for companionship. Only <strong>13% of users entered Interactive Mode</strong>. The way in was to ask the AI for a date out loud, and most users never found it.</p>
+          <p class="mg-body"><a class="mg-inline-link" href="https://mtch.com/" target="_blank" rel="noopener">Match Group&nbsp;&#8599;&#xFE0E;</a> <span class="mg-inline-gap">built</span> <a class="mg-inline-link" href="https://mel.us/" target="_blank" rel="noopener">Mel&nbsp;&#8599;&#xFE0E;</a>, an AI video dating app for people tired of traditional dating and already turning to AI for companionship. Only <strong>13% of users entered Interactive Mode</strong>. The only way in was to ask the AI for a date out loud, and most users never found it.</p>
           <p class="mg-body">I designed <strong>an entry button and a contextual nudge</strong> inside the call, raising entry from <strong>13% to 68%</strong>.</p>
         </div>
       </div>
-      <div class="mg-row">
-        <figure class="mg-figure">
-          <div class="mg-panel">
-            <img src="../../assets/images/mel-ai/bg-burnout.svg?v=18" width="626" height="300" alt="Pie chart: 79% of users often feel burnt out from dating" loading="lazy">
           </div>
-          <figcaption class="mg-source">Dating Advice.com, 2024</figcaption>
-        </figure>
-        <figure class="mg-figure">
-          <div class="mg-panel">
-            <img src="../../assets/images/mel-ai/bg-market.svg?v=13" width="626" height="300" alt="AI character chat market grew from $1.6B in 2020 to $5.7B in 2024; 67% use it to create their ideal partner" loading="lazy">
-          </div>
-          <figcaption class="mg-source">Tidio, 2024</figcaption>
-        </figure>
-      </div>
-    </div>
   </section>
 
     <!-- What is Mel? (Figma 6730:87242) -->
@@ -1025,19 +887,13 @@
     </div>
   </section>
 
-  <!-- Design Solution 1: Entry Point (Figma 6873:73383) -->
-  <section class="mg-solution">
-    <div class="mg-container mg-solution__inner">
-      <div class="mg-stack chg2">
-        <div class="mg-text"><div class="mg-head"><span class="mg-label mg-label--chip">DESIGN SOLUTION</span><h2 class="mg-title mg-title--tight">Add a direct entry point and make AI suggestions more natural.</h2></div><p class="mg-body">To preserve the natural flow of conversation, the original design relied entirely on voice to start Interactive Mode. But users didn't always notice the suggestions or respond the way we expected. I added a direct entry point and refined how the AI understands and responds to natural conversation.</p></div>
-        <div class="rs-duo"><div class="mgd__c rs-duo__u"><span class="mgd__n">SOLUTION 01</span><h3 class="mgd__t">Direct access</h3><p class="mgd__d">Give users a persistent entry point they can tap whenever they want.</p></div><div class="mgd__c"><span class="mgd__n">SOLUTION 02</span><h3 class="mgd__t">Contextual AI suggestions</h3><p class="mgd__d">Recognize a broader range of conversational cues and suggest relevant experiences naturally.</p></div></div>
-        <div class="rs-fig"><div class="rs-2"><div class="rs-col"><p class="rs-col__k">BEFORE</p><h3 class="rs-col__t">Entry through spoken requests</h3><div class="rs-n2 "><span class="rs-th"><img src="../../assets/images/mel-ai/flow/q1.webp" alt="Call with a spoken hint" loading="lazy"></span><span class="rs-n2__t"><b>AI gives a spoken hint</b><small>Or the user asks out loud</small></span></div><i class="rs-a" aria-hidden="true"><svg viewBox="0 0 12 14"><path d="M6 1v11M2 8l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div class="rs-n2 rs-n2--end"><span class="rs-th"><img src="../../assets/images/mel-ai/switch-on.webp" alt="Role-play date" loading="lazy"></span><span class="rs-n2__t"><b>Interactive Mode</b><small>Starts after the user says it</small></span></div><p class="rs-cap">Entry depended on voice.</p></div><div class="rs-col"><p class="rs-col__k rs-col__k--a">AFTER</p><h3 class="rs-col__t">Direct entry and contextual suggestions</h3><div class="rs-r2"><div class="rs-n2 rs-n2--ai rs-n2--v"><span class="rs-th"><img src="../../assets/images/mel-ai/entry-after-nudge.webp" alt="On-screen suggestion" loading="lazy"></span><span class="rs-n2__t"><b>AI suggests</b><small>On-screen nudge in context</small></span></div><div class="rs-n2 rs-n2--u rs-n2--v"><span class="rs-th"><img src="../../assets/images/mel-ai/entry-after-button.webp" alt="Entry button" loading="lazy"></span><span class="rs-n2__t"><b>User starts</b><small>Button, always there</small></span></div></div><i class="rs-a" aria-hidden="true"><svg viewBox="0 0 12 14"><path d="M6 1v11M2 8l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div class="rs-n2 rs-n2--end"><span class="rs-th"><img src="../../assets/images/mel-ai/switch-on.webp" alt="Role-play date" loading="lazy"></span><span class="rs-n2__t"><b>Interactive Mode</b><small>Two ways in, one destination</small></span></div><p class="rs-cap">The AI suggests, or the user taps.</p></div></div></div>
-      </div>
-      <div class="mg-stack">
+  <!-- Solution: design decisions -->
+  <section class="mg-section">
+    <div class="mg-container mg-stack">
       <div class="mg-text">
         <div class="mg-head">
-          <span class="mg-label mg-label--chip">SOLUTION 01 · ENTRY POINT</span>
-          <h2 class="mg-title">Make the entry visible and familiar without adding visual clutter.</h2>
+          <span class="mg-label mg-label--chip">DESIGN STRATEGY</span>
+          <h2 class="mg-title">I made three design decisions to help users find and enter Interactive Mode.</h2>
         </div>
         <p class="mg-body">Problems 01 and 02 became two strategies: make the entry visible, and make it familiar. Together they let the button invite a tap instead of explaining.</p>
       </div>
@@ -1059,11 +915,16 @@
         </div>
         <i class="mgd__op mgd__op--1" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M6 2v8M2 6h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></i><i class="mgd__op mgd__op--2" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 6h8M7 3l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i>
       </div>
-      </div>
+    </div>
+  </section>
+
+  <!-- Design Solution 1: Entry Point (Figma 6873:73383) -->
+  <section class="mg-solution">
+    <div class="mg-container mg-solution__inner">
       <div class="mg-stack">
         <div class="mg-text mg-text--g20">
-          <h2 class="mg-title mg-title--tight">I placed the entry alongside familiar call controls.</h2>
-          <p class="mg-body">Now every control the user touches shares one bar at the bottom, and the entry sits at its right end, where the thumb lands first. The AI's name and sound stay at the top.</p>
+          <h2 class="mg-title mg-title--tight">I moved the entry button to the bottom right.</h2>
+          <p class="mg-body">Before, Interactive Mode had no button. Users could only enter through the AI's spoken hint, which blended into the call. Now every control the user touches shares one bar at the bottom, and the entry sits at its right end, where the thumb lands first. The AI's name and sound stay at the top.</p>
         </div>
         <div class="mgw">
           <div class="mgw__card">
@@ -1165,8 +1026,8 @@
       </div>
       <div class="mg-stack">
         <div class="mg-text mg-text--g20">
-          <h2 class="mg-title mg-title--tight">Making the entry noticeable without stealing attention</h2>
-          <p class="mg-body">I tested three motions with 5 users to find one that users notice without it pulling focus from the call.</p>
+          <h2 class="mg-title mg-title--tight">How I tuned Brand Icon</h2>
+          <p class="mg-body">I kept Mel's rainbow and added a soft white gradient so it blends with the other call buttons, then tested three motions with 5 users.</p>
         </div>
         <div class="mgb">
           <div class="mgb__cards">
@@ -1180,19 +1041,10 @@
         </div>
         <div class="mg-options mg-options--motion" id="motion-cards">
           <article class="mg-option"><div class="mg-option__head"><span class="mg-option__tag">MOTION 1: PULSING SWIRL</span></div><div class="mg-option__body"><div class="mg-option__shot"><div class="mg-live"><img src="../../assets/images/mel-ai/option-selected-base.webp?v=1" width="250" height="130" alt="Orb button with a constantly swirling gradient" loading="lazy"><div class="mg-live__stage" style="--u: calc(100cqw / 250)"><div class="o3__orb o3__orb--pulse"><div class="o3__glow o3__glow--still"></div><img class="o3__img" src="../../assets/images/mel-ai/orb-ring.webp?v=1" alt=""></div></div></div></div><div class="mg-option__txt"><h3 class="mg-option__title"><img src="../../assets/images/mel-ai/icon-option-a.svg" width="22" height="22" alt="">Easy to find, not immersive</h3><p class="mg-option__desc">A constant swirl that pulses in size. Easy to spot, but it kept pulling eyes from the chat.</p></div></div></article>
-          <article class="mg-option mg-option--selected"><div class="mg-option__head"><span class="mg-option__tag mg-option__tag--selected">MOTION 2: SLOW SWIRL</span></div><div class="mg-option__body"><div class="mg-option__shot"><div class="mg-live"><img src="../../assets/images/mel-ai/option-selected-base.webp?v=1" width="250" height="130" alt="Orb button with a slowly swirling gradient" loading="lazy"><div class="mg-live__stage" style="--u: calc(100cqw / 250)"><div class="o3__orb o3__orb--nudge"><img class="o3__img" src="../../assets/images/mel-ai/orb-ring-slow.webp?v=1" alt=""></div></div></div></div><div class="mg-option__txt"><h3 class="mg-option__title"><img src="../../assets/images/mel-ai/icon-option-selected-blue.svg" width="22" height="22" alt="">Easy to find and immersive</h3><p class="mg-option__desc">Noticeable, but never pulls eyes from the call.</p></div></div></article>
+          <article class="mg-option mg-option--selected"><div class="mg-option__head"><span class="mg-option__tag mg-option__tag--selected">MOTION 2: SLOW SWIRL</span></div><div class="mg-option__body"><div class="mg-option__shot"><div class="mg-live"><img src="../../assets/images/mel-ai/option-selected-base.webp?v=1" width="250" height="130" alt="Orb button with a slowly swirling gradient" loading="lazy"><div class="mg-live__stage" style="--u: calc(100cqw / 250)"><div class="o3__orb o3__orb--nudge"><img class="o3__img" src="../../assets/images/mel-ai/orb-ring-slow.webp?v=1" alt=""></div></div></div></div><div class="mg-option__txt"><h3 class="mg-option__title"><img src="../../assets/images/mel-ai/icon-option-selected-blue.svg" width="22" height="22" alt="">Easy to find and immersive</h3><p class="mg-option__desc">4 of 5 noticed it. 1 of 5 felt distracted.</p></div></div></article>
           <article class="mg-option"><div class="mg-option__head"><span class="mg-option__tag">MOTION 3: RIPPLE</span></div><div class="mg-option__body"><div class="mg-option__shot"><div class="mg-live"><img src="../../assets/images/mel-ai/option-selected-base.webp?v=1" width="250" height="130" alt="Orb button with a ring that ripples out" loading="lazy"><div class="mg-live__stage" style="--u: calc(100cqw / 250)"><div class="o3__orb o3__orb--still o3__orb--glow o3__orb--ripple"><div class="o3__halo"></div><div class="o3__halo o3__halo--2"></div><img class="o3__img" src="../../assets/images/mel-ai/orb-plain-slow.webp?v=1" alt=""></div></div></div></div><div class="mg-option__txt"><h3 class="mg-option__title"><img src="../../assets/images/mel-ai/icon-option-a.svg" width="22" height="22" alt="">Easy to find, not immersive</h3><p class="mg-option__desc">A ring keeps rippling out of the button. Easy to notice, but it pulls eyes from the call.</p></div></div></article>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- Solution 02: Designing AI behavior -->
-  <section class="mg-section">
-    <div class="mg-container mg-stack">
-      <div class="mg-text"><div class="mg-head"><span class="mg-label mg-label--chip">SOLUTION 02 · AI BEHAVIOR</span><h2 class="mg-title mg-title--tight">Let users speak naturally instead of following scripted commands.</h2></div><p class="mg-body">The original interaction relied on users responding to specific spoken instructions, but users didn't always speak the way we expected. I worked with ML engineers to broaden the range of conversational cues that could lead to Interactive Mode.</p></div>
-      <div class="rs-j"><div class="mg-text mg-text--g20"><span class="rs-j__k">DECISION 01</span><h3 class="rs-j__t">Broaden what the AI can recognize</h3><p class="mg-body">The original design asked users to say specific phrases. Real users didn't talk that way, so I refined the prompt requirements to recognize a wider range of natural intent. The AI adapts to how people speak, not the other way around.</p></div><div class="rs-fig"><div class="rs-in"><div class="mgd__c"><span class="mgd__n">BEFORE · SCRIPTED</span><h4 class="mgd__t">Users had to say the words</h4><div class="rs-cv"><span class="rs-th"><img src="../../assets/images/mel-ai/flow/q1.webp" alt="Call with a spoken hint" loading="lazy"></span><div class="rs-cv__b"><p class="rs-b"><span class="rs-b__w">AI</span>If the chat gets boring, we can jump into role-playing! Just try saying &ldquo;Let&rsquo;s role-playing.&rdquo;</p><p class="rs-b rs-b--u"><span class="rs-b__w">USER</span>I want to do some role-playing now.</p></div></div></div><div class="mgd__c"><span class="mgd__n">AFTER · NATURAL</span><h4 class="mgd__t">The AI picks up the intent</h4><div class="rs-cv"><span class="rs-th"><img src="../../assets/images/mel-ai/entry-after-nudge.webp" alt="On-screen nudge with Go on a date and Dismiss" loading="lazy"></span><div class="rs-cv__b"><p class="rs-b rs-b--u"><span class="rs-b__w">USER</span>I wish we could go on a virtual date.</p><p class="rs-b"><span class="rs-b__w">AI</span>I wanna go on a virtual date with you so bad too!</p><p class="rs-chips"><span>Go on a date</span><span>Dismiss</span></p></div></div></div></div><p class="rs-note">The AI now picks up roles, situations, outfits and settings mentioned in ordinary conversation. The user line in &ldquo;After&rdquo; is an illustrative example, not a real transcript.</p></div></div>
-      <div class="rs-j"><div class="mg-text mg-text--g20"><span class="rs-j__k">DECISION 02</span><h3 class="rs-j__t">Suggest only when it fits the conversation</h3><p class="mg-body">Recognizing more intents doesn't mean suggesting more often. Relevant suggestions can introduce new experiences naturally, but repeated ones interrupt the flow of conversation.</p></div><div class="rs-fig"><span class="rs-fig__n">HOW THE AI DECIDES TO SPEAK UP</span><div class="rs-t"><div class="rs-t__row"><span class="rs-t__k">01 · AI UNDERSTANDS CONTEXT</span><div class="rs-t__g rs-t__g--1"><div class="rs-n2 "><span class="rs-th"><img src="../../assets/images/mel-ai/entry-before.webp" alt="A regular call" loading="lazy"></span><span class="rs-n2__t"><b>Conversation and user history</b><small>Roles, places, outfits users ask about</small></span></div></div></div><i class="rs-a" aria-hidden="true"><svg viewBox="0 0 12 14"><path d="M6 1v11M2 8l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div class="rs-t__row"><span class="rs-t__k">02 · AI RESPONDS TO THE SITUATION</span><div class="rs-t__g rs-t__g--2"><div class="rs-n2 "><span class="rs-n2__t"><b>Casual conversation</b><small>No suggestion. Keep talking.</small></span></div><div class="rs-n2 rs-n2--ai"><span class="rs-th"><img src="../../assets/images/mel-ai/entry-after-nudge.webp" alt="On-screen suggestion" loading="lazy"></span><span class="rs-n2__t"><b>Relevant suggestion</b><small>Offers Interactive Mode when it fits</small></span></div></div></div><i class="rs-a" aria-hidden="true"><svg viewBox="0 0 12 14"><path d="M6 1v11M2 8l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></i><div class="rs-t__row"><span class="rs-t__k">03 · THE USER'S RESPONSE IS RESPECTED</span><div class="rs-t__g rs-t__g--2"><div class="rs-n2 "><span class="rs-n2__t"><b>No engagement</b><small>Keep talking, suggest less often</small></span></div><div class="rs-n2 rs-n2--u"><span class="rs-th"><img src="../../assets/images/mel-ai/switch-after.webp" alt="Mode screen" loading="lazy"></span><span class="rs-n2__t"><b>User chooses to engage</b><small>Moves into the experience</small></span></div></div></div></div></div></div>
     </div>
   </section>
 
@@ -1201,8 +1053,8 @@
     <div class="mg-container mg-stack">
       <div class="mg-text mg-text--g20">
         <div class="mg-head"><span class="mg-label mg-label--chip">ITERATION</span>
-        <h2 class="mg-title">The button drew curiosity, but not understanding, so I added guidance only where needed</h2></div>
-        <p class="mg-body">The curiosity-driven entry attracted attention, but users didn't fully understand what it would do. Rather than adding permanent explanations to the call, I added <strong>onboarding for first-time chat room users</strong> and <strong>a tooltip for users who hadn't tried the mode</strong>. Each one appears only to the users who need it.</p>
+        <h2 class="mg-title">The button drew curiosity, but users didn't know what it did</h2></div>
+        <p class="mg-body">Curiosity got the tap, but not the understanding. That was the cost of not explaining. So I added <strong>onboarding for first-time chat room users</strong> and <strong>a tooltip for users who hadn't tried the mode</strong>. Each one appears only to the users who need it.</p>
       </div>
       <div class="mgw mgw--even">
           <div class="mgw__card">
@@ -1249,7 +1101,7 @@
       </div>
       <div class="mg-text mg-text--g20 mgi__sw">
         <h2 class="mg-title">Making the switch into Interactive Mode clear</h2>
-        <p class="mg-body">Problem 03 was that users missed the mode change: after a tap, the call went from a loading screen straight into the date. Now they land first on a dedicated Interactive mode screen, with a clear title, a way back, and choices for what to play.</p>
+        <p class="mg-body">Users missed that the mode had changed: after a tap, the call went from a loading screen straight into the date. Now they land first on a dedicated Interactive mode screen, with a clear title, a way back, and choices for what to play.</p>
       </div>
       <div class="mgw mgw--ix">
           <div class="mgw__card">
@@ -1303,14 +1155,6 @@
     </div>
   </section>
 
-  <!-- Final experience -->
-  <section class="mg-section">
-    <div class="mg-container mg-stack">
-      <div class="mg-text"><div class="mg-head"><span class="mg-label mg-label--chip">FINAL EXPERIENCE</span><h2 class="mg-title mg-title--tight">AI suggests, users choose, and the interface guides.</h2></div></div>
-      <div class="rs-fl"><div class="rs-fl__s"><span class="rs-th"><img src="../../assets/images/mel-ai/entry-before.webp" alt="Onboarding card" loading="lazy"><img class="rs-ov rs-ov--card" src="../../assets/images/mel-ai/onboarding-card.svg" alt=""></span><span class="rs-own rs-own--r">PRODUCT RULES</span><b>Guides</b><small>Onboarding and a tooltip, only for users who need them</small></div><i class="rs-fl__x" aria-hidden="true">&rsaquo;</i><div class="rs-fl__s"><span class="rs-th"><img src="../../assets/images/mel-ai/entry-after-nudge.webp" alt="On-screen suggestion" loading="lazy"></span><span class="rs-own rs-own--ai">AI</span><b>Suggests</b><small>A relevant experience when the chat fits</small></div><i class="rs-fl__x" aria-hidden="true">or</i><div class="rs-fl__s"><span class="rs-th"><img src="../../assets/images/mel-ai/entry-after-button.webp" alt="Entry button" loading="lazy"></span><span class="rs-own rs-own--u">USER</span><b>Starts</b><small>Taps the button, anytime</small></div><i class="rs-fl__x" aria-hidden="true">&rsaquo;</i><div class="rs-fl__s"><span class="rs-th"><img src="../../assets/images/mel-ai/switch-after.webp" alt="Mode screen" loading="lazy"></span><span class="rs-own rs-own--u">USER</span><b>Chooses</b><small>What to play, with a way back</small></div><i class="rs-fl__x" aria-hidden="true">&rsaquo;</i><div class="rs-fl__s"><span class="rs-th"><img src="../../assets/images/mel-ai/switch-on.webp" alt="Role-play date" loading="lazy"></span><span class="rs-own rs-own--r">PRODUCT RULES</span><b>Confirms</b><small>Makes the mode change clear</small></div></div>
-    </div>
-  </section>
-
   <!-- Result (Figma 6730:88526) -->
   <section class="mg-section mg-section--pb80">
     <div class="mg-container mg-stack mg-stack--60">
@@ -1321,11 +1165,11 @@
       <div class="mg-row mg-row--g32">
         <article class="mg-result mg-result--fade mg-result--hero">
           <div class="mg-result__top">
-            <p class="mg-result__label">Interactive Mode entry rate</p>
+            <p class="mg-result__label">Entry rate</p>
             <p class="mg-result__num">5<span class="mg-result__x">x</span></p>
             <p class="mg-result__change"><span>13.3%</span><span>→</span><span>68.15%</span></p>
           </div>
-          <p class="mg-body">Goal 50%. Beat it by 18.15 percentage points.</p>
+          <p class="mg-body">Goal 50%. Beat it by 18 points.</p>
         </article>
         <article class="mg-result mg-result--fade mg-result--sub">
           <div class="mg-result__top">
@@ -1336,7 +1180,6 @@
           <p class="mg-body">Measured after launch, alongside other changes in the same release.</p>
         </article>
       </div>
-      <p class="mg-body rs-lim">Without formal A/B testing, I couldn't isolate the impact of each design change.</p>
     </div>
   </section>
 
@@ -1347,9 +1190,9 @@
         <div class="mg-split__text mg-split__text--g20">
           <div class="mg-head">
             <span class="mg-label">LESSONS LEARNED</span>
-            <h2 class="mg-title">Check principles against behavior. Use AI only where it helps.</h2>
+            <h2 class="mg-title">Using data to uncover user needs behind unexpected responses</h2>
           </div>
-          <p class="mg-body"><strong>Validate design principles against user behavior.</strong><br>We prioritized a minimal UI to preserve immersion, but that same decision made a valuable feature difficult to discover. I learned that even a well-intentioned design principle can create unintended barriers.<br><br><strong>Not every interaction in an AI product needs AI.</strong><br>AI was valuable for understanding context and suggesting experiences, but a simple button made access easier. I now ask what actually requires AI before deciding how to use it.</p>
+          <p class="mg-body"><strong>Test a principle against behavior.</strong> Keeping the call immersive was the right constraint, but it explained why calls felt real, not why users stayed. The longest conversations were imaginative role-play, and most users never found it. Now I check what keeps users around before I treat a principle as untouchable.<br><br><strong>Validate, don't just ship.</strong> Time constraints ruled out formal A/B testing here. Next time, I would test each change systematically before scaling it.</p>
         </div>
         <div class="mg-panel">
           <div class="mg-live"><img src="../../assets/images/mel-ai/lessons.webp" width="610" height="404" alt="Iterations for an intuitive Interactive Mode UI" loading="lazy">
@@ -1453,7 +1296,7 @@
 <script>
 /* TEST ONLY: build left TOC from section labels */
 (function () {
-  var map = {'TRY IT':'Try it',OVERVIEW:'Overview',CONTEXT:'Context',PROBLEM:'Problem','WHY IT MATTERS':'Why It Matters','TRADE-OFF':'Trade-off',GOAL:'Goal','DESIGNING AI BEHAVIOR':'AI Behavior','SOLUTION 01 · ENTRY POINT':'Entry Point','SOLUTION 02 · AI BEHAVIOR':'AI Behavior','FINAL EXPERIENCE':'Final Experience',EXPLORATION:'Exploration',HYPOTHESIS:'Hypothesis',SOLUTION:'Solution','DESIGN SOLUTION':'Solution',RESULT:'Result','LESSONS LEARNED':'Lessons Learned',ITERATION:'Iteration'};
+  var map = {'TRY IT':'Try it',OVERVIEW:'Overview',CONTEXT:'Context',PROBLEM:'Problem','WHY IT MATTERS':'Why It Matters','TRADE-OFF':'Trade-off',GOAL:'Goal',EXPLORATION:'Exploration',HYPOTHESIS:'Hypothesis',SOLUTION:'Solution','DESIGN STRATEGY':'Solution',RESULT:'Result','LESSONS LEARNED':'Lessons Learned',ITERATION:'Iteration'};
   var nav = document.createElement('nav'); nav.className = 'lt-toc'; nav.setAttribute('aria-label','On this page');
   var items = [];
   document.querySelectorAll('section .mg-label').forEach(function (l) {
