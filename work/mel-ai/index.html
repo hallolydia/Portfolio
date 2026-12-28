@@ -539,6 +539,14 @@
 .mgb__ph{width:calc(50% - 6px);filter:drop-shadow(0 10px 20px rgba(20,24,40,.16)) drop-shadow(0 2px 5px rgba(20,24,40,.08))}
 .mgb__ph video{display:block;width:100%;height:auto;aspect-ratio:450/844;border-radius:14px 14px 0 0;background:#fff}
 @media (max-width:1024px){.mgb{grid-template-columns:1fr}.mgb__panel{max-height:300px}}
+.mgb--solo{grid-template-columns:1fr}.mgb--solo .mgb__panel{max-height:none;gap:40px}.mgb--solo .mgb__ph{width:calc(50% - 20px);max-width:160px}.mgb--solo .mgb__ph video{aspect-ratio:450/790;object-fit:cover;object-position:top}
+/* One rhythm: same gap between Solution blocks and between sections */
+body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-solution__inner{gap:96px}
+@media (max-width:1024px){body.mg-page .mg-solution{padding-top:40px;padding-bottom:100px}body.mg-page .mg-solution__inner{gap:140px}}
+.mgb__note{position:relative;flex:0 1 250px;margin:156px 0 0;padding:2px 0 2px 16px;border-left:2px solid var(--mg-accent);font-size:14px;line-height:1.55;color:var(--mg-card-body);text-wrap:pretty;align-self:flex-start}
+.mgb__note::before{content:"";position:absolute;right:100%;top:50%;width:40px;margin-right:2px;border-top:1.5px dashed var(--mg-accent);opacity:.7;-webkit-mask-image:linear-gradient(to left,#000 20%,rgba(0,0,0,.25));mask-image:linear-gradient(to left,#000 20%,rgba(0,0,0,.25))}
+.mgb__note strong{display:block;margin-bottom:4px;font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--mg-card-title)}
+@media (max-width:720px){.mgb--solo .mgb__panel{flex-wrap:wrap;gap:24px;padding-top:24px}.mgb--solo .mgb__ph{width:calc(50% - 12px)}.mgb__note{order:-1;flex:0 0 100%;margin:0}.mgb__note::before{display:none}}
 .mg-result .mg-body + .mg-body{margin-top:12px}
 .mg-row--g32 > .mg-result:only-child{max-width:calc(50% - 16px)}
 .mgw{display:grid;grid-template-columns:1fr 2fr;gap:20px;--k:1.4865}
@@ -1194,9 +1202,9 @@
         <div class="mg-text mg-text--g20">
           <div class="mg-head mg-head--g12">
             <span class="mg-label mg-label--chip">SOLUTION 1. EASIER TO FIND</span>
-            <h2 class="mg-title mg-title--tight">I moved the entry button to the bottom right.</h2>
+            <h2 class="mg-title mg-title--tight">I added an entry button that is always in sight.</h2>
           </div>
-          <p class="mg-body">Before, Interactive Mode had no button. Users could only enter through the AI's spoken hint, which blended into the call. Now every control the user touches shares one bar at the bottom, and the entry sits at its right end, where the thumb lands first. The AI's name and sound stay at the top.</p>
+          <p class="mg-body">A direct, persistent button lets users enter whenever they choose. It sits beside the chat and mic they already use during a call, at the bottom right, within easy reach for right-handed users, who are the majority.</p>
         </div>
         <div class="mgw mgw--even">
           <div class="mgw__card">
@@ -1233,7 +1241,7 @@
           <div class="mg-head mg-head--g12">
             <h2 class="mg-title">In usability testing, button design shaped<br class="lt-br"> how easily users found Interactive Mode.</h2>
           </div>
-          <p class="mg-body">I tidied the call UI around the three decisions and added a button that is visible, familiar, and curiosity-driven. Then I ran usability tests on three designs to see which one users noticed and tapped most. The most eye-catching button wasn't the best one.</p>
+          <p class="mg-body">The mode was new to users, so I kept the way in simple. For the button's look, I chose curiosity over explanation, because users had to notice the mode before they could decide to try it. I ran usability tests on three designs to see which one users noticed and tapped most. The most eye-catching button wasn't the best one.</p>
         </div>
         <div class="mg-options">
           <article class="mg-option">
@@ -1278,14 +1286,11 @@
           <h2 class="mg-title mg-title--tight">How I tuned Brand Icon</h2>
           <p class="mg-body">I kept Mel's rainbow and added a soft white gradient so it blends with the other call buttons, then tested three motions with 5 users.</p>
         </div>
-        <div class="mgb">
-          <div class="mgb__cards">
-            <div class="mgd__c"><span class="mgd__n">PRIORITIZED</span><h3 class="mgd__t">Balance over impact</h3><p class="mgd__d">An entry users notice, but never at the cost of the call.</p></div>
-            <div class="mgd__c"><span class="mgd__n">GAVE UP</span><h3 class="mgd__t">Maximum visibility</h3><p class="mgd__d">A bolder button gets noticed faster, but it would break the call.</p></div>
-          </div>
+        <div class="mgb mgb--solo">
           <div class="mgb__panel">
-            <div class="mgb__ph"><video autoplay muted loop playsinline preload="metadata" poster="../../assets/images/mel-ai/brand-open.webp" aria-label="Mel opening screen with a rainbow gradient that keeps shifting"><source src="../../assets/images/mel-ai/brand-open.webm" type="video/webm"><source src="../../assets/images/mel-ai/brand-open.mp4" type="video/mp4"></video></div>
+            <div class="mgb__ph"><video autoplay muted loop playsinline preload="metadata" poster="../../assets/images/mel-ai/brand-open-v4.webp" aria-label="Mel opening screen with a rainbow gradient that keeps shifting"><source src="../../assets/images/mel-ai/brand-open-v4.webm" type="video/webm"><source src="../../assets/images/mel-ai/brand-open-v4.mp4" type="video/mp4"></video></div>
             <div class="mgb__ph"><video autoplay muted loop playsinline preload="metadata" poster="../../assets/images/mel-ai/brand-loading.webp" aria-label="Mel loading screen with a rainbow blob that keeps morphing"><source src="../../assets/images/mel-ai/brand-loading.webm" type="video/webm"><source src="../../assets/images/mel-ai/brand-loading.mp4" type="video/mp4"></video></div>
+            <p class="mgb__note"><strong>Visibility without distraction</strong>I softened the rainbow so the call stays the focus.</p>
           </div>
         </div>
         <div class="mg-options mg-options--motion" id="motion-cards">
