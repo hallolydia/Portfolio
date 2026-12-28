@@ -543,9 +543,10 @@
 /* One rhythm: same gap between Solution blocks and between sections */
 body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-solution__inner{gap:96px}
 @media (max-width:1024px){body.mg-page .mg-solution{padding-top:40px;padding-bottom:100px}body.mg-page .mg-solution__inner{gap:140px}}
-.mgb__note{position:relative;flex:0 1 250px;margin:145px 0 0;padding:2px 0 2px 16px;border-left:2px solid var(--mg-accent);font-size:14px;line-height:1.55;color:var(--mg-card-body);text-wrap:pretty;align-self:flex-start}
-.mgb__note::before{content:"";position:absolute;right:100%;top:50%;width:40px;margin-right:2px;border-top:1.5px dashed var(--mg-accent);opacity:.7;-webkit-mask-image:linear-gradient(to left,#000 20%,rgba(0,0,0,.25));mask-image:linear-gradient(to left,#000 20%,rgba(0,0,0,.25))}
-.mgb__note strong{display:block;margin-bottom:4px;font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--mg-card-title)}
+.mgb__note{position:relative;flex:0 1 226px;margin:153px 0 0 -18px;padding:3px 0 3px 12px;font-size:13px;line-height:1.45;color:var(--mg-card-body);text-wrap:pretty;align-self:flex-start}
+.mgb__note::before{content:"";position:absolute;right:100%;top:50%;width:22px;border-top:1.5px dashed var(--mg-accent);opacity:.7;-webkit-mask-image:linear-gradient(to left,#000 20%,rgba(0,0,0,.25));mask-image:linear-gradient(to left,#000 20%,rgba(0,0,0,.25))}
+.mgb__note::after{content:"";position:absolute;left:0;top:0;bottom:0;border-left:2px solid var(--mg-accent)}
+.mgb__note strong{display:block;font-weight:600;color:var(--mg-card-title)}
 @media (max-width:720px){.mgb--solo .mgb__panel{flex-wrap:wrap;gap:24px;padding-top:24px}.mgb--solo .mgb__ph{width:calc(50% - 12px)}.mgb__note{order:-1;flex:0 0 100%;margin:0}.mgb__note::before{display:none}}
 .mg-result .mg-body + .mg-body{margin-top:12px}
 .mg-row--g32 > .mg-result:only-child{max-width:calc(50% - 16px)}
@@ -1405,7 +1406,7 @@ body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-
             <span class="mg-label mg-label--chip s2k">WHAT AI UNDERSTANDS</span>
             <h2 class="mg-title" style="text-wrap:balance">From explicit requests to broader conversational intent</h2>
           </div>
-          <p class="mg-body">Previously, the AI relied on explicit requests to trigger Interactive Mode. I broadened the prompt criteria to recognize natural expressions about situations, roles, outfits, and places.</p>
+          <p class="mg-body">Previously, the AI relied on explicit requests to trigger Interactive Mode. We broadened the prompt criteria to recognize natural expressions about situations, roles, outfits, and places.</p>
         </div>
         <div class="mgw mgw--even">
           <div class="mgw__card s2r-card">
