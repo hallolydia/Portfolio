@@ -436,6 +436,26 @@
 .mgd__op--2{left:calc((100% - 56px)/3*2 + 28px)}
 .mgd__c{border-radius:18px;background:var(--mg-panel-top);box-shadow:inset 0 0 0 1px var(--mg-card-line);padding:24px 28px 28px}
 .mgd__n{display:block;margin-bottom:28px;font-family:'DM Mono',monospace;font-size:13px;line-height:1;font-weight:500;letter-spacing:.04em;color:var(--mg-accent-ink)}
+.mgd--img .mgd__c{padding:0 24px 24px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(72,84,112,.05);background:radial-gradient(75% 58% at 0% 0%,#d6dce7,rgba(214,220,231,0)),radial-gradient(66% 50% at 80% 30%,#fff 14%,rgba(255,255,255,0)),linear-gradient(180deg,#e8ebf1,#f0f2f6 40%,#f6f7f9 66%)}
+.mgd--img .mgd__n{margin-bottom:14px}.mgd--img .mgd__d{text-wrap:pretty}
+.mgd--img .mgd__v{height:190px;margin:0 -40px 46px;border-radius:0;background:none;overflow:visible}
+.mgd__v .mgba__pn{height:190px}
+.mgd__v:has(.mgba__pn)::before{display:block;top:128px;width:264px;height:64px;margin-left:-132px;background:rgba(72,84,112,.26);filter:blur(20px)}
+.mgd--img .mgd__c:nth-child(2){background:radial-gradient(85% 50% at 50% -6%,#d6dce7,rgba(214,220,231,0)),radial-gradient(78% 42% at 50% 46%,#fff 14%,rgba(255,255,255,0)),linear-gradient(180deg,#e8ebf1,#f0f2f6 40%,#f6f7f9 66%)}
+.mgd--img .mgd__c:nth-child(3){background:radial-gradient(75% 58% at 100% 0%,#d6dce7,rgba(214,220,231,0)),radial-gradient(66% 50% at 20% 30%,#fff 14%,rgba(255,255,255,0)),linear-gradient(180deg,#e8ebf1,#f0f2f6 40%,#f6f7f9 66%)}
+.mgd__v .mgba__pn{border:0;border-radius:0 0 34px 34px;background:linear-gradient(180deg,rgba(255,255,255,0) 26%,rgba(255,255,255,.78) 88%);box-shadow:none;-webkit-mask-image:none;mask-image:none}
+.mgd__v .mgba__bar>img{filter:brightness(0) invert(.37) sepia(.2) hue-rotate(185deg) saturate(1.5)}
+.mgd__v .mgba__orb{box-shadow:0 10px 24px -6px rgba(72,84,112,.38)}
+.mgd__v .mgba__btns i{box-shadow:0 10px 24px -8px rgba(72,84,112,.34)}
+.mgd__v .mgba__bar{top:104px}
+.mgd__v .mgba__cur{top:138px}
+.mgd__v .mgba__say--2{top:40px}
+.mgd__v .mgba__btns{top:110px}
+.mgd__v--scr::before{top:62px;width:290px;height:84px;margin-left:-145px;background:rgba(72,84,112,.24)}
+.mgd__v .mgba__scr{top:40px;width:328px;margin-left:-164px;border-radius:14px 14px 0 0;-webkit-mask-image:linear-gradient(to bottom,#000 26%,transparent 76%);mask-image:linear-gradient(to bottom,#000 26%,transparent 76%)}
+.mgd__v--scr .mgba__hov{left:calc(50% - 139.5px);top:64.5px;width:36px;height:36px;margin:-18px 0 0 -18px}
+.mgd__v--scr .mgba__cur{left:calc(50% - 135px);top:68px;width:24px;height:24px;filter:none}
+.mgd__v--scr .mgba__cur path{stroke:none}
 .mgd__t{margin:0;font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-.01em;color:var(--mg-card-title)}
 .mgd__d{margin:8px 0 0;font-size:14px;line-height:1.55;color:var(--mg-card-body)}
 .mg-options--motion .mg-option__shot .mg-live{aspect-ratio:250/84;overflow:hidden}
@@ -1094,18 +1114,21 @@
         </div>
         <p class="mg-body">I combined familiar UI controls with AI's ability to understand natural conversation, while preserving the flow of the call.</p>
       </div>
-      <div class="mgd">
+      <div class="mgd mgd--img">
         <div class="mgd__c">
+          <div class="mgba__v mgd__v"><div class="mgba__pn"></div><span class="mgba__bar"><img src="../../assets/images/mel-ai/live/entry-after-25.webp" alt=""><img src="../../assets/images/mel-ai/live/entry-after-26.webp" alt=""><i class="mgba__orb"><img src="../../assets/images/mel-ai/goal-call/orb.webp" alt=""></i></span><svg class="mgba__cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 3.8 20 9.6l-6.6 2.9-2.9 6.9z" fill="#fff" stroke="#333944" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
           <span class="mgd__n">01</span>
           <h3 class="mgd__t">Easier to find</h3>
           <p class="mgd__d">Make the entry visible without disrupting the call.</p>
         </div>
         <div class="mgd__c">
+          <div class="mgba__v mgd__v"><div class="mgba__pn"></div><span class="mgba__say mgba__say--2">Let&rsquo;s have a fancy anniversary dinner tonight.</span><span class="mgba__btns"><i>Go on a date</i><i>Dismiss</i></span></div>
           <span class="mgd__n">02</span>
           <h3 class="mgd__t">More natural to start</h3>
           <p class="mgd__d">Let AI understand natural speech without requiring specific commands.</p>
         </div>
         <div class="mgd__c">
+          <div class="mgba__v mgd__v mgd__v--scr"><img class="mgba__scr" src="../../assets/images/mel-ai/goal-call/mode.webp" alt="Interactive mode screen with a back arrow and date choices" loading="lazy"><i class="mgba__hov"></i><svg class="mgba__cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 3.8 20 9.6l-6.6 2.9-2.9 6.9z" fill="#fff" stroke="#333944" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
           <span class="mgd__n">03</span>
           <h3 class="mgd__t">More user control</h3>
           <p class="mgd__d">Clarify mode changes and let users start or end experiences on their own.</p>
