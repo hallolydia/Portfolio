@@ -545,6 +545,8 @@
 .mwm__fig{position:relative;flex:0 0 50%;min-width:0;margin:0;container-type:inline-size}
 .mwm__panel{--p:calc(100cqw/480);--u:calc(var(--p)*.82);position:relative;height:calc(var(--p)*352);overflow:hidden;border-radius:24px;background:var(--mg-panel-top)}
 .mwm__ph{position:absolute;background:#fff9f9;left:calc(var(--p)*40);bottom:0;width:calc(var(--u)*240);height:calc(var(--u)*385);border-radius:calc(var(--u)*16) calc(var(--u)*16) 0 0;box-shadow:0 0 0 calc(var(--u)*3) #fff9f9,0 12px 24px rgba(20,24,40,.16),0 2px 6px rgba(20,24,40,.08)}
+/* bezel ring on top, so no dark edge of the call shows beside the sheet at fractional widths */
+.mwm__ph::after{content:"";position:absolute;inset:-1px -1px -4px;border-radius:calc(var(--u)*16 + 1px) calc(var(--u)*16 + 1px) 0 0;box-shadow:inset 0 0 0 2px #fff9f9;pointer-events:none}
 .mwm__scr{position:absolute;inset:0;overflow:hidden;isolation:isolate;clip-path:inset(0 round calc(var(--u)*16) calc(var(--u)*16) 0 0);border-radius:inherit;background:#fff9f9;font-family:Inter,sans-serif}
 .mwm__call{position:absolute;inset:0;background:#121212}
 .mwm__scr img,.mwm__scr video{position:absolute;display:block;max-width:none}
