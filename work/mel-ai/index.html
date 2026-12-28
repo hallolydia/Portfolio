@@ -436,7 +436,7 @@
 .mgd__op--2{left:calc((100% - 56px)/3*2 + 28px)}
 .mgd__c{border-radius:18px;background:var(--mg-panel-top);box-shadow:inset 0 0 0 1px var(--mg-card-line);padding:24px 28px 28px}
 .mgd__n{display:block;margin-bottom:28px;font-family:'DM Mono',monospace;font-size:13px;line-height:1;font-weight:500;letter-spacing:.04em;color:var(--mg-accent-ink)}
-.mgd--img .mgd__c{padding:0 24px 24px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(72,84,112,.05);background:radial-gradient(75% 58% at 0% 0%,#d6dce7,rgba(214,220,231,0)),radial-gradient(66% 50% at 80% 30%,#fff 14%,rgba(255,255,255,0)),linear-gradient(180deg,#e8ebf1,#f0f2f6 40%,#f6f7f9 66%)}
+.mgd--img .mgd__c{padding:0 24px 24px;overflow:hidden;box-shadow:none;background:radial-gradient(75% 58% at 0% 0%,#d6dce7,rgba(214,220,231,0)),radial-gradient(66% 50% at 80% 30%,#fff 14%,rgba(255,255,255,0)),linear-gradient(180deg,#e8ebf1,#f0f2f6 40%,#f6f7f9 66%)}
 .mgd--img .mgd__n{margin-bottom:14px}.mgd--img .mgd__d{text-wrap:pretty}
 .mgd--img .mgd__v{height:190px;margin:0 -40px 46px;border-radius:0;background:none;overflow:visible}
 .mgd__v .mgba__pn{height:190px}
@@ -456,6 +456,73 @@
 .mgd__v--scr .mgba__hov{left:calc(50% - 139.5px);top:64.5px;width:36px;height:36px;margin:-18px 0 0 -18px}
 .mgd__v--scr .mgba__cur{left:calc(50% - 135px);top:68px;width:24px;height:24px;filter:none}
 .mgd__v--scr .mgba__cur path{stroke:none}
+/* Problem cards: Design Strategy card. Every phone shares one top line, every caption shares one bottom line */
+.mgq{margin-top:32px}
+.mgd--img .mgq__v{height:342px;margin-bottom:40px}
+.mgd--img.mgq .mgd__n{margin-bottom:10px}
+.mgq .mgd__d{margin-top:4px;line-height:1.5}
+.mgq__v::before{top:70px;width:230px;height:150px;margin-left:-115px;background:rgba(72,84,112,.2);filter:blur(26px)}
+.mgq__v .mgba__ph{top:36px;width:190px;height:257px;margin-left:-95px;overflow:hidden;padding:0;border-radius:16px 16px 0 0;background:rgba(255,255,255,.3);-webkit-mask-image:linear-gradient(to bottom,#000 56%,rgba(0,0,0,.82) 68%,rgba(0,0,0,.36) 84%,transparent);mask-image:linear-gradient(to bottom,#000 56%,rgba(0,0,0,.82) 68%,rgba(0,0,0,.36) 84%,transparent)}
+.mgq__v .mgba__ph img{width:100%;height:auto;border-radius:0;filter:none;opacity:.56}
+.mgq__v .mgba__ph::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px 1.5px 0;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.18) 60%,rgba(255,255,255,0));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.mgq__talk{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:flex-start;gap:6px;font-family:Inter,Manrope,sans-serif;font-size:18.5px;line-height:24px;font-weight:500;letter-spacing:-.01em;white-space:nowrap}
+.mgq__talk>*{padding:6px 14px 7px;border-radius:8px;background:rgba(255,255,255,.74);color:#434a59;font-weight:500;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 8px 20px -8px rgba(50,58,76,.2)}
+.mgq__talk>b{background:rgba(74,84,108,.8);color:#fff}
+.mgq__talk i{display:inline-block;width:42px;font-style:normal;color:#7f8796}
+.mgq__talk b i{color:#c3c9d5}
+.mgq__talk b em{font-style:normal;color:#ffc0bb}
+.mgq__talk .mgq__one{padding:9px 16px 10px 14px}
+.mgq__one em{display:block;margin:2px 0 0 42px;font-style:normal;color:var(--mg-accent-ink)}
+.mgq__v .mgq__a,.mgq__v .mgq__b{height:246px}
+.mgq__v .mgq__a{margin-left:-211px}
+.mgq__v .mgq__b{margin-left:21px}
+.mgq__v .mgq__b img{opacity:.88;filter:saturate(.75)}
+.mgq__v:has(.mgq__a)::before{width:400px;margin-left:-200px}
+.mgq__ar{position:absolute;left:50%;top:140px;width:26px;height:auto;margin-left:-13px;stroke:#6f7787;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mgq__cap{position:absolute;left:50%;bottom:22px;width:190px;font-size:20px;line-height:26px;font-weight:600;letter-spacing:-.01em;text-align:center;white-space:nowrap;color:#7f8796}
+.mgq__cap--a{margin-left:-211px}
+.mgq__cap--b{margin-left:21px;color:var(--mg-card-title)}
+.mgj{list-style:none;margin:0;padding:0;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.42fr) minmax(0,1.24fr) minmax(0,1fr);align-items:stretch}
+.mgj::before{content:"";position:absolute;left:60px;right:60px;top:74px;height:2px;background:#e3e6ec}
+.mgj__s{position:relative;margin:0;padding:14px 0 24px 24px;color:#8a909c}
+.mgj__s:first-child{padding-left:0}
+.mgj{padding-bottom:62px}
+.mgj__s.is-on{padding-left:28px;border-radius:18px;background:linear-gradient(90deg,#e4e8f5,#f4f7ff 34%,#f4f7ff 62%,#e6eaf6)}
+.mgj__s.is-on::before{content:"";position:absolute;left:0;right:0;top:74px;height:2px;background:#d3d9ea}
+.mgj__p{position:relative;display:block;height:120px}
+.mgj__p img{display:block;height:100%;width:auto}
+.mgj__s.is-on img{margin-left:-14px;transform:scale(1.16);transform-origin:0 50%;filter:drop-shadow(0 10px 14px rgba(90,107,200,.16))}
+.mgj__n{display:block;margin-top:14px;font-family:'DM Mono',monospace;font-size:13px;line-height:1;font-weight:500;letter-spacing:.04em}
+.mgj__t{margin:10px 0 0;font-size:14px;line-height:1.45;color:#868d99}
+.mgj__t b,.mgj__t span{display:block}
+.mgj__t b{margin-bottom:2px;font-size:18px;line-height:25px;font-weight:600;letter-spacing:-.015em;color:#565d6b}
+.mgj__s.is-on .mgj__t b{font-size:20px;color:var(--mg-card-title)}
+.mgj__s.is-on .mgj__n,.mgj__v b{color:#5a6bf0}
+.mgj__m{position:absolute;left:28px;right:28px;top:100%;margin:20px 0 0;display:flex;align-items:baseline;gap:12px;font-size:13px;line-height:1.2;font-weight:500;color:var(--mg-card-body)}
+.mgj__v{font-size:26px;line-height:1;font-weight:600;letter-spacing:-.02em;color:var(--mg-card-title)}
+.mgj__v i{font-style:normal;font-weight:500;color:#9aa1ab}
+.mgj__v b{font-weight:600}
+@media (max-width:900px){
+.mgj{grid-template-columns:minmax(0,1fr)}
+.mgj::before{left:55px;right:auto;top:60px;bottom:60px;width:2px;height:auto}
+.mgj__s,.mgj__s:first-child{display:grid;grid-template-rows:1fr auto auto 1fr;grid-template-columns:88px minmax(0,1fr);column-gap:18px;align-content:center;padding:20px 12px}
+.mgj__s.is-on{padding:22px 12px;background:linear-gradient(180deg,#e6eaf6,#f4f7ff 34%,#f4f7ff 66%,#e8ecf7)}
+.mgj__s.is-on::before{left:55px;right:auto;top:0;bottom:0;width:2px;height:auto}
+.mgj__p{grid-row:1/5;height:auto;align-self:center}
+.mgj__p img,.mgj__s.is-on img{width:100%;height:auto;margin:0;transform:none}
+.mgj__s.is-on img{transform:scale(1.14);transform-origin:50% 50%}
+.mgj__n{margin-top:0;grid-row:2}
+.mgj__s.is-on{grid-template-rows:auto auto auto}
+.mgj__s.is-on .mgj__n{grid-row:auto}
+.mgj__s.is-on .mgj__p{grid-row:1/4}
+.mgj__t{margin-top:8px}
+.mgj__s.is-on .mgj__t b{font-size:18px}
+.mgj__v{font-size:22px}
+.mgj__s:not(.is-on) .mgj__t{grid-row:3}
+.mgj{padding-bottom:0}
+.mgj__s.is-on{margin-bottom:56px}
+.mgj__m{left:118px;right:18px;margin-top:16px}
+}
 .mgd__t{margin:0;font-size:18px;line-height:1.3;font-weight:600;letter-spacing:-.01em;color:var(--mg-card-title)}
 .mgd__d{margin:8px 0 0;font-size:14px;line-height:1.55;color:var(--mg-card-body)}
 .mg-options--motion .mg-option__shot .mg-live{aspect-ratio:250/84;overflow:hidden}
@@ -943,35 +1010,24 @@
         </div>
       </div>
       <script>(function(){var f=document.getElementById('mgFlow');if(!f)return;var s=f.querySelector('.mgf__s');function fit(){s.style.transform='scale('+(f.clientWidth/2000)+')';f.classList.add('is-ready')}fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(f);else addEventListener('resize',fit)})();</script></div>
-      <div class="mgr">
-        <div class="mgr__i">
-          <h3 class="mgr__t"><span class="mgr__n">01.</span> Low discoverability</h3>
-          <div class="mgp" role="img" aria-label="Users missed the hint in the subtitles"><div class="mgp__in">
-            <img class="mgp__bg" src="../../assets/images/mel-ai/flow/r1b.webp?v=3" alt="" loading="lazy" style="left:calc(var(--u)*5.3);top:calc(var(--u)*14.4);width:calc(var(--u)*577.5)">
-            <img src="../../assets/images/mel-ai/flow/r1b.webp?v=3" alt="" loading="lazy" style="left:calc(var(--u)*-5.4);top:calc(var(--u)*-3.4);width:calc(var(--u)*599.4);clip-path:inset(69.3% 4.95% 12.9% 6.95% round calc(var(--u)*18))">
-            <i class="mgp__ol" style="left:calc(var(--u)*36);top:calc(var(--u)*426);width:calc(var(--u)*528.7);height:calc(var(--u)*111.2);border-radius:calc(var(--u)*18)"></i>
-            <i class="mgp__stem" style="left:calc(var(--u)*99.7);top:calc(var(--u)*537.2);height:calc(var(--u)*34.8)"></i><i class="mgp__dot" style="left:calc(var(--u)*101);top:calc(var(--u)*537.2)"></i><span class="mgp__st mgp__st--w" style="left:calc(var(--u)*299.3);top:calc(var(--u)*464.9);font-size:calc(var(--u)*17.1)">If the chat gets boring, we can jump into role-playing!</span><span class="mgp__st mgp__st--p" style="left:calc(var(--u)*299.3);top:calc(var(--u)*500);font-size:calc(var(--u)*17.6)">just try saying “Let’s role-playing”</span><span class="mgp__lb" style="left:calc(var(--u)*40);top:calc(var(--u)*580)">Users missed the hint in the subtitles</span>
-          </div></div>
+      <div class="mgd mgd--img mgq">
+        <div class="mgd__c">
+          <div class="mgba__v mgd__v mgq__v" aria-hidden="true"><div class="mgba__ph"><img src="../../assets/images/mel-ai/goal-call/alec-call-clean.webp?v=4" alt="" loading="lazy"></div><span class="mgq__talk"><span class="mgq__one"><i>AI</i>We can jump into role-playing!<em>just try saying &ldquo;Let&rsquo;s role-playing&rdquo;</em></span></span></div>
+          <span class="mgd__n">01</span>
+          <h3 class="mgd__t">Low discoverability</h3>
+          <p class="mgd__d">Users missed the hint in the subtitles.</p>
         </div>
-        <div class="mgr__i">
-          <h3 class="mgr__t"><span class="mgr__n">02.</span> Unfamiliar interaction</h3>
-          <div class="mgp" role="img" aria-label="The sudden offer felt awkward"><div class="mgp__in">
-            <img class="mgp__bg" src="../../assets/images/mel-ai/flow/r1b.webp?v=3" alt="" loading="lazy" style="left:calc(var(--u)*5.3);top:calc(var(--u)*14.4);width:calc(var(--u)*577.5)">
-            <img src="../../assets/images/mel-ai/flow/q2.webp?v=2" alt="" loading="lazy" style="left:calc(var(--u)*-162.3);top:calc(var(--u)*-636.2);width:calc(var(--u)*867.6);filter:brightness(.82);clip-path:inset(73.67% 16.2% 18.63% 22.85% round calc(var(--u)*18))">
-            <i class="mgp__ol" style="left:calc(var(--u)*36);top:calc(var(--u)*426);width:calc(var(--u)*528.7);height:calc(var(--u)*111.2);border-radius:calc(var(--u)*18)"></i>
-            <i class="mgp__stem" style="left:calc(var(--u)*99.7);top:calc(var(--u)*537.2);height:calc(var(--u)*34.8)"></i><i class="mgp__dot" style="left:calc(var(--u)*101);top:calc(var(--u)*537.2)"></i><span class="mgp__st" style="left:calc(var(--u)*179);top:calc(var(--u)*362);font-size:calc(var(--u)*15.6);transform:translateY(-50%);color:rgba(255,255,255,.68)"><span style="display:inline-block;width:calc(var(--u)*46);color:rgba(255,255,255,.42)">You</span>Work was so tiring today...</span><span class="mgp__st" style="left:calc(var(--u)*179);top:calc(var(--u)*394);font-size:calc(var(--u)*15.6);transform:translateY(-50%);color:rgba(255,255,255,.68)"><span style="display:inline-block;width:calc(var(--u)*46);color:rgba(255,255,255,.42)">AI</span>Want to try role-playing?</span><span class="mgp__st" style="left:calc(var(--u)*163.0);top:calc(var(--u)*481.6);font-size:calc(var(--u)*20);transform:translateY(-50%);padding:calc(var(--u)*11.5) calc(var(--u)*16);border-radius:calc(var(--u)*8);background:rgba(18,18,40,.55);color:#fff"><span style="display:inline-block;width:calc(var(--u)*46);color:rgba(255,255,255,.6)">You</span>Wait... now?</span><span class="mgp__lb" style="left:calc(var(--u)*40);top:calc(var(--u)*580)">The sudden offer felt awkward</span>
-          </div></div>
+        <div class="mgd__c">
+          <div class="mgba__v mgd__v mgq__v" aria-hidden="true"><div class="mgba__ph"><img src="../../assets/images/mel-ai/goal-call/alec-call-clean.webp?v=4" alt="" loading="lazy"></div><span class="mgq__talk"><b><i>You</i>Work was so tiring today...</b><span><i>AI</i>Want to try role-playing?</span><b><i>You</i><em>Wait... now?</em></b></span></div>
+          <span class="mgd__n">02</span>
+          <h3 class="mgd__t">Unfamiliar interaction</h3>
+          <p class="mgd__d">The sudden offer felt awkward.</p>
         </div>
-        <div class="mgr__i">
-          <h3 class="mgr__t"><span class="mgr__n">03.</span> Unclear transition</h3>
-          <div class="mgp" role="img" aria-label="Users saw no sign the mode changed"><div class="mgp__in">
-            <span class="mgp__tag mgp__tag--c" style="left:calc(var(--u)*160);top:calc(var(--u)*64)">Regular call</span>
-            <svg class="mgp__arw" viewBox="0 0 48 16" style="left:calc(var(--u)*276);top:calc(var(--u)*71);width:calc(var(--u)*48);height:calc(var(--u)*16)"><path d="M2 8H43" stroke="rgba(255,255,255,.6)" stroke-width="2.2" stroke-linecap="round" fill="none"/><path d="M36 2.5L43.5 8L36 13.5" stroke="rgba(255,255,255,.85)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-            <span class="mgp__tag mgp__tag--on mgp__tag--c" style="left:calc(var(--u)*441);top:calc(var(--u)*64)">Interactive Mode</span>
-            <img class="mgp__bg mgp__bg--b" src="../../assets/images/mel-ai/flow/r3a.webp" alt="" loading="lazy" style="left:calc(var(--u)*40);top:calc(var(--u)*130);width:calc(var(--u)*240)">
-            <img class="mgp__fadeb" src="../../assets/images/mel-ai/flow/r3b.webp" alt="" loading="lazy" style="left:calc(var(--u)*320);top:calc(var(--u)*130);width:calc(var(--u)*242.5)">
-            <i class="mgp__stem" style="left:calc(var(--u)*439.8);top:calc(var(--u)*470);height:calc(var(--u)*102)"></i><i class="mgp__dot" style="left:calc(var(--u)*441);top:calc(var(--u)*470)"></i><span class="mgp__lb" style="left:calc(var(--u)*40);top:calc(var(--u)*580)">Users saw no sign the mode changed</span>
-          </div></div>
+        <div class="mgd__c">
+          <div class="mgba__v mgd__v mgq__v" aria-hidden="true"><div class="mgba__ph mgq__a"><img src="../../assets/images/mel-ai/goal-call/alec-call-clean.webp?v=4" alt="" loading="lazy"></div><div class="mgba__ph mgq__b"><img src="../../assets/images/mel-ai/goal-call/stage.webp?v=4" alt="" loading="lazy"></div><svg class="mgq__ar" viewBox="0 0 32 16" fill="none"><path d="M2 8H29M23 2l6 6-6 6"/></svg><span class="mgq__cap mgq__cap--a">Regular call</span><span class="mgq__cap mgq__cap--b">Interactive Mode</span></div>
+          <span class="mgd__n">03</span>
+          <h3 class="mgd__t">Unclear transition</h3>
+          <p class="mgd__d">Users saw no sign the mode changed.</p>
         </div>
       </div>
       <div class="mgrc">
@@ -1065,42 +1121,29 @@
         </div>
         <p class="mg-body">Entry rate is the share of call users who enter Interactive Mode. The goal was to <strong>raise it from 13% to 50%</strong> by making the mode easy to find and start, without interrupting the call. Once inside, users should also know the mode has changed and how to get back.</p>
       </div>
-      <div class="mgba">
-        <div class="mgba__row">
-          <div class="mgba__hd"><span class="mgw__chip mgw__chip--before">Before</span><h3 class="mgba__h">Voice only, with no clear way in or out</h3></div>
-          <div class="mgba__flow">
-            <svg class="mgba__line" viewBox="0 0 184 120" fill="none" aria-hidden="true"><path d="M26 52H158M152 46l6 6-6 6M158 70H26M32 64l-6 6 6 6"/></svg>
-            <figure class="mgba__tile">
-              <div class="mgba__v"><div class="mgba__ph"><img src="../../assets/images/mel-ai/goal-call/alec-call-ash.webp" alt="Call with Alec" loading="lazy"></div><span class="mgba__say">Let&rsquo;s start role-playing.</span><img class="mgba__ct" src="../../assets/images/mel-ai/goal-call/controls-call.webp" alt=""></div>
-              <figcaption>Regular call</figcaption>
-            </figure>
-            <div class="mgba__via"><span>Enter by voice</span><span>Exit by voice</span></div>
-            <figure class="mgba__tile">
-              <div class="mgba__v"><div class="mgba__ph"><img src="../../assets/images/mel-ai/goal-call/alec-mode-ash.webp" alt="The same call screen in Interactive Mode" loading="lazy"></div><span class="mgba__say">Let&rsquo;s stop role-playing.</span><img class="mgba__ct" src="../../assets/images/mel-ai/goal-call/controls.webp" alt=""></div>
-              <figcaption>Interactive Mode</figcaption>
-            </figure>
-          </div>
-        </div>
-        <div class="mgba__row mgba__row--after">
-          <div class="mgba__hd"><span class="mgw__chip">After</span><h3 class="mgba__h">Users choose how to enter, with a clear way out</h3></div>
-          <div class="mgba__flow">
-            <svg class="mgba__line" viewBox="0 0 184 250" fill="none" aria-hidden="true"><path d="M26 82H116Q126 82 126 92V115Q126 125 136 125H158M26 168H116Q126 168 126 158V135Q126 125 136 125M152 119l6 6-6 6"/></svg>
-            <figure class="mgba__tile">
-              <div class="mgba__v"><div class="mgba__pn"></div><span class="mgba__say mgba__say--2">Let&rsquo;s have a fancy anniversary dinner tonight.</span><span class="mgba__btns"><i>Go on a date</i><i>Dismiss</i></span></div>
-            </figure>
-            <figure class="mgba__tile mgba__tile--b">
-              <div class="mgba__v"><div class="mgba__pn"></div><span class="mgba__bar"><img src="../../assets/images/mel-ai/live/entry-after-25.webp" alt=""><img src="../../assets/images/mel-ai/live/entry-after-26.webp" alt=""><i class="mgba__orb"><img src="../../assets/images/mel-ai/goal-call/orb.webp" alt=""></i></span><svg class="mgba__cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 3.8 20 9.6l-6.6 2.9-2.9 6.9z" fill="#fff" stroke="#333944" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
-              <figcaption>Regular call</figcaption>
-            </figure>
-            <div class="mgba__two"><span>Enter by voice</span><span>Enter by button</span><svg class="mgba__out" fill="none" aria-hidden="true"><line x1="12" x2="100%" y1="16" y2="16" transform="translate(-12 0)"/><path d="M6 10l-6 6 6 6"/><svg x="100%" y="0" overflow="visible"><path d="M0 0V4Q0 16-12 16"/></svg></svg><span>Exit by back button</span></div>
-            <div class="mgba__via mgba__via--m"><span>Voice or button</span><span>Back button</span></div>
-            <figure class="mgba__tile mgba__tile--to">
-              <div class="mgba__v"><img class="mgba__scr" src="../../assets/images/mel-ai/goal-call/mode.webp" alt="Interactive mode screen with a back arrow and date choices" loading="lazy"><i class="mgba__hov"></i><svg class="mgba__cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 3.8 20 9.6l-6.6 2.9-2.9 6.9z" fill="#fff" stroke="#333944" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
-              <figcaption>Interactive Mode</figcaption>
-            </figure>
-          </div>
-        </div>
-      </div>
+      <ol class="mgj">
+        <li class="mgj__s">
+          <span class="mgj__p"><img src="../../assets/images/mel-ai/goal-journey/01-call.webp" width="480" height="490" alt="" loading="lazy"></span>
+          <span class="mgj__n">01</span>
+          <p class="mgj__t"><b>Start a call</b><span>with an AI partner</span></p>
+        </li>
+        <li class="mgj__s is-on">
+          <span class="mgj__p"><img src="../../assets/images/mel-ai/goal-journey/02-enter.webp" width="810" height="490" alt="" loading="lazy"></span>
+          <span class="mgj__n">02</span>
+          <p class="mgj__t"><b>Find and enter</b><span>Interactive Mode</span></p>
+          <p class="mgj__m"><span class="mgj__v">13% <i>&rarr;</i> <b>50%</b></span><span>Entry rate</span></p>
+        </li>
+        <li class="mgj__s">
+          <span class="mgj__p"><img src="../../assets/images/mel-ai/goal-journey/03-date.webp" width="796" height="490" alt="" loading="lazy"></span>
+          <span class="mgj__n">03</span>
+          <p class="mgj__t"><b>Role-play a date</b><span>in a scene they pick</span></p>
+        </li>
+        <li class="mgj__s">
+          <span class="mgj__p"><img src="../../assets/images/mel-ai/goal-journey/04-talk.webp" width="544" height="490" alt="" loading="lazy"></span>
+          <span class="mgj__n">04</span>
+          <p class="mgj__t"><b>Keep talking</b><span>for longer</span></p>
+        </li>
+      </ol>
     </div>
   </section>
 
