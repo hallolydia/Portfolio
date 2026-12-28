@@ -639,6 +639,9 @@
 .mgl__call--ai{top:calc(var(--u)*43 - 15px)}
 .mgl__call--user{top:calc(var(--u)*476 - 15px)}
 @media (max-width:1024px){.mgw{grid-template-columns:1fr}.mgw__row{flex-wrap:wrap;gap:40px}}
+@media (max-width:520px){.mgl:has(> .mgl__call){left:-38px}.mgl__call{left:calc(100% + 6px);padding-left:16px}.mgl__call::before{width:14px}.mgl__call::after{left:8px}}
+@media (max-width:375px){.mgl:has(> .mgl__call){--u:calc(200px/240);width:200px}}
+@media (max-width:340px){.mgl:has(> .mgl__call){--u:calc(180px/240);width:180px}}
 .mgd--2{grid-template-columns:repeat(2,1fr)}
 @media (max-width:1024px){.mgd__op{display:none}.mgd{grid-template-columns:1fr;gap:40px}.mgd__c{padding:22px 22px 24px}.mgd__n{margin-bottom:20px}}
 .mgtt{display:grid;grid-template-columns:1fr 1fr;gap:28px}
