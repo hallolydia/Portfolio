@@ -302,10 +302,66 @@
 .mgev2__t{left:0;right:0;top:calc(var(--u)*52);transform:translateY(-50%);text-align:center;font-size:calc(var(--u)*19.4);line-height:1.2;font-weight:500;color:#686f71;white-space:nowrap}
 .mgev2__t b{font-weight:700;color:#2e383d}
 .mgev2__lb{left:calc(var(--u)*333);top:calc(var(--u)*236);font-size:calc(var(--u)*19);line-height:calc(var(--u)*25.5);font-weight:500;color:#ed6d6a;white-space:nowrap}
-/* Goal: supplied flow image, with breathing room inside the card */
-.mg-panel--goal{padding:14px 56px}
-.mg-panel--goal > img{display:block;width:100%;height:auto}
-@media (max-width:768px){.mg-panel--goal{padding:8px 10px}}
+/* Goal: loop between a regular call and Interactive Mode. One real component per card, light ground, room to breathe */
+.mgba{padding:0 32px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px rgba(28,20,27,.06)}
+.mgba__row{padding:28px 0 22px;--ln:#b3bac7}
+.mgba__row + .mgba__row{border-top:1px solid #eef0f4;padding:24px 0 26px}
+.mgba__hd{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.mgba__h{margin:0;font-size:16px;line-height:1.3;font-weight:600;letter-spacing:-.01em;color:var(--mg-card-title)}
+.mgba__flow{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 184px minmax(0,1fr);row-gap:10px;align-items:start}
+.mgba__tile{margin:0;grid-column:3;grid-row:1}
+.mgba__tile:first-of-type{grid-column:1}
+.mgba__tile--b{grid-column:1;grid-row:2}
+.mgba__tile--to{grid-row:1/3;margin-top:65px}
+.mgba__tile figcaption{margin:0;padding-top:8px;font-size:13.5px;line-height:20px;font-weight:600;letter-spacing:-.01em;text-align:center;color:var(--mg-card-title)}
+.mgba__v{zoom:.6;position:relative;height:200px;border-radius:16px;overflow:hidden;background:radial-gradient(70% 120% at 100% 20%,rgba(248,249,250,.8),rgba(248,249,250,0)),linear-gradient(180deg,#eceef2,#f2f4f6 48%,#f7f8f9)}
+/* one soft shadow lifts the screen off the ground, no halo */
+.mgba__v::before{content:"";position:absolute;left:50%;top:40px;width:166px;height:96px;margin-left:-83px;border-radius:30px;background:rgba(84,94,114,.36);filter:blur(22px)}
+.mgba__tile--to .mgba__v::before{top:46px;width:400px;height:84px;margin-left:-200px}
+.mgba__ph{position:absolute;left:50%;top:18px;width:158px;margin-left:-79px;box-sizing:border-box;padding:2px 2px 0;border-radius:24px 24px 0 0;background:rgba(255,255,255,.9);-webkit-mask-image:linear-gradient(to bottom,#000 74%,transparent 100%);mask-image:linear-gradient(to bottom,#000 74%,transparent 100%)}
+.mgba__ph img{display:block;width:100%;height:auto;border-radius:22px 22px 0 0;filter:saturate(.82)}
+.mgba__say{position:absolute;left:50%;top:114px;transform:translateX(-50%);padding:7px 13px;border-radius:6px;background:#2a2e37;color:#fff;font-family:Inter,Manrope,sans-serif;font-size:18px;line-height:22px;font-weight:500;white-space:nowrap;box-shadow:0 10px 24px -6px rgba(50,58,76,.35)}
+.mgba__ct{position:absolute;left:50%;top:160px;width:114px;height:auto;margin-left:-57px}
+.mgba__bar{position:absolute;left:50%;top:88px;width:248px;margin-left:-124px;display:flex;align-items:center;justify-content:space-between}
+.mgba__bar>img{display:block;width:58px;filter:drop-shadow(0 1px 3px rgba(50,58,76,.35));height:auto}
+.mgba__orb{display:block;box-sizing:border-box;width:46px;height:46px;margin-right:4px;padding:4px;border-radius:50%;background:#fff;box-shadow:0 10px 26px -4px rgba(50,58,76,.4)}
+.mgba__orb img{display:block;width:100%;height:100%;border-radius:50%}
+.mgba__cur{position:absolute;left:calc(50% + 104px);top:122px;width:27px;height:27px;filter:drop-shadow(0 3px 5px rgba(40,48,80,.25))}
+.mgba__hov{position:absolute;left:calc(50% - 170px);top:58px;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:rgba(255,255,255,.3)}
+.mgba__tile--to .mgba__cur{left:calc(50% - 165px);top:62px;width:26px;height:26px;filter:none}
+.mgba__tile--to .mgba__cur path{stroke:none}
+.mgba__v:has(.mgba__pn)::before{display:none}
+.mgba__pn{position:absolute;left:50%;top:0;width:328px;height:172px;margin-left:-164px;border-radius:0 0 36px 36px;box-sizing:border-box;border:3px solid rgba(255,255,255,.95);border-top:0;background:linear-gradient(180deg,#d6dae0 20%,#a3aab7);-webkit-mask-image:linear-gradient(to bottom,transparent 4%,#000 66%);mask-image:linear-gradient(to bottom,transparent 4%,#000 66%)}
+.mgba__say--2{top:46px}
+.mgba__btns{position:absolute;left:50%;top:106px;width:256px;margin-left:-128px;display:grid;grid-template-columns:1.7fr 1fr;gap:8px;font-family:Inter,Manrope,sans-serif}
+.mgba__btns i{padding:12px 0;border-radius:99px;background:#fff;font-style:normal;font-size:17.5px;line-height:1.2;font-weight:600;text-align:center;color:#16181d;box-shadow:0 10px 26px -4px rgba(50,58,76,.32)}
+.mgba__btns i + i{background:#2a2e37;color:#fff}
+.mgba__scr{position:absolute;left:50%;top:28px;width:400px;margin-left:-200px;height:auto;border-radius:16px 16px 0 0;-webkit-mask-image:linear-gradient(to bottom,#000 34%,transparent 71%);mask-image:linear-gradient(to bottom,#000 34%,transparent 71%)}
+.mgba__line{position:absolute;left:calc(50% - 92px);top:0;width:184px;height:auto;stroke:var(--ln);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.mgba__via{position:relative;grid-column:2;grid-row:1;height:120px;font-size:13px;line-height:18px;font-weight:500;text-align:center;color:var(--mg-card-title)}
+.mgba__via span{position:absolute;left:0;right:0;top:27px}
+.mgba__via span + span{top:77px;color:var(--mg-card-body)}
+.mgba .mgba__via--m{display:none}
+.mgba__two{position:absolute;inset:0;font-size:13px;line-height:18px;font-weight:500;color:var(--mg-card-title);pointer-events:none}
+.mgba__two span{position:absolute;left:calc(50% - 74px);width:112px;white-space:nowrap;text-align:center}
+.mgba__two span:nth-child(1){top:57px}
+.mgba__two span:nth-child(2){top:175px}
+/* the way out: one line from Interactive Mode back to the call, same stroke and arrowhead as the others */
+.mgba__out{position:absolute;left:calc(50% - 74px);top:219px;width:calc(74px + 92px + (100% - 184px)/4);height:24px;overflow:visible;stroke:var(--ln);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.mgba__two span:last-child{top:243px;width:148px;color:var(--mg-card-body)}
+@media (max-width:900px){
+.mgba{padding:0 18px}
+.mgba__row,.mgba__row + .mgba__row{padding:24px 0}
+.mgba__hd{flex-direction:column;align-items:flex-start;gap:12px;margin-bottom:18px}
+.mgba__flow{grid-template-columns:minmax(0,1fr);row-gap:0}
+.mgba__tile,.mgba__tile:first-of-type,.mgba__via{grid-column:1;grid-row:auto;margin-top:0}
+.mgba__line,.mgba__two{display:none}
+.mgba .mgba__tile--b{margin-top:14px}
+.mgba__row .mgba__via{left:0;height:auto;margin:14px 0;display:flex;justify-content:center;gap:20px}
+.mgba__row .mgba__via span{position:static}
+.mgba__via span::before{content:"\2193";margin-right:6px;color:var(--ln)}
+.mgba__via span + span::before{content:"\2191"}
+}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 @media (min-width:1025px){.mg-options{gap:20px}.mg-options .mg-option{padding:20px 16px}}
@@ -986,10 +1042,43 @@
           <span class="mg-label mg-label--chip">GOAL</span>
           <h2 class="mg-title">Help 50% of call users find and enter Interactive Mode.</h2>
         </div>
-        <p class="mg-body">Entry rate is the share of call users who enter Interactive Mode. The goal was to <strong>raise it from 13% to 50%.</strong></p>
+        <p class="mg-body">Entry rate is the share of call users who enter Interactive Mode. The goal was to <strong>raise it from 13% to 50%</strong> by giving users more than one way in and a clear way out.</p>
       </div>
-      <div class="mg-panel mg-panel--goal">
-        <img src="../../assets/images/mel-ai/goal-flow4.webp?v=1" width="3560" height="898" alt="Goal flow: 01 start a call, 02 find Interactive Mode, 03 enter and engage, 04 keep chatting. The design focus is steps 02 and 03." loading="lazy">
+      <div class="mgba">
+        <div class="mgba__row">
+          <div class="mgba__hd"><span class="mgw__chip mgw__chip--before">Before</span><h3 class="mgba__h">Voice only, with no clear way in or out</h3></div>
+          <div class="mgba__flow">
+            <svg class="mgba__line" viewBox="0 0 184 120" fill="none" aria-hidden="true"><path d="M18 52H166M160 46l6 6-6 6M166 70H18M24 64l-6 6 6 6"/></svg>
+            <figure class="mgba__tile">
+              <div class="mgba__v"><div class="mgba__ph"><img src="../../assets/images/mel-ai/goal-call/alec-call-ash.webp" alt="Call with Alec" loading="lazy"></div><span class="mgba__say">Let&rsquo;s start role-playing.</span><img class="mgba__ct" src="../../assets/images/mel-ai/goal-call/controls-call.webp" alt=""></div>
+              <figcaption>Regular call</figcaption>
+            </figure>
+            <div class="mgba__via"><span>Enter by voice</span><span>Exit by voice</span></div>
+            <figure class="mgba__tile">
+              <div class="mgba__v"><div class="mgba__ph"><img src="../../assets/images/mel-ai/goal-call/alec-mode-ash.webp" alt="The same call screen in Interactive Mode" loading="lazy"></div><span class="mgba__say">Let&rsquo;s stop role-playing.</span><img class="mgba__ct" src="../../assets/images/mel-ai/goal-call/controls.webp" alt=""></div>
+              <figcaption>Interactive Mode</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="mgba__row mgba__row--after">
+          <div class="mgba__hd"><span class="mgw__chip">After</span><h3 class="mgba__h">Users choose how to enter, with a clear way out</h3></div>
+          <div class="mgba__flow">
+            <svg class="mgba__line" viewBox="0 0 184 250" fill="none" aria-hidden="true"><path d="M18 82H120Q130 82 130 92V115Q130 125 140 125H166M18 168H120Q130 168 130 158V135Q130 125 140 125M160 119l6 6-6 6"/></svg>
+            <figure class="mgba__tile">
+              <div class="mgba__v"><div class="mgba__pn"></div><span class="mgba__say mgba__say--2">Let&rsquo;s have a fancy anniversary dinner tonight.</span><span class="mgba__btns"><i>Go on a date</i><i>Dismiss</i></span></div>
+            </figure>
+            <figure class="mgba__tile mgba__tile--b">
+              <div class="mgba__v"><div class="mgba__pn"></div><span class="mgba__bar"><img src="../../assets/images/mel-ai/live/entry-after-25.webp" alt=""><img src="../../assets/images/mel-ai/live/entry-after-26.webp" alt=""><i class="mgba__orb"><img src="../../assets/images/mel-ai/goal-call/orb.webp" alt=""></i></span><svg class="mgba__cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 3.8 20 9.6l-6.6 2.9-2.9 6.9z" fill="#fff" stroke="#333944" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+              <figcaption>Regular call</figcaption>
+            </figure>
+            <div class="mgba__two"><span>Enter by voice</span><span>Enter by button</span><svg class="mgba__out" fill="none" aria-hidden="true"><line x1="12" x2="100%" y1="16" y2="16" transform="translate(-12 0)"/><path d="M6 10l-6 6 6 6"/><svg x="100%" y="0" overflow="visible"><path d="M0 0V4Q0 16-12 16"/></svg></svg><span>Exit by back button</span></div>
+            <div class="mgba__via mgba__via--m"><span>Voice or button</span><span>Back button</span></div>
+            <figure class="mgba__tile mgba__tile--to">
+              <div class="mgba__v"><img class="mgba__scr" src="../../assets/images/mel-ai/goal-call/mode.webp" alt="Interactive mode screen with a back arrow and date choices" loading="lazy"><i class="mgba__hov"></i><svg class="mgba__cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 3.8 20 9.6l-6.6 2.9-2.9 6.9z" fill="#fff" stroke="#333944" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+              <figcaption>Interactive Mode</figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
     </div>
   </section>
