@@ -536,6 +536,85 @@
 
 @media (max-width:768px){.mgtt{grid-template-columns:1fr;gap:40px}.mgtt__c{padding:20px 20px 22px}.mgtt__i{height:160px}}
 </style>
+<style>
+/* Why It Matters: playable call -> free time runs out -> subscription sheet.
+   The call screen is built from the original Mel layers (live/entry-after-*, woman, sphere, twotone), only shorter. */
+.mwm{--ease:cubic-bezier(.22,.8,.3,1);--sp-sheet:cubic-bezier(.22,1.08,.36,1);display:flex;align-items:flex-start;gap:48px}
+@supports (transition-timing-function:linear(0,1)){.mwm{--sp-sheet:linear(0.0,0.0207,0.0735,0.1468,0.2316,0.3212,0.4106,0.4964,0.5763,0.649,0.7137,0.7703,0.819,0.8603,0.8947,0.923,0.9458,0.964,0.9781,0.9889,0.9969,1.0027,1.0066,1.0091,1.0105,1.0111,1.011,1.0106,1.0098,1.0089,1.008,1.007,1.006,1.0051,1.0042,1.0035,1.0028,1.0022,1.0017,1.0013,1.001,1.0007,1.0005,1.0003,1)}}
+.mwm > .mg-text{flex:1 1 0;min-width:0}
+.mwm__fig{position:relative;flex:0 0 50%;min-width:0;margin:0;container-type:inline-size}
+.mwm__panel{--p:calc(100cqw/480);--u:calc(var(--p)*.82);position:relative;height:calc(var(--p)*352);overflow:hidden;border-radius:24px;background:var(--mg-panel-top)}
+.mwm__ph{position:absolute;left:calc(var(--p)*40);bottom:0;width:calc(var(--u)*240);height:calc(var(--u)*385);border-radius:calc(var(--u)*16) calc(var(--u)*16) 0 0;box-shadow:0 0 0 calc(var(--u)*3) #fff9f9,0 12px 24px rgba(20,24,40,.16),0 2px 6px rgba(20,24,40,.08)}
+.mwm__scr{position:absolute;inset:0;overflow:hidden;isolation:isolate;clip-path:inset(0 round calc(var(--u)*16) calc(var(--u)*16) 0 0);border-radius:inherit;background:#fff9f9;font-family:Inter,sans-serif}
+.mwm__call{position:absolute;inset:0;background:#121212}
+.mwm__scr img,.mwm__scr video{position:absolute;display:block;max-width:none}
+.mwm__vid{transition:transform .8s var(--ease);left:calc(var(--u)*-11.56);top:0;width:calc(var(--u)*292.32);height:calc(var(--u)*519.68)}
+.mwm__foot{position:absolute;left:0;bottom:0;width:100%;height:calc(var(--u)*519.68)}
+.mwm__glow{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity 1.6s cubic-bezier(.45,0,.35,1);-webkit-mask-image:linear-gradient(to bottom,transparent 62%,#000 88%);mask-image:linear-gradient(to bottom,transparent 62%,#000 88%)}
+.mwm__scrim{transition:opacity 1.6s cubic-bezier(.45,0,.35,1)}
+.mwm.is-user .mwm__glow{opacity:1}
+.mwm.is-user .mwm__scrim{opacity:0}
+.mwm__glow img{left:calc(var(--u)*-20);top:calc(var(--u)*366);width:calc(var(--u)*280);height:calc(var(--u)*164.27);filter:blur(calc(var(--u)*37.33))}
+.mwm__ctl{position:absolute;inset:0;transform:translateY(calc(var(--u)*17))}
+.mwm__say{position:absolute;left:calc(var(--u)*19);right:calc(var(--u)*14);bottom:calc(var(--u)*58);margin:0;font-size:calc(var(--u)*16);line-height:calc(var(--u)*21);font-weight:700;letter-spacing:-.02em;color:#fff;text-shadow:0 calc(var(--u)*1) calc(var(--u)*6) rgba(0,0,0,.3);transition:opacity .45s ease}
+.mwm__say.is-out{opacity:0}
+.mwm__say span{animation:mwm-word .75s ease-out both;animation-delay:var(--d,0s)}
+@keyframes mwm-word{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:blur(0)}}
+/* sheet */
+.mwm__dim{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
+.mwm.is-sheet .mwm__dim{opacity:1;visibility:visible;transition:opacity .35s ease}
+.mwm.is-sheet .mwm__vid{transform:translateY(calc(var(--u)*-24))}
+.mwm__sheet{position:absolute;left:-1px;right:-1px;bottom:calc(var(--u)*-40);padding:0 calc(var(--u)*18) calc(var(--u)*54);box-sizing:border-box;border-radius:calc(var(--u)*18) calc(var(--u)*18) 0 0;background:#fff;color:#1c1b1c;transform:translateY(100%);visibility:hidden;transition:transform .45s cubic-bezier(.4,0,.8,.4),visibility 0s .45s}
+.mwm.is-sheet .mwm__sheet{transform:translateY(var(--y,0px));visibility:visible;transition:transform 1s var(--sp-sheet),visibility 0s}
+.mwm.is-drag .mwm__sheet{transition:none}
+.mwm__grab{cursor:grab;touch-action:none;margin:0 calc(var(--u)*-18);padding:calc(var(--u)*18) calc(var(--u)*44) calc(var(--u)*16) calc(var(--u)*18);user-select:none;-webkit-user-select:none}
+.mwm.is-drag .mwm__grab{cursor:grabbing}
+.mwm__h{margin:0;font-size:calc(var(--u)*15);line-height:calc(var(--u)*20);font-weight:700;letter-spacing:-.025em}
+.mwm__p{margin:calc(var(--u)*2) 0 0;font-size:calc(var(--u)*10.5);line-height:calc(var(--u)*14);font-weight:400;letter-spacing:-.01em;color:#6b7080}
+.mwm__x{position:absolute;top:calc(var(--u)*18);right:calc(var(--u)*18);width:calc(var(--u)*20);height:calc(var(--u)*20);display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:#f1f2f4;color:#6b7080;cursor:pointer}
+.mwm__x::after{content:"";position:absolute;inset:-8px}
+.mwm__x svg{width:calc(var(--u)*8);height:calc(var(--u)*8)}
+.mwm__plans{display:grid;gap:calc(var(--u)*8)}
+.mwm__plan{display:grid;grid-template-columns:1fr auto;align-items:center;width:100%;height:calc(var(--u)*40);padding:0 calc(var(--u)*14);border:0;border-radius:calc(var(--u)*8);background:#fff;color:#1c1b1c;font:600 calc(var(--u)*12)/calc(var(--u)*16) Inter,sans-serif;letter-spacing:-.015em;text-align:left;cursor:pointer;box-shadow:inset 0 0 0 1px #e3e4e8;transition:box-shadow .2s ease}
+.mwm__plan[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px #1c1b1c}
+.mwm__plan b{display:flex;align-items:center;gap:calc(var(--u)*6);font-weight:600}
+.mwm__plan em{padding:0 calc(var(--u)*5);border-radius:99px;background:#ffe4ef;color:#b81f66;font-size:calc(var(--u)*8.5);line-height:calc(var(--u)*14);font-style:normal;font-weight:600;letter-spacing:0}
+.mwm__plan > span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.mwm__plan i{font-style:normal;font-weight:400;font-size:calc(var(--u)*10);color:#6b7080}
+.mwm__cta{display:block;width:100%;height:calc(var(--u)*40);margin-top:calc(var(--u)*16);padding:0;border:0;border-radius:99px;background:#1c1b1c;color:#fff;font:600 calc(var(--u)*12.5)/1.3 Inter,sans-serif;letter-spacing:-.01em;font-variant-numeric:tabular-nums;cursor:pointer;transition:transform .25s ease,background .2s ease}
+.mwm__fine{margin:calc(var(--u)*8) 0 0;font-size:calc(var(--u)*9.5);line-height:calc(var(--u)*12);text-align:center;color:#6b7080}
+@media (hover:hover){.mwm__cta:hover{background:#343235}.mwm__x:hover{background:#e6e7eb}}
+.mwm__cta:active{transform:scale(.98)}
+.mwm button:focus-visible{outline:2px solid var(--mg-blue);outline-offset:2px}
+/* annotation: same dashed connector + coral bar as the other callouts */
+.mwm__note{position:absolute;z-index:3;left:calc(100cqw/480*(40 + 196.8 + 3));top:calc(100cqw/480*196);display:flex;align-items:center;margin:0;pointer-events:none}
+.mwm__note::before{content:"";flex:none;width:calc(100cqw/480*22);border-top:1.5px dashed var(--mg-accent);opacity:.7;clip-path:inset(-2px 100% -2px 0);transition:clip-path .35s ease-out}
+.mwm__note i{flex:none;align-self:stretch;width:2px;margin-right:10px;background:var(--mg-accent);transform:scaleY(0);transition:transform .5s var(--ease) .22s}
+.mwm__note span{padding:3px 0;font-size:13px;line-height:1.45;color:var(--mg-card-body);white-space:nowrap;opacity:0;transform:translateX(-6px);transition:opacity .5s ease .34s,transform .6s var(--ease) .34s}
+.mwm__note b{display:block;font-weight:600;color:var(--mg-card-title)}
+.mwm.is-note .mwm__note::before{clip-path:inset(-2px 0 -2px 0)}
+.mwm.is-note .mwm__note i{transform:none}
+.mwm.is-note .mwm__note span{opacity:1;transform:none}
+.mwm:not(.is-note) .mwm__note *,.mwm:not(.is-note) .mwm__note::before{transition-duration:.18s;transition-delay:0s}
+.mwm__re{position:absolute;z-index:4;right:32px;top:28px;width:32px;height:32px;display:grid;place-items:center;padding:0;border:0;border-radius:50%;background:none;color:var(--mg-card-body);cursor:pointer;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s .25s}
+.mwm.is-done .mwm__re{opacity:1;visibility:visible;transition:opacity .25s ease}
+.mwm__re svg{width:16px;height:16px;transition:transform .5s var(--ease)}
+.mwm__re:hover svg{transform:rotate(-60deg)}
+@media (max-width:1100px){
+  .mwm{flex-direction:column;align-items:stretch;gap:32px}
+  .mwm > .mg-text,.mwm__fig{flex:none}
+  .mwm__fig{width:100%;max-width:640px}
+}
+@container (max-width:419px){
+  .mwm__panel{--u:.9px;height:373px}
+  .mwm__ph{left:calc(50% - 108px)}
+  .mwm__note{position:static;margin-top:16px}
+  .mwm__note::before{display:none}
+  .mwm__re{right:0;top:auto;bottom:0;width:44px;height:44px}
+}
+@media (max-width:768px){.mwm__panel{border-radius:16px}}
+@media (prefers-reduced-motion:reduce){.mwm *,.mwm *::before,.mwm *::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body class="page-mel-ai mg-page">
 
@@ -824,24 +903,50 @@
 
   <!-- Why It Mattered -->
   <section class="mg-section">
-    <div class="mg-container mg-stack">
+    <div class="mg-container">
+      <div class="mwm" id="mwm">
       <div class="mg-text">
         <div class="mg-head">
           <span class="mg-label mg-label--chip">WHY IT MATTERS</span>
-          <h2 class="mg-title">Mel's subscription plan needed longer calls,<br class="lt-br"> and the longest calls were in Interactive Mode.</h2>
+          <h2 class="mg-title">Users enjoyed longer calls in Interactive Mode, and longer calls could grow subscriptions.</h2>
         </div>
-        <p class="mg-body">To support a subscription, we aimed to raise average call time from 5 to 10 minutes. <strong>90.1% of conversations over 30 minutes were role-play in Interactive Mode</strong>, so low entry was also holding back our best opportunity for longer calls.</p>
+        <p class="mg-body"><strong>90.1% of calls over 30 minutes were in Interactive Mode.</strong> Mel planned to offer a subscription when free time ran out, so longer calls meant more users would see it. We aimed to raise average call time from 5 to 10 minutes.</p>
       </div>
-      <div class="mg-row">
-        <div class="mg-panel mg-panel--line">
-          <img src="../../assets/images/mel-ai/insight-time.svg" width="626" height="380" alt="Average conversation time in user testing: 10 min target vs 5 min actual" loading="lazy">
-        </div>
-        <div class="mg-panel mg-panel--line mgev2">
-          <img src="../../assets/images/mel-ai/insight-analysis-notext.svg" width="626" height="380" alt="" loading="lazy">
-          <p class="mgev2__t">Of all <b>30+ minute</b> conversations in the app</p>
-          <p class="mgev2__lb">Role-playing through<br>Interactive Mode</p>
-          <span class="visually-hidden">90.1% of all 30+ minute conversations were role-playing through Interactive Mode</span>
-        </div>
+      <figure class="mwm__fig">
+          <div class="mwm__panel" role="group" aria-label="Playable prototype: a user is telling Isabel a story when the free call time runs out, and a subscription sheet opens over the dimmed call">
+            <div class="mwm__ph">
+              <div class="mwm__scr">
+                <div class="mwm__call" aria-hidden="true">
+                  <video class="mwm__vid" muted loop playsinline preload="auto"><source src="../../assets/images/thumb-mel/woman.webm" type="video/webm"><source src="../../assets/images/thumb-mel/woman.mp4" type="video/mp4"></video>
+                  <div class="mwm__foot">
+                    <img class="mwm__scrim" src="../../assets/images/mel-ai/live/entry-after-24.webp" alt="" style="left:calc(var(--u)*0);top:calc(var(--u)*442.88);width:calc(var(--u)*240);height:calc(var(--u)*77)">
+                    <div class="mwm__glow"><img src="../../assets/images/mel-ai/anim/twotone.webp" alt=""></div>
+                    <div class="mwm__ctl"><img src="../../assets/images/mel-ai/live/entry-after-25.webp" alt="" style="left:calc(var(--u)*9.98);top:calc(var(--u)*459.52);width:calc(var(--u)*33.5);height:calc(var(--u)*35)">
+                    <img src="../../assets/images/mel-ai/live/entry-after-26.webp" alt="" style="left:calc(var(--u)*103.1);top:calc(var(--u)*459.52);width:calc(var(--u)*33.5);height:calc(var(--u)*35)">
+                    <video muted loop playsinline preload="auto" style="left:calc(var(--u)*203.9);top:calc(var(--u)*467.2);width:calc(var(--u)*17.92);height:calc(var(--u)*17.92);border-radius:50%;object-fit:cover"><source src="../../assets/images/thumb-mel/sphere.webm" type="video/webm"><source src="../../assets/images/thumb-mel/sphere.mp4" type="video/mp4"></video>
+                    <img src="../../assets/images/mel-ai/live/entry-after-27.webp" alt="" style="left:calc(var(--u)*202.62);top:calc(var(--u)*465.91);width:calc(var(--u)*20.5);height:calc(var(--u)*20.5)"></div>
+                  </div>
+                  <img src="../../assets/images/mel-ai/live/entry-after-23.webp" alt="" style="left:calc(var(--u)*0);top:calc(var(--u)*0);width:calc(var(--u)*240);height:calc(var(--u)*77)">
+                  <img src="../../assets/images/mel-ai/live/entry-after-30.webp" alt="" style="left:calc(var(--u)*0);top:calc(var(--u)*0);width:calc(var(--u)*240);height:calc(var(--u)*56.5)">
+                  <p class="mwm__say"></p>
+                </div>
+                <div class="mwm__dim"></div>
+                <div class="mwm__sheet">
+                  <div class="mwm__grab"><p class="mwm__h">Keep talking to Isabel</p><p class="mwm__p">Your free time is up for today.</p></div>
+                  <button class="mwm__x" type="button" aria-label="Close"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="m1.5 1.5 7 7m0-7-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+                  <div class="mwm__plans">
+                    <button class="mwm__plan" type="button" aria-pressed="true" data-fine="$59.99 billed yearly. Cancel anytime."><span><b>Yearly <em>Save 50%</em></b></span><span>$4.99<i>/mo</i></span></button>
+                    <button class="mwm__plan" type="button" aria-pressed="false" data-fine="Billed monthly. Cancel anytime."><span><b>Monthly</b></span><span>$9.99<i>/mo</i></span></button>
+                  </div>
+                  <button class="mwm__cta" type="button">Subscribe</button>
+                  <p class="mwm__fine" aria-live="polite">$59.99 billed yearly. Cancel anytime.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="mwm__re" type="button" aria-label="Replay the call"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8a5 5 0 1 0 1.6-3.7M3 2.6v2.6h2.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <figcaption class="mwm__note"><i></i><span><b>Planned subscription</b>Shown when free time ends</span></figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -854,13 +959,13 @@
           <span class="mg-label mg-label--chip">TRADE-OFF</span>
           <h2 class="mg-title mg-title--tight">The entry had to be easy to spot,<br class="lt-br"> without getting in the way of the call.</h2>
         </div>
-        <p class="mg-body">Mel's minimal UI is what makes calls feel real, and with PMs, we agreed that seamless conversation could not be compromised. But users can't enter a mode they can't see, so <span class="mg-key">my job was to find an entry they notice without breaking the call.</span></p>
+        <p class="mg-body">With PMs and ML engineers, we agreed that seamless conversation could not be compromised. But I argued that fewer steps don't always make a better experience. <span class="mg-key">An extra step is worth it if it helps users discover Interactive Mode.</span></p>
       </div>
       <div class="mgtt">
         <div class="mgtt__c">
           <div class="mgtt__i"><img src="../../assets/images/mel-ai/tradeoff/call.webp?v=4" width="485" height="500" alt="A quiet video call with a minimal interface" loading="lazy"></div>
           <h3 class="mgtt__t">Keep the call immersive.</h3>
-          <p class="mgtt__d">Maintain a minimal UI so calls feel real.</p>
+          <p class="mgtt__d">Maintain a minimal UI and avoid unnecessary interruptions.</p>
         </div>
         <div class="mgtt__c">
           <div class="mgtt__i"><img src="../../assets/images/mel-ai/tradeoff/mode.webp?v=4" width="635" height="500" alt="An Interactive Mode button being tapped during a call" loading="lazy"></div>
@@ -1365,5 +1470,63 @@ eB.addEventListener('click',function(){manual(true)});bB.addEventListener('click
 if('IntersectionObserver' in window&&!reduce){new IntersectionObserver(function(en){vis=en[0].isIntersecting;if(vis&&auto)cycle();else if(!vis&&auto){clr();go(false);off()}},{threshold:.5}).observe(r)}
 })();</script>
 <script>document.querySelectorAll('.mgb__ph video,.mgw video').forEach(function(v){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}})</script>
+<script>
+/* Why It Matters prototype: plays once when it scrolls into view, then rests on the subscription sheet.
+   Subscribe, plan choice, close, tapping the dim, dragging the sheet down and replay all work. */
+(function () {
+  var r = document.getElementById('mwm'); if (!r) return;
+  var $ = function (s) { return r.querySelector(s); };
+  var say = $('.mwm__say'), sheet = $('.mwm__sheet'), grab = $('.mwm__grab'), panel = $('.mwm__panel'),
+      plans = r.querySelectorAll('.mwm__plan'), vids = r.querySelectorAll('video');
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches, T = [], started = false;
+  function at(ms, f) { T.push(setTimeout(f, ms)); }
+  function on(c, v) { r.classList.toggle(c, v); }
+  function clear() { T.forEach(clearTimeout); T = []; }
+  function speak(text, gap) {
+    say.textContent = ''; say.classList.remove('is-out');
+    text.split(' ').forEach(function (w, i) {
+      var s = document.createElement('span'); s.textContent = w; s.style.setProperty('--d', i * gap + 'ms');
+      if (i) say.appendChild(document.createTextNode(' ')); say.appendChild(s);
+    });
+  }
+  function hush() { say.classList.add('is-out'); }
+  function open() { sheet.style.removeProperty('--y'); on('is-sheet', true); on('is-user', false); at(620, function () { on('is-note', true); }); at(1300, function () { on('is-done', true); }); }
+  function close() { on('is-note', false); on('is-sheet', false); sheet.style.removeProperty('--y'); }
+  function play() {
+    clear(); close(); on('is-user', false); on('is-done', false); hush();
+    at(700, function () { speak('So, what happened at the show last night?', 90); });
+    at(3500, hush);
+    at(3600, function () { on('is-user', true); });
+    at(4500, function () { speak('Okay, so he pulls me up on stage and\u2026', 230); });
+    at(8000, open);
+  }
+  function after(line) {
+    clear(); close(); on('is-user', false); on('is-done', false); hush();
+    at(800, function () { speak(line, 90); });
+    at(2600, function () { on('is-done', true); });
+  }
+  function dismiss() { after('You owe me the ending tomorrow.'); }
+  $('.mwm__cta').addEventListener('click', function () { after('Okay, back to the stage. What did he do?'); });
+  $('.mwm__dim').addEventListener('click', dismiss);
+  $('.mwm__x').addEventListener('click', dismiss);
+  $('.mwm__re').addEventListener('click', play);
+  plans.forEach(function (p) { p.addEventListener('click', function () { plans.forEach(function (q) { q.setAttribute('aria-pressed', q === p); }); $('.mwm__fine').textContent = p.dataset.fine; }); });
+  /* drag with a rubber band upwards; past the threshold it dismisses, otherwise it springs back */
+  var y0 = null, dy = 0;
+  grab.addEventListener('pointerdown', function (e) { y0 = e.clientY; dy = 0; grab.setPointerCapture(e.pointerId); on('is-drag', true); });
+  grab.addEventListener('pointermove', function (e) {
+    if (y0 === null) return; dy = e.clientY - y0;
+    sheet.style.setProperty('--y', (dy > 0 ? dy : -Math.min(26, Math.sqrt(-dy) * 2.6)) + 'px');
+  });
+  function drop() { if (y0 === null) return; y0 = null; on('is-drag', false); void sheet.offsetWidth; if (dy > 60) dismiss(); else sheet.style.setProperty('--y', '0px'); }
+  grab.addEventListener('pointerup', drop); grab.addEventListener('pointercancel', drop);
+  if (still || !('IntersectionObserver' in window)) { on('is-sheet', true); on('is-note', true); return; }
+  new IntersectionObserver(function (e) {
+    var v = e[e.length - 1].isIntersecting;
+    vids.forEach(function (x) { if (v) { var p = x.play(); if (p && p.catch) p.catch(function () {}); } else x.pause(); });
+    if (v && !started) { started = true; play(); }
+  }, { threshold: 0.45 }).observe(panel);
+})();
+</script>
 </body>
 </html>
