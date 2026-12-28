@@ -776,6 +776,92 @@ body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-
 }
 @media (max-width:768px){.mwm__panel{border-radius:16px}}
 @media (prefers-reduced-motion:reduce){.mwm *,.mwm *::before,.mwm *::after{animation:none!important;transition:none!important}}
+/* Solution 2: what the AI understands, how it suggests, when it steps in */
+.s2 .mgw__card>.mgw__cap{max-width:350px;margin-top:auto}
+.s2 .mg-label.s2k{color:var(--mg-muted)}
+.s2p{display:inline-flex;gap:10px;padding:8px 13px;border-radius:8px;background:#fff;color:var(--mg-card-title);font:500 13px/18px Inter,Manrope,sans-serif;letter-spacing:-.01em;text-align:left;box-shadow:0 10px 22px -8px rgba(50,58,76,.24)}
+.s2p--you{background:#59647b;color:#fff}
+.s2p i{flex:none;width:24px;font-style:normal;color:#7f8796}.s2p--you i{color:#c3c9d5}
+.s2p em{font-style:normal;color:var(--mg-accent-ink)}
+/* what */
+.s2r{position:relative;width:100%;max-width:420px;height:316px}
+.s2r-card{gap:20px;padding:22px 24px 24px}
+.s2r-card .s2r{transform:scale(.86);margin:-22px 0}
+.s2r__field,.s2r__core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%}
+.s2r__field{width:300px;height:300px;border:1px dashed #cdd3dd;box-sizing:border-box}
+.s2r__core{display:grid;place-items:center;width:104px;height:104px;background:linear-gradient(160deg,#f99b95,#f0736f);color:#fff;font-size:14px;line-height:19px;font-weight:600;text-align:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 14px 28px -10px rgba(240,115,111,.6)}
+.s2r__say{position:absolute;box-sizing:border-box;width:158px;padding:11px 14px 12px;border-radius:12px;font:500 13px/18px Inter,Manrope,sans-serif;letter-spacing:-.01em;color:#949ba8;background:rgba(255,255,255,.55)}
+.s2r--direct .s2r__field{width:300px;height:300px;border:0;background:radial-gradient(closest-side,rgba(255,168,163,.52) 0,rgba(255,176,172,.44) 30%,rgba(255,192,190,.32) 46%,rgba(255,210,210,.24) 60%,rgba(255,228,229,.22) 74%,rgba(255,242,243,.20) 87%,rgba(255,250,250,0) 100%)}
+.s2r--direct .s2r__core{width:92px;height:92px;font-size:13px;line-height:18px;color:#a94442;background:linear-gradient(165deg,#fff6f5,#ffe6e4);box-shadow:0 0 0 1px rgba(255,255,255,.9),0 6px 18px -6px rgba(235,110,106,.3)}
+.s2r__ring{position:absolute;left:50%;top:50%;width:300px;height:300px;transform:translate(-50%,-50%);box-sizing:border-box;border:1px solid #cfd4dd;border-radius:50%;-webkit-mask-image:linear-gradient(#000 12%,transparent 66%);mask-image:linear-gradient(#000 12%,transparent 66%)}
+.s2r__ring--in{width:216px;height:216px;border-color:#dcc9ce;opacity:.6}
+.s2r__out{position:absolute;left:50%;top:12px;transform:translate(-50%,-50%);padding:0 10px;background:var(--mg-panel-top);font-size:12px;line-height:16px;font-weight:500;color:var(--mg-value);white-space:nowrap}
+.s2r--direct .s2r__say{width:auto;height:27px;padding:0 11px;border-radius:9px;font-size:11px;line-height:27px;letter-spacing:0;white-space:nowrap;color:#666971;background:linear-gradient(100deg,rgba(255,255,255,.92),rgba(255,255,255,.6) 55%,rgba(255,255,255,.14));-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 8px 20px -6px rgba(70,60,80,.12)}
+.s2r--direct .s2r__say--1{background:linear-gradient(100deg,rgba(255,255,255,.96),rgba(255,255,255,.84) 55%,rgba(255,255,255,.56));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.s2r__say--1{left:calc(50% - 27px);top:195px;transform:translateX(-50%)}.s2r__say--2{left:calc(50% + 23px);top:228px;transform:translateX(-50%)}.s2r__say--3{left:calc(50% - 12px);top:261px;transform:translateX(-50%)}
+.s2r--on .s2r__field{width:300px;height:300px;border:0;background:radial-gradient(closest-side,rgba(255,128,124,.50) 0,rgba(255,138,134,.42) 34%,rgba(255,152,149,.31) 58%,rgba(255,168,165,.22) 80%,rgba(255,180,177,.17) 100%);box-shadow:0 0 60px 6px rgba(255,150,146,.16)}
+.s2r--on .s2r__field::before{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);-webkit-mask-image:conic-gradient(transparent 17deg,#000 17deg 343deg,transparent 343deg);mask-image:conic-gradient(transparent 17deg,#000 17deg 343deg,transparent 343deg)}
+.s2r__wave{position:absolute;left:50%;top:50%;width:226px;height:226px;transform:translate(-50%,-50%);border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.34),rgba(255,255,255,.04) 80%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.62)}
+.s2r__wave--in{width:158px;height:158px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.8)}
+.s2r--on .s2r__core{width:112px;height:112px;font-size:12.5px;line-height:17.5px;letter-spacing:-.035em;color:#fff;background:linear-gradient(165deg,#ff8b86,#f76e6a);box-shadow:0 0 0 1px rgba(255,255,255,.5),0 6px 18px -6px rgba(235,90,86,.45)}
+.s2r__in{position:absolute;left:50%;top:12px;transform:translate(-50%,-50%);font-size:12px;line-height:16px;font-weight:500;color:#b0423f;white-space:nowrap}
+.s2r--on .s2r__say{width:auto;height:27px;padding:0 11px;border-radius:9px;font:500 11px/27px Inter,Manrope,sans-serif;letter-spacing:0;white-space:nowrap;color:#666971;background:linear-gradient(100deg,rgba(255,255,255,.96),rgba(255,255,255,.86) 55%,rgba(255,255,255,.64));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 8px 20px -6px rgba(120,60,70,.14)}
+.s2r--on .s2r__say--tl{left:30px;top:47px;bottom:auto}.s2r--on .s2r__say--tr{left:auto;right:30px;top:80px;bottom:auto}.s2r--on .s2r__say--bl{left:58px;top:207px;bottom:auto}.s2r--on .s2r__say--br{left:auto;right:58px;top:240px;bottom:auto}
+.s2r--on .s2r__say{color:#5b5e66;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;isolation:isolate;--to:right}
+.s2r--on .s2r__say--tr,.s2r--on .s2r__say--br{--to:left}
+.s2r--on .s2r__say:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:9px;background:rgba(255,255,255,.95);box-shadow:inset 0 0 0 1px #fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(to var(--to),#000 28%,rgba(0,0,0,.72) 58%,rgba(0,0,0,.3) 100%);mask-image:linear-gradient(to var(--to),#000 28%,rgba(0,0,0,.72) 58%,rgba(0,0,0,.3) 100%)}
+.s2r--on .s2r__say:after{content:"";position:absolute;z-index:-2;inset:9px 6px -7px;border-radius:9px;background:linear-gradient(to var(--to),rgba(120,60,70,.17),rgba(120,60,70,.12) 55%,rgba(120,60,70,.08));filter:blur(8px)}
+.s2r--direct .s2r__say,.s2r--direct .s2r__say--1{color:#63666e;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;isolation:isolate}
+.s2r--direct .s2r__say:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:9px;background:rgba(255,255,255,.95);box-shadow:inset 0 0 0 1px #fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(to right,#000 28%,rgba(0,0,0,.72) 58%,rgba(0,0,0,.36) 100%);mask-image:linear-gradient(to right,#000 28%,rgba(0,0,0,.72) 58%,rgba(0,0,0,.36) 100%)}
+.s2r--direct .s2r__say:after{content:"";position:absolute;z-index:-2;inset:9px 6px -7px;border-radius:9px;background:linear-gradient(to right,rgba(80,66,84,.15),rgba(80,66,84,.07) 50%,rgba(80,66,84,.025));filter:blur(8px)}
+.s2r--on .s2r__field,.s2r__wave{transition:transform .8s cubic-bezier(.22,.8,.3,1),opacity .8s ease}.s2r__wave{transition-delay:.12s}.s2r__wave--in{transition-delay:0s}.s2r--on .s2r__field{transition-delay:.24s}
+.s2r__in{transition:opacity .5s ease .55s}
+.s2r--on .s2r__say{transition:opacity .5s ease .7s,transform .6s cubic-bezier(.22,.8,.3,1) .7s}
+.s2r--on .s2r__say--tr{transition-delay:.88s}.s2r--on .s2r__say--bl{transition-delay:1.06s}.s2r--on .s2r__say--br{transition-delay:1.24s}
+.s2r--on.is-wait>*{transition:none}
+.s2r--on.is-wait .s2r__field,.is-wait .s2r__wave{opacity:0;transform:translate(-50%,-50%) scale(.5)}.is-wait .s2r__in{opacity:0}.s2r--on.is-wait .s2r__say{opacity:0;transform:translateY(6px)}
+/* how */
+.s2h{position:relative;width:220px;--k:1.4865}
+.s2h--before .mgc__still{filter:grayscale(.75) brightness(1.12);opacity:.5}
+.s2h__talk{position:absolute;z-index:6;left:50%;margin:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:max-content}
+.s2h--before .s2h__talk{top:276px;width:284px}
+.s2h--before .s2p--you{align-self:flex-end}
+.s2h--after .s2h__talk{top:266px;margin-left:48px}
+.s2h__say{position:absolute;z-index:2;left:calc(var(--u)*20);top:calc(var(--u)*396);margin:0;font:700 calc(var(--u)*16)/calc(var(--u)*21) Inter,sans-serif;letter-spacing:-.02em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35);white-space:nowrap}
+.s2h--after .s2h__talk{animation:s2-you 9s ease-out infinite}
+.s2h--after .s2h__say,.s2h--after .s2h__fab{animation:s2-ai 9s ease-out infinite}
+@keyframes s2-you{0%,6%{opacity:0;translate:0 8px}11%,92%{opacity:1;translate:0 0}97%,100%{opacity:0;translate:0 0}}
+@keyframes s2-ai{0%,26%{opacity:0;translate:0 8px}32%,92%{opacity:1;translate:0 0}97%,100%{opacity:0;translate:0 0}}
+/* when */
+.s2w{position:relative;display:grid;grid-template-columns:124px minmax(0,1fr) minmax(0,1fr) minmax(0,1.34fr);grid-template-rows:auto auto auto;row-gap:12px;padding:24px;border-radius:24px;background:var(--mg-panel-top)}
+.s2w p{margin:0}
+.s2w__m{display:contents}
+.s2w__k{z-index:1;grid-column:1;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-left:24px;font-size:14px;line-height:1.4;font-weight:600;color:var(--mg-card-title)}
+.s2w__k--you{grid-row:1;align-self:center;font-weight:400;color:var(--mg-card-body)}.s2w__k--b{grid-row:2;align-self:center}.s2w__k--a{grid-row:3;align-self:center}
+.s2w__bg{grid-column:1/-1;border-radius:18px}
+.s2w__bg--b{grid-row:2;background:#eceef2}
+.s2w__bg--a{grid-row:3;background:radial-gradient(70% 110% at 100% 100%,rgba(255,140,164,.18),rgba(255,140,164,0) 72%),#fff;box-shadow:0 18px 36px -24px rgba(50,58,76,.25)}
+.s2w__you,.s2w__b,.s2w__a{z-index:1;grid-column:var(--c);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:13px;line-height:19px;color:var(--mg-card-body)}
+.s2w__you{grid-row:1;padding-bottom:10px}.s2w__b{grid-row:2;padding:30px 0}.s2w__a{grid-row:3;padding:28px 0}
+.s2w__b .s2p{color:var(--mg-card-body);box-shadow:0 8px 18px -10px rgba(50,58,76,.24)}
+.s2w__a b{display:block;font-size:14px;line-height:20px;font-weight:600;color:var(--mg-card-title)}
+.s2w__a--on>b{color:var(--mg-accent-ink)}
+.s2w__fork{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;text-align:center}
+.s2w__btn{position:relative;display:block;margin-bottom:26px;padding:0 16px;border-radius:99px;background:#fff;color:#1c1b1c;font:600 13px/36px Inter,Manrope,sans-serif;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 10px 22px -8px rgba(50,58,76,.32),0 0 0 1px rgba(28,27,28,.05)}
+.s2w__btn--no{background:#2a2a2d;color:#fff}
+.s2w__btn::after{content:"";position:absolute;left:50%;top:calc(100% + 6px);height:14px;border-left:1.5px solid #cfd4dd}
+@media (max-width:1100px){
+  .s2w{display:flex;flex-direction:column;gap:12px;padding:20px}
+  .s2w__k,.s2w__bg{display:none}
+  .s2w__m{display:grid;grid-template-columns:1fr;border-radius:18px;background:#fff;padding:20px;gap:14px}
+  .s2w__you,.s2w__b,.s2w__a{grid-column:1;grid-row:auto;padding:0;align-items:flex-start;text-align:left}
+  .s2w__b,.s2w__a{position:relative;padding-left:64px;min-height:34px}
+  .s2w__b::before,.s2w__a::before{content:"Before";position:absolute;left:0;top:8px;font:500 12px/18px 'DM Mono',monospace;color:var(--mg-card-body)}
+  .s2w__a::before{content:"After";top:1px;color:var(--mg-accent-ink)}
+  .s2w__b .s2p{background:#f1f3f6;box-shadow:none}
+}
+@media (max-width:480px){.s2w__a--on{padding-left:0}.s2w__a--on>b{padding-left:64px}.s2w__fork{width:100%}.s2w__fork p{text-align:center}.s2r{transform:scale(.86);margin:-22px 0;width:calc(100% + 44px)}.s2r--direct .s2r__say,.s2r--on .s2r__say{font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){.s2h--after .s2h__talk,.s2h--after .s2h__say,.s2h--after .s2h__fab{animation:none}}
 </style>
 </head>
 <body class="page-mel-ai mg-page">
@@ -1303,52 +1389,113 @@ body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-
   </section>
 
   <!-- Design Solution 2: start through conversation -->
-  <section class="mg-solution">
+  <section class="mg-solution s2">
     <div class="mg-container mg-solution__inner">
+      <div class="mg-text mg-text--g20">
+        <div class="mg-head mg-head--g12">
+          <span class="mg-label mg-label--chip">SOLUTION 2. MORE NATURAL TO START</span>
+          <h2 class="mg-title mg-title--tight">I let users start Interactive Mode by talking naturally,<br class="lt-br"> not by saying a set phrase.</h2>
+        </div>
+        <p class="mg-body">Users found the AI's spoken instructions awkward. I worked with ML engineers to rethink what AI understands, how it suggests, and when it steps in.</p>
+      </div>
+
       <div class="mg-stack">
         <div class="mg-text mg-text--g20">
           <div class="mg-head mg-head--g12">
-            <span class="mg-label mg-label--chip">SOLUTION 2. MORE NATURAL TO START</span>
-            <h2 class="mg-title mg-title--tight">I let a natural conversation open the mode.</h2>
+            <span class="mg-label mg-label--chip s2k">WHAT AI UNDERSTANDS</span>
+            <h2 class="mg-title" style="text-wrap:balance">From explicit requests to broader conversational intent</h2>
           </div>
-          <p class="mg-body">Before, users had to repeat a phrase the AI gave them. I pushed to widen what the AI recognizes, so users can speak the way they already do and the AI adapts to them.</p>
+          <p class="mg-body">Previously, the AI relied on explicit requests to trigger Interactive Mode. I broadened the prompt criteria to recognize natural expressions about situations, roles, outfits, and places.</p>
+        </div>
+        <div class="mgw mgw--even">
+          <div class="mgw__card s2r-card">
+            <span class="mgw__chip mgw__chip--before">Before</span>
+            <div class="s2r s2r--direct"><span class="s2r__ring"></span><span class="s2r__ring s2r__ring--in"></span><span class="s2r__out">Not recognized</span><span class="s2r__field"></span><span class="s2r__core">Explicit<br>requests</span><span class="s2r__say s2r__say--1">Let&rsquo;s role-play now.</span><span class="s2r__say s2r__say--2">I want to try Interactive Mode.</span><span class="s2r__say s2r__say--3">Let&rsquo;s go on a date at the beach.</span></div>
+            <p class="mgw__cap"><strong>Narrow understanding</strong><br>The AI only recognized explicit&nbsp;requests.</p>
+          </div>
+          <div class="mgw__card s2r-card">
+            <span class="mgw__chip">After</span>
+            <div class="s2r s2r--on"><span class="s2r__field"></span><span class="s2r__wave"></span><span class="s2r__wave s2r__wave--in"></span><span class="s2r__in">Recognized</span><span class="s2r__core">Conversational<br>intent</span><span class="s2r__say s2r__say--tl">I wish we could watch the sunset.</span><span class="s2r__say s2r__say--tr">You&rsquo;d make a great rock star.</span><span class="s2r__say s2r__say--bl">You&rsquo;d look good in a suit.</span><span class="s2r__say s2r__say--br">I miss that caf&eacute; in Paris.</span></div>
+            <p class="mgw__cap" style="max-width:380px"><strong>Broader understanding</strong><br>AI recognizes potential intent beyond explicit&nbsp;requests.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mg-stack">
+        <div class="mg-text mg-text--g20">
+          <div class="mg-head mg-head--g12">
+            <span class="mg-label mg-label--chip s2k">HOW AI SUGGESTS</span>
+            <h2 class="mg-title">Suggestions that don&rsquo;t interrupt the conversation</h2>
+          </div>
+          <p class="mg-body">I replaced the spoken instruction with a floating button that fits what the user just said.</p>
         </div>
         <div class="mgw mgw--even">
           <div class="mgw__card">
             <span class="mgw__chip mgw__chip--before">Before</span>
-            <div class="mgw__row">
-              <div class="mgw__dev">
-                <div class="mgc"><img class="mgc__still" src="../../assets/images/mel-ai/entry-before-hint.webp" width="480" height="1039" alt="Before: call screen where the AI's subtitle says, If the chat gets boring, we can jump into role-playing! Just try saying Let's role-playing" loading="lazy"></div>
-              </div>
+            <div class="s2h s2h--before">
+              <div class="mgc"><img class="mgc__still" src="../../assets/images/mel-ai/entry-before.webp" width="466" height="1014" alt="Before: a call with Alec, with no suggestion on screen" loading="lazy"></div>
+              <p class="s2h__talk"><span class="s2p"><i>AI</i><span>If you want to go on a date,<br>say <em>&ldquo;Let&rsquo;s go on a date.&rdquo;</em></span></span><span class="s2p s2p--you"><i>You</i><span>Let&rsquo;s go on a date.</span></span></p>
             </div>
-            <div class="mgt__info"><p class="mgt__lead">Users had to say the AI's words.</p><dl class="mgt__spec mgt__spec--ai"><dt>Hears</dt><dd>A direct request to role-play</dd><dt>Offers</dt><dd>A spoken hint with a phrase to repeat</dd></dl></div>
+            <p class="mgw__cap"><strong>Users adapt to the AI</strong><br>They had to stop chatting and repeat a set phrase.</p>
           </div>
           <div class="mgw__card">
             <span class="mgw__chip">After</span>
-            <div class="mgw__row">
-              <div class="mgw__dev">
+            <div class="s2h s2h--after" role="img" aria-label="After: the user says, I wish we could watch the sunset together. Isabel answers, That would be lovely, and a floating button with Go on a date and Dismiss appears at the same time">
                 <div class="mg-live mgl"><div class="mgl__clip"><div class="mg-live__stage">
                 <div class="mg-live__clip" style="left:calc(var(--u) * 17.92);top:calc(var(--u) * 467.2);width:calc(var(--u) * 17.92);height:calc(var(--u) * 17.92);border-radius:calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96)"><video class="mg-live__media" style="left:calc(var(--u) * -6.52);top:calc(var(--u) * -5.7);width:calc(var(--u) * 29.32);height:calc(var(--u) * 29.32);object-fit:fill" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/sphere.webm" type="video/webm"><source src="../../assets/images/thumb-mel/sphere.mp4" type="video/mp4"></video></div>
                 <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-01.webp" alt="" style="left:calc(var(--u) * 11.52);top:calc(var(--u) * 463.36);width:calc(var(--u) * 31);height:calc(var(--u) * 31);clip-path:inset(calc(var(--u) * 3.84) calc(var(--u) * 6.68) calc(var(--u) * 9.24) calc(var(--u) * 6.4) round calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96))">
                 <div class="mg-live__clip" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 0.0);width:calc(var(--u) * 240);height:calc(var(--u) * 519.68);border-radius:calc(var(--u) * 16.46) calc(var(--u) * 16.46) calc(var(--u) * 0) calc(var(--u) * 0)"><video class="mg-live__media" style="left:calc(var(--u) * -11.56);top:calc(var(--u) * 0);width:calc(var(--u) * 292.32);height:calc(var(--u) * 519.68);object-fit:fill" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/woman.webm" type="video/webm"><source src="../../assets/images/thumb-mel/woman.mp4" type="video/mp4"></video></div>
                 <div class="mg-live__clip" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 0.0);width:calc(var(--u) * 240);height:calc(var(--u) * 519.68);border-radius:calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0);-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 62%,#000 88%);mask-image:linear-gradient(to bottom,transparent 0,transparent 62%,#000 88%)"><img class="mg-live__media" style="left:calc(var(--u) * -20);top:calc(var(--u) * 366);width:calc(var(--u) * 280);height:calc(var(--u) * 164.27);object-fit:fill;filter:blur(calc(var(--u) * 37.33))" src="../../assets/images/mel-ai/anim/twotone.webp" alt=""></div>
                 <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-02.webp" alt="" style="left:calc(var(--u) * -10.88);top:calc(var(--u) * 424.08);width:calc(var(--u) * 292);height:calc(var(--u) * 96);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 41.12) calc(var(--u) * 0.4) calc(var(--u) * 10.88))">
-                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-03.webp" alt="" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 354.0);width:calc(var(--u) * 240);height:calc(var(--u) * 75)">
+                <p class="s2h__say">That would be lovely.</p>
                 <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-04.webp" alt="" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 0.0);width:calc(var(--u) * 240);height:calc(var(--u) * 77);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) round calc(var(--u) * 16.46) calc(var(--u) * 16.46) calc(var(--u) * 0) calc(var(--u) * 0))">
                 <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-05.webp" alt="" style="left:calc(var(--u) * 195.84);top:calc(var(--u) * 459.8);width:calc(var(--u) * 33.5);height:calc(var(--u) * 35)">
                 <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-06.webp" alt="" style="left:calc(var(--u) * 103.04);top:calc(var(--u) * 459.8);width:calc(var(--u) * 33.5);height:calc(var(--u) * 35)">
                 <div class="mg-live__clip" style="left:calc(var(--u) * 17.92);top:calc(var(--u) * 467.48);width:calc(var(--u) * 17.92);height:calc(var(--u) * 17.92);border-radius:calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96)"><video class="mg-live__media" style="left:calc(var(--u) * -6.52);top:calc(var(--u) * -5.7);width:calc(var(--u) * 29.32);height:calc(var(--u) * 29.32);object-fit:fill" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/sphere.webm" type="video/webm"><source src="../../assets/images/thumb-mel/sphere.mp4" type="video/mp4"></video></div>
                 <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-07.webp" alt="" style="left:calc(var(--u) * 11.52);top:calc(var(--u) * 463.64);width:calc(var(--u) * 31);height:calc(var(--u) * 31);clip-path:inset(calc(var(--u) * 2.56) calc(var(--u) * 5.4) calc(var(--u) * 7.96) calc(var(--u) * 5.12))">
-                <div class="mg-live__glass" style="left:calc(var(--u) * 13.71);top:calc(var(--u) * 429.0);width:calc(var(--u) * 212.57);height:calc(var(--u) * 57.6);border-radius:calc(var(--u) * 9.6) calc(var(--u) * 9.6) calc(var(--u) * 9.6) calc(var(--u) * 9.6);background:rgba(0,0,0,0.5);-webkit-backdrop-filter:blur(calc(var(--u) * 9.6));backdrop-filter:blur(calc(var(--u) * 9.6))"></div>
-                <div class="mg-live__glass" style="left:calc(var(--u) * 24.69);top:calc(var(--u) * 442.71);width:calc(var(--u) * 115.2);height:calc(var(--u) * 30.17);border-radius:calc(var(--u) * 17.92) calc(var(--u) * 17.92) calc(var(--u) * 17.92) calc(var(--u) * 17.92);background:rgba(255,255,255,1);-webkit-backdrop-filter:blur(calc(var(--u) * 9.6));backdrop-filter:blur(calc(var(--u) * 9.6))"></div>
-                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-08.webp" alt="" style="left:calc(var(--u) * 54.79);top:calc(var(--u) * 452.45);width:calc(var(--u) * 55);height:calc(var(--u) * 11)">
-                <div class="mg-live__glass" style="left:calc(var(--u) * 148.11);top:calc(var(--u) * 442.71);width:calc(var(--u) * 67.2);height:calc(var(--u) * 30.17);border-radius:calc(var(--u) * 17.92) calc(var(--u) * 17.92) calc(var(--u) * 17.92) calc(var(--u) * 17.92);background:rgba(28,27,28,0.8);-webkit-backdrop-filter:blur(calc(var(--u) * 9.6));backdrop-filter:blur(calc(var(--u) * 9.6))"></div>
-                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-09.webp" alt="" style="left:calc(var(--u) * 165.73);top:calc(var(--u) * 454.1);width:calc(var(--u) * 32.5);height:calc(var(--u) * 7)">
+                <div class="mg-live__glass s2h__fab" style="left:calc(var(--u) * 13.71);top:calc(var(--u) * 429.0);width:calc(var(--u) * 212.57);height:calc(var(--u) * 57.6);border-radius:calc(var(--u) * 9.6) calc(var(--u) * 9.6) calc(var(--u) * 9.6) calc(var(--u) * 9.6);background:rgba(0,0,0,0.5);-webkit-backdrop-filter:blur(calc(var(--u) * 9.6));backdrop-filter:blur(calc(var(--u) * 9.6))"></div>
+                <div class="mg-live__glass s2h__fab" style="left:calc(var(--u) * 24.69);top:calc(var(--u) * 442.71);width:calc(var(--u) * 115.2);height:calc(var(--u) * 30.17);border-radius:calc(var(--u) * 17.92) calc(var(--u) * 17.92) calc(var(--u) * 17.92) calc(var(--u) * 17.92);background:rgba(255,255,255,1);-webkit-backdrop-filter:blur(calc(var(--u) * 9.6));backdrop-filter:blur(calc(var(--u) * 9.6))"></div>
+                <img class="mg-live__ov s2h__fab" src="../../assets/images/mel-ai/live/entry-after-08.webp" alt="" style="left:calc(var(--u) * 54.79);top:calc(var(--u) * 452.45);width:calc(var(--u) * 55);height:calc(var(--u) * 11)">
+                <div class="mg-live__glass s2h__fab" style="left:calc(var(--u) * 148.11);top:calc(var(--u) * 442.71);width:calc(var(--u) * 67.2);height:calc(var(--u) * 30.17);border-radius:calc(var(--u) * 17.92) calc(var(--u) * 17.92) calc(var(--u) * 17.92) calc(var(--u) * 17.92);background:rgba(28,27,28,0.8);-webkit-backdrop-filter:blur(calc(var(--u) * 9.6));backdrop-filter:blur(calc(var(--u) * 9.6))"></div>
+                <img class="mg-live__ov s2h__fab" src="../../assets/images/mel-ai/live/entry-after-09.webp" alt="" style="left:calc(var(--u) * 165.73);top:calc(var(--u) * 454.1);width:calc(var(--u) * 32.5);height:calc(var(--u) * 7)">
                 <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-10.webp" alt="" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 0.0);width:calc(var(--u) * 240.5);height:calc(var(--u) * 56.5);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0.5) calc(var(--u) * 0) calc(var(--u) * 0) round calc(var(--u) * 16.46) calc(var(--u) * 16.46) calc(var(--u) * 0) calc(var(--u) * 0))">
               </div></div></div>
-              </div>
+              <p class="s2h__talk"><span class="s2p s2p--you"><i>You</i><span>I wish we could watch<br>the sunset together.</span></span></p>
             </div>
-            <div class="mgt__info"><p class="mgt__lead">The AI picks up what users mean.</p><dl class="mgt__spec mgt__spec--ai"><dt>Hears</dt><dd>Roles, situations, outfits, and settings</dd><dt>Offers</dt><dd>A choice on screen, only when it fits</dd></dl></div>
+            <p class="mgw__cap"><strong>The AI adapts to users</strong><br>It answers and shows a choice, and the chat goes on.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mg-stack">
+        <div class="mg-text mg-text--g20">
+          <div class="mg-head mg-head--g12">
+            <span class="mg-label mg-label--chip s2k">WHEN AI STEPS IN</span>
+            <h2 class="mg-title">Suggest based on context, not just timing</h2>
+          </div>
+          <p class="mg-body">The AI used to repeat the same offer at set intervals, which broke the conversation. We redesigned the prompt so it reads the moment first and suggests only when it fits.</p>
+        </div>
+        <div class="s2w">
+          <p class="s2w__k s2w__k--you">User says</p>
+          <p class="s2w__k s2w__k--b"><span class="mgw__chip mgw__chip--before">Before</span>On a timer</p>
+          <p class="s2w__k s2w__k--a"><span class="mgw__chip">After</span>On context</p>
+          <span class="s2w__bg s2w__bg--b"></span><span class="s2w__bg s2w__bg--a"></span>
+          <div class="s2w__m" style="--c:2">
+            <p class="s2w__you"><span class="s2p s2p--you">Work was so tiring today...</span></p>
+            <p class="s2w__b"><span class="s2p">Want to try role-playing?</span></p>
+            <p class="s2w__a"><b>Not the moment</b>Keeps talking</p>
+          </div>
+          <div class="s2w__m" style="--c:3">
+            <p class="s2w__you"><span class="s2p s2p--you">What should I cook tonight?</span></p>
+            <p class="s2w__b"><span class="s2p">Want to try role-playing?</span></p>
+            <p class="s2w__a"><b>Not the moment</b>Keeps talking</p>
+          </div>
+          <div class="s2w__m" style="--c:4">
+            <p class="s2w__you"><span class="s2p s2p--you">I wish we could watch<br>the sunset together.</span></p>
+            <p class="s2w__b"><span class="s2p">Want to try role-playing?</span></p>
+            <div class="s2w__a s2w__a--on"><b>A good moment</b>
+              <div class="s2w__fork"><p><span class="s2w__btn">Go on a date</span>Enters<br>Interactive Mode</p><p><span class="s2w__btn s2w__btn--no">Dismiss</span>Keeps talking,<br>suggests less often</p></div>
+            </div>
           </div>
         </div>
       </div>
@@ -1729,6 +1876,14 @@ if('IntersectionObserver' in window&&!reduce){new IntersectionObserver(function(
     if (v && !started) { started = true; play(); }
   }, { threshold: 0.45 }).observe(panel);
 })();
+</script>
+<script>
+/* Solution 2: the AI's range opens up once, when the After card scrolls into view */
+(function(){var s=document.querySelector('.s2r--on');if(!s||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+s.classList.add('is-wait');
+new IntersectionObserver(function(e){var r=e[e.length-1].intersectionRatio;
+if(r>=.6)s.classList.remove('is-wait');
+else if(r===0)s.classList.add('is-wait')},{threshold:[0,.6]}).observe(s)})();
 </script>
 </body>
 </html>
