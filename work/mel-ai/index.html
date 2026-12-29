@@ -853,21 +853,21 @@ body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-
 .s2h--after :is(.s2h__go,.s2h__no){background:none}
 .s2h__ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .s2h--after .s2h__panel img{z-index:1}
-.s2h--after .s2h__glow{animation:s2h-glow 11.5s ease-in-out infinite}
-.s2h--after .s2h__ctl{animation:s2h-ctl 11.5s linear infinite}
-.s2h--after .s2h__say--you{animation:s2h-you 11.5s cubic-bezier(.2,.7,.2,1) infinite}
-.s2h--after .s2h__shade{animation:s2h-shade 11.5s ease-in-out infinite}
-.s2h--after .s2h__say--ai{animation:s2h-ai 11.5s cubic-bezier(.2,.7,.2,1) infinite}
-.s2h--after .s2h__panel{animation:s2h-panel 11.5s cubic-bezier(.2,.7,.2,1) infinite}
+.s2h--after .s2h__glow{animation:s2h-glow 9s ease-in-out infinite}
+.s2h--after .s2h__ctl{animation:s2h-ctl 9s linear infinite}
+.s2h--after .s2h__say--you{animation:s2h-you 9s cubic-bezier(.2,.7,.2,1) infinite}
+.s2h--after .s2h__shade{animation:s2h-shade 9s ease-in-out infinite}
+.s2h--after .s2h__say--ai{animation:s2h-ai 9s cubic-bezier(.2,.7,.2,1) infinite}
+.s2h--after .s2h__panel{animation:s2h-panel 9s cubic-bezier(.2,.7,.2,1) infinite}
 .s2h--after.is-wait :is(.s2h__glow,.s2h__ctl,.s2h__say,.s2h__shade,.s2h__panel){animation-name:none}
 .s2h--after.is-wait :is(.s2h__say--ai,.s2h__shade,.s2h__panel){opacity:0}
 .s2h--after .s2h__say--you,.s2h--after .s2h__say--ai,.s2h--after .s2h__panel{animation-timing-function:ease-out}
-@keyframes s2h-glow{0%,26.96%{opacity:1}32.61%,94.78%{opacity:0}100%{opacity:1}}
-@keyframes s2h-ctl{0%,31.83%{opacity:1;filter:blur(0)}33.74%,93.48%{opacity:.1;filter:blur(calc(var(--u)*5))}96.09%,100%{opacity:1;filter:blur(0)}}
-@keyframes s2h-you{0%,26.96%{opacity:1}30%,96.09%{opacity:0}100%{opacity:1}}
-@keyframes s2h-shade{0%,26.96%{opacity:0}33.91%,93.91%{opacity:1}98.26%,100%{opacity:0}}
-@keyframes s2h-ai{0%,30.43%{opacity:0}33.48%,93.48%{opacity:1}96.09%,100%{opacity:0}}
-@keyframes s2h-panel{0%,32.35%{opacity:0;translate:0 calc(var(--u)*24);animation-timing-function:cubic-bezier(.22,1,.36,1)}40%,93.04%{opacity:1;translate:0 0;animation-timing-function:cubic-bezier(.4,0,1,1)}95.22%,100%{opacity:0;translate:0 calc(var(--u)*10)}}
+@keyframes s2h-glow{0%,15.5%{opacity:1}20.5%,94.78%{opacity:0}100%{opacity:1}}
+@keyframes s2h-ctl{0%,16.7%{opacity:1;filter:blur(0)}19.5%,95%{opacity:.1;filter:blur(calc(var(--u)*5))}98%,100%{opacity:1;filter:blur(0)}}
+@keyframes s2h-you{0%,16.7%{opacity:1}19.5%,96.09%{opacity:0}100%{opacity:1}}
+@keyframes s2h-shade{0%,16.7%{opacity:0}21.5%,93.91%{opacity:1}98.26%,100%{opacity:0}}
+@keyframes s2h-ai{0%,19%{opacity:0}21.8%,93.48%{opacity:1}96.09%,100%{opacity:0}}
+@keyframes s2h-panel{0%,19.5%{opacity:0;translate:0 calc(var(--u)*24);animation-timing-function:cubic-bezier(.22,1,.36,1)}26%,93.04%{opacity:1;translate:0 0;animation-timing-function:cubic-bezier(.4,0,1,1)}95.22%,100%{opacity:0;translate:0 calc(var(--u)*10)}}
 /* when */
 .s2w{position:relative;display:grid;grid-template-columns:124px minmax(0,1fr) minmax(0,1fr) minmax(0,1.34fr);grid-template-rows:auto auto auto;row-gap:12px;padding:24px;border-radius:24px;background:var(--mg-panel-top)}
 .s2w p{margin:0}
@@ -898,9 +898,9 @@ body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-
 }
 @media (max-width:480px){.s2w__a--on{padding-left:0}.s2w__a--on>b{padding-left:64px}.s2w__fork{width:100%}.s2w__fork p{text-align:center}.s2r{transform:scale(.86);margin:-22px 0;width:calc(100% + 44px)}.s2r--direct .s2r__say,.s2r--on .s2r__say{font-size:12.5px}}
 /* the note on the floating button shows only while the button is up */
-.s2h--after .mgl__call{top:calc(var(--u)*457.8 - 17px);height:34px;line-height:17px;animation:s2h-note 11.5s ease-out infinite}
+.s2h--after .mgl__call{top:calc(var(--u)*457.8 - 17px);height:34px;line-height:17px;animation:s2h-note 9s ease-out infinite}
 .s2h--after.is-wait .mgl__call{animation-name:none;opacity:0}
-@keyframes s2h-note{0%,38.26%{opacity:0}41.74%,92.17%{opacity:1}93.91%,100%{opacity:0}}
+@keyframes s2h-note{0%,25%{opacity:0}28.5%,92.17%{opacity:1}93.91%,100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.s2h--after .mgl__call{animation:none}}
 @media (prefers-reduced-motion:reduce){.s2h--after :is(.s2h__glow,.s2h__say--you){animation:none;opacity:0}.s2h--after .s2h__ctl{animation:none;opacity:.12}.s2h--after :is(.s2h__shade,.s2h__say--ai,.s2h__panel){animation:none;opacity:1}}
 </style>
@@ -990,19 +990,23 @@ body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-
 .s3 .s2p--you{background:linear-gradient(95deg,rgba(255,255,255,.52),rgba(255,255,255,.8));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 /* the second exchange */
 .s3 .s3__ai~.s3__you .s2p,.s3 .s3__ai~.s3__ai .s2p{padding:12px 18px;border-radius:12px;font-size:15.5px;line-height:22px;letter-spacing:-.015em;color:#262c39}
+/* After: the user's line keeps to the user's side and starts where the AI's bubbles start, so the face column stays the AI's */
+.s3:not(.s3--old){--av:32px;--gap:8px}
+.s3:not(.s3--old) .s3__ai~.s3__you .s2p{box-sizing:border-box;width:calc(100% - var(--av) - var(--gap));padding:12px 0;font-size:14px;text-align:center}
 .s3 .s2p em{font-weight:600;color:#f0607f}
 /* After: a faint pink warmth right behind the words the AI picked up, nowhere else */
-.s3:not(.s3--old)::before{content:"";position:absolute;z-index:-1;left:33%;width:52%;top:88px;height:70px;border-radius:50%;filter:blur(22px);background:rgba(255,140,176,.3)}
+.s3:not(.s3--old)::before{content:"";position:absolute;z-index:-1;left:37%;width:50%;top:88px;height:70px;border-radius:50%;filter:blur(22px);background:rgba(255,140,176,.3)}
 .s3:not(.s3--old) .s3__ai~.s3__you .s2p{background:linear-gradient(95deg,rgba(255,255,255,.9),rgba(255,255,255,.8));box-shadow:0 12px 26px -14px rgba(62,78,122,.34)}
 .s3--old .s3__av{filter:grayscale(.85) brightness(1.3);opacity:.8}
 /* Alec's face, cut from the call screen in Solution 1 */
 .s3__av--alec{background:url(../../assets/images/mel-ai/entry-before.webp) -5.3px -11.4px/37.3px auto no-repeat}
 .s3.s3--old p .s2p.s2p{padding:8px 14px;border-radius:10px;font-size:13px;line-height:18px;letter-spacing:-.01em;color:#5d6779;box-shadow:0 8px 20px -12px rgba(50,58,76,.3)}
 .s3--old>.s3__ai+.s3__you.s3__you{margin-top:30px}
-/* After: the tray hangs from the line that set it off, the same step in on both sides */
-.s3>.s3__tray{position:relative;align-self:center;align-items:flex-start;justify-content:center;box-sizing:border-box;width:308px;height:94px;padding-top:26px;border-radius:0 0 24px 24px;background:linear-gradient(180deg,rgba(255,255,255,0) 6%,rgba(255,255,255,.5) 38%,#fff 80%);box-shadow:0 18px 28px -16px rgba(50,60,90,.3)}
+/* After: the tray hangs from the line that set it off, the same step in on both sides, and the AI's face says who offers it */
+.s3>.s3__tray{--in:10px;position:relative;align-self:flex-end;margin-right:var(--in);align-items:flex-start;justify-content:center;box-sizing:border-box;width:calc(100% - var(--av) - var(--gap) - 2*var(--in));height:94px;padding-top:26px;border-radius:0 0 24px 24px;background:linear-gradient(180deg,rgba(255,255,255,0) 6%,rgba(255,255,255,.5) 38%,#fff 80%);box-shadow:0 18px 28px -16px rgba(50,60,90,.3)}
+.s3__tray .s3__av{position:absolute;left:calc(-1*(var(--av) + var(--gap) + var(--in)));top:31px}
 .s3__tray::before{content:"";position:absolute;z-index:-1;left:-12px;right:-12px;top:10px;bottom:-12px;border-radius:36px;background:linear-gradient(180deg,rgba(72,84,112,0) 12%,rgba(72,84,112,.17) 62%);filter:blur(14px)}
-.s3__tray .s2w__btn{margin:0;padding:0 24px;font-size:15px;line-height:42px;box-shadow:0 12px 26px -10px rgba(50,60,90,.42)}
+.s3__tray .s2w__btn{margin:0;padding:0 21px;font-size:15px;line-height:42px;box-shadow:0 12px 26px -10px rgba(50,60,90,.42)}
 .s3__tray .s2w__btn::after{content:none}
 .s3__tray .s2w__btn--no{background:#2a2e37}
 .s3__tray .s2w__btn--no::after{content:"";top:calc(100% + 5px);height:28px;border-left:1px solid #a9b1c3}
@@ -1012,8 +1016,8 @@ body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-
 .mgw__card:has(>.s3):last-child{background:radial-gradient(75% 62% at 100% 0%,#d6dce7,rgba(214,220,231,0)),radial-gradient(70% 52% at 44% 58%,#fff 14%,rgba(255,255,255,0)),linear-gradient(180deg,#e8ebf1,#f0f2f6 40%,#f6f7f9 72%)}
 .s3+.mgw__cap{max-width:320px}
 @media (max-width:1024px){.s3.s3--old{height:204px}}
-@media (max-width:480px){.s3{max-width:292px}.s3.s3--old p .s2p.s2p{font-size:12px;padding:8px 12px}.s3 .s2p{font-size:12px;padding:8px 12px}.s3 .s3__ai~.s3__you .s2p,.s3 .s3__ai~.s3__ai .s2p{font-size:13.5px;padding:12px 12px}.s3>.s3__tray{width:266px}.s3__tray .s2w__btn{padding:0 20px;font-size:14.5px}.s3+.mgw__cap{max-width:260px}}
-@media (max-width:379px){.s3{max-width:264px}.s3 .s3__ai~.s3__you .s2p,.s3 .s3__ai~.s3__ai .s2p{font-size:12.5px;padding:12px 10px;letter-spacing:-.025em}.s3>.s3__tray{width:248px}.s3__tray .s2w__btn{padding:0 18px;font-size:14px}}
+@media (max-width:480px){.s3{max-width:302px}.s3:not(.s3--old){--av:28px;--gap:6px}.s3:not(.s3--old) p{gap:6px}.s3:not(.s3--old) .s3__tray{gap:8px}.s3 .s3__av{width:28px;height:28px}.s3--old .s3__av--alec{background-size:32.6px auto;background-position:-4.6px -10px}.s3__tray .s3__av{top:33px}.s3:not(.s3--old) .s3__ai~.s3__you .s2p{padding:12px 0;font-size:12.5px}.s3.s3--old p .s2p.s2p{font-size:12px;padding:8px 12px}.s3 .s2p{font-size:12px;padding:8px 12px}.s3__tray .s2w__btn{padding:0 18px;font-size:14px}.s3+.mgw__cap{max-width:260px}}
+@media (max-width:379px){.s3{max-width:272px}.s3:not(.s3--old) .s3__ai~.s3__you .s2p{font-size:11.5px;letter-spacing:-.025em}.s3>.s3__tray{--in:6px}.s3__tray .s2w__btn{padding:0 14px;font-size:13px}}
 /* the brand card above the three options: a low strip, the same gap as between the options, both phones cut just below the blob */
 .mg-stack>.mgb--solo:has(+.mg-options){margin-bottom:-20px}
 @media (max-width:1024px){.mg-stack>.mgb--solo:has(+.mg-options){margin-bottom:-28px}}
@@ -1641,7 +1645,7 @@ body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-
               <p class="s3__you"><span class="s2p s2p--you">Work was so tiring today...</span></p>
               <p class="s3__ai"><img class="s3__av" src="../../assets/images/mel-ai/avatar-isabel.webp" alt="AI" width="32" height="32" loading="lazy"><span class="s2p">Long day? Tell me about it.</span></p>
               <p class="s3__you"><span class="s2p s2p--you">I wish we could <em>watch the sunset</em> together.</span></p>
-              <p class="s3__tray"><span class="s2w__btn">Go on a date</span><span class="s2w__btn s2w__btn--no">Dismiss<small>Suggest less often</small></span></p>
+              <p class="s3__tray"><img class="s3__av" src="../../assets/images/mel-ai/avatar-isabel.webp" alt="AI" width="32" height="32" loading="lazy"><span class="s2w__btn">Go on a date</span><span class="s2w__btn s2w__btn--no">Dismiss<small>Suggest less often</small></span></p>
             </div>
             <p class="mgw__cap"><strong>Context-based suggestions</strong><br>Suggest only when relevant to&nbsp;the&nbsp;conversation.</p>
           </div>
