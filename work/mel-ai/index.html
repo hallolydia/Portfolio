@@ -707,18 +707,18 @@ body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-
 .mwm__ph{position:absolute;background:#fff9f9;left:calc(var(--p)*40);bottom:0;width:calc(var(--u)*240);height:calc(var(--u)*385);border-radius:calc(var(--u)*16) calc(var(--u)*16) 0 0;box-shadow:0 0 0 calc(var(--u)*3) #fff9f9,0 12px 24px rgba(20,24,40,.16),0 2px 6px rgba(20,24,40,.08)}
 /* bezel ring on top, so no dark edge of the call shows beside the sheet at fractional widths */
 .mwm__ph::after{content:"";position:absolute;inset:-1px -1px -4px;border-radius:calc(var(--u)*16 + 1px) calc(var(--u)*16 + 1px) 0 0;box-shadow:inset 0 0 0 2px #fff9f9;pointer-events:none}
-.mwm__scr{position:absolute;inset:0;overflow:hidden;isolation:isolate;clip-path:inset(0 round calc(var(--u)*16) calc(var(--u)*16) 0 0);border-radius:inherit;background:#fff9f9;font-family:Inter,sans-serif}
+.mwm__scr{position:absolute;inset:0 0 -4px;overflow:hidden;isolation:isolate;clip-path:inset(0 round calc(var(--u)*16) calc(var(--u)*16) 0 0);border-radius:inherit;background:#fff9f9;font-family:Inter,sans-serif}
 .mwm__call{position:absolute;inset:0;background:#121212}
 .mwm__scr img,.mwm__scr video{position:absolute;display:block;max-width:none}
 .mwm__vid{transition:transform .8s var(--ease);left:calc(var(--u)*-11.56);top:0;width:calc(var(--u)*292.32);height:calc(var(--u)*519.68)}
-.mwm__foot{position:absolute;left:0;bottom:0;width:100%;height:calc(var(--u)*519.68)}
-.mwm__glow{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity 1.6s cubic-bezier(.45,0,.35,1);-webkit-mask-image:linear-gradient(to bottom,transparent 62%,#000 88%);mask-image:linear-gradient(to bottom,transparent 62%,#000 88%)}
+.mwm__foot{position:absolute;left:0;bottom:4px;width:100%;height:calc(var(--u)*519.68)}
+.mwm__glow{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity 1.6s cubic-bezier(.45,0,.35,1)}
 .mwm__scrim{transition:opacity 1.6s cubic-bezier(.45,0,.35,1)}
 .mwm.is-user .mwm__glow{opacity:1}
 .mwm.is-user .mwm__scrim{opacity:0}
-.mwm__glow img{left:calc(var(--u)*-20);top:calc(var(--u)*366);width:calc(var(--u)*280);height:calc(var(--u)*164.27);filter:blur(calc(var(--u)*37.33))}
+.mwm__glow img{left:0;top:calc(var(--u)*250);width:calc(var(--u)*240);height:calc(var(--u)*270)}
 .mwm__ctl{position:absolute;inset:0;transform:translateY(calc(var(--u)*17))}
-.mwm__say{position:absolute;left:calc(var(--u)*19);right:calc(var(--u)*14);bottom:calc(var(--u)*58);margin:0;font-size:calc(var(--u)*16);line-height:calc(var(--u)*21);font-weight:700;letter-spacing:-.02em;color:#fff;text-shadow:0 calc(var(--u)*1) calc(var(--u)*6) rgba(0,0,0,.3);transition:opacity .45s ease}
+.mwm__say{position:absolute;left:calc(var(--u)*19);right:calc(var(--u)*14);bottom:calc(var(--u)*58 + 4px);margin:0;font-size:calc(var(--u)*16);line-height:calc(var(--u)*21);font-weight:700;letter-spacing:-.02em;color:#fff;text-shadow:0 calc(var(--u)*1) calc(var(--u)*6) rgba(0,0,0,.3);transition:opacity .45s ease}
 .mwm__say.is-out{opacity:0}
 .mwm__say span{animation:mwm-word .75s ease-out both;animation-delay:var(--d,0s)}
 @keyframes mwm-word{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:blur(0)}}
@@ -726,7 +726,7 @@ body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-
 .mwm__dim{position:absolute;inset:0;background:rgba(0,0,0,.55);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
 .mwm.is-sheet .mwm__dim{opacity:1;visibility:visible;transition:opacity .35s ease}
 .mwm.is-sheet .mwm__vid{transform:translateY(calc(var(--u)*-30))}
-.mwm__sheet{position:absolute;left:-1px;right:-1px;bottom:calc(var(--u)*-40);padding:0 calc(var(--u)*18) calc(var(--u)*56);box-sizing:border-box;border-radius:calc(var(--u)*18) calc(var(--u)*18) 0 0;background:#fff;color:#1c1b1c;transform:translateY(100%);visibility:hidden;transition:transform .45s cubic-bezier(.4,0,.8,.4),visibility 0s .45s}
+.mwm__sheet{position:absolute;left:-1px;right:-1px;bottom:calc(var(--u)*-40 + 4px);padding:0 calc(var(--u)*18) calc(var(--u)*56);box-sizing:border-box;border-radius:calc(var(--u)*18) calc(var(--u)*18) 0 0;background:#fff;color:#1c1b1c;transform:translateY(100%);visibility:hidden;transition:transform .45s cubic-bezier(.4,0,.8,.4),visibility 0s .45s}
 .mwm.is-sheet .mwm__sheet{transform:translateY(var(--y,0px));visibility:visible;transition:transform 1s var(--sp-sheet),visibility 0s}
 .mwm.is-drag .mwm__sheet{transition:none}
 .mwm__grab{cursor:grab;touch-action:none;margin:0 calc(var(--u)*-18);padding:calc(var(--u)*18) calc(var(--u)*44) calc(var(--u)*18) calc(var(--u)*18);user-select:none;-webkit-user-select:none}
@@ -827,12 +827,37 @@ body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-
 .s2h__talk{position:absolute;z-index:6;left:50%;margin:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:flex-start;gap:8px;width:max-content}
 .s2h--before .s2h__talk{top:276px;width:284px}
 .s2h--before .s2p--you{align-self:flex-end}
-.s2h--after .s2h__talk{top:266px;margin-left:48px}
 .s2h__say{position:absolute;z-index:2;left:calc(var(--u)*20);top:calc(var(--u)*396);margin:0;font:700 calc(var(--u)*16)/calc(var(--u)*21) Inter,sans-serif;letter-spacing:-.02em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.35);white-space:nowrap}
-.s2h--after .s2h__talk{animation:s2-you 9s ease-out infinite}
-.s2h--after .s2h__say,.s2h--after .s2h__fab{animation:s2-ai 9s ease-out infinite}
-@keyframes s2-you{0%,6%{opacity:0;translate:0 8px}11%,92%{opacity:1;translate:0 0}97%,100%{opacity:0;translate:0 0}}
-@keyframes s2-ai{0%,26%{opacity:0;translate:0 8px}32%,92%{opacity:1;translate:0 0}97%,100%{opacity:0;translate:0 0}}
+.s2h--after .s2h__glow{position:absolute;inset:0;z-index:1;pointer-events:none}
+.s2h--after .s2h__shade{position:absolute;inset:46% 0 0;z-index:1;pointer-events:none;background:linear-gradient(to bottom,rgba(14,12,14,0),rgba(14,12,14,.4) 58%,rgba(14,12,14,.58))}
+.s2h--after .s2h__ctl{position:absolute;inset:0;z-index:2}
+.s2h--after .s2h__say{z-index:3;left:calc(var(--u)*20);top:auto}
+.s2h--after .s2h__say--you{bottom:calc(var(--u)*78)}
+.s2h--after .s2h__say--ai{bottom:calc(var(--u)*104)}
+.s2h__panel{position:absolute;z-index:3;left:calc(var(--u)*13.71);top:calc(var(--u)*429);width:calc(var(--u)*212.57);height:calc(var(--u)*57.6);border-radius:calc(var(--u)*9.6);background:rgba(114,114,116,.6);-webkit-backdrop-filter:blur(calc(var(--u)*19.2));backdrop-filter:blur(calc(var(--u)*19.2))}
+.s2h__panel span{position:absolute;top:calc(var(--u)*13.71);height:calc(var(--u)*30.17);border-radius:calc(var(--u)*17.92)}
+.s2h__go{left:calc(var(--u)*10.97);width:calc(var(--u)*115.2);background:#fff}
+.s2h__no{left:calc(var(--u)*134.4);width:calc(var(--u)*67.2);background:rgba(24,22,24,.94)}
+/* gradient strokes from the Figma original, drawn as vector lines together with the two buttons, so they stay one even width around the corners at any zoom */
+.s2h__panel::before,.s2h__panel span::before{content:none}
+.s2h--after :is(.s2h__go,.s2h__no){background:none}
+.s2h__ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.s2h--after .s2h__panel img{z-index:1}
+.s2h--after .s2h__glow{animation:s2h-glow 11.5s ease-in-out infinite}
+.s2h--after .s2h__ctl{animation:s2h-ctl 11.5s linear infinite}
+.s2h--after .s2h__say--you{animation:s2h-you 11.5s cubic-bezier(.2,.7,.2,1) infinite}
+.s2h--after .s2h__shade{animation:s2h-shade 11.5s ease-in-out infinite}
+.s2h--after .s2h__say--ai{animation:s2h-ai 11.5s cubic-bezier(.2,.7,.2,1) infinite}
+.s2h--after .s2h__panel{animation:s2h-panel 11.5s cubic-bezier(.2,.7,.2,1) infinite}
+.s2h--after.is-wait :is(.s2h__glow,.s2h__ctl,.s2h__say,.s2h__shade,.s2h__panel){animation-name:none}
+.s2h--after.is-wait :is(.s2h__say--ai,.s2h__shade,.s2h__panel){opacity:0}
+.s2h--after .s2h__say--you,.s2h--after .s2h__say--ai,.s2h--after .s2h__panel{animation-timing-function:ease-out}
+@keyframes s2h-glow{0%,26.96%{opacity:1}32.61%,94.78%{opacity:0}100%{opacity:1}}
+@keyframes s2h-ctl{0%,31.83%{opacity:1;filter:blur(0)}33.74%,93.48%{opacity:.1;filter:blur(calc(var(--u)*5))}96.09%,100%{opacity:1;filter:blur(0)}}
+@keyframes s2h-you{0%,26.96%{opacity:1}30%,96.09%{opacity:0}100%{opacity:1}}
+@keyframes s2h-shade{0%,26.96%{opacity:0}33.91%,93.91%{opacity:1}98.26%,100%{opacity:0}}
+@keyframes s2h-ai{0%,30.43%{opacity:0}33.48%,93.48%{opacity:1}96.09%,100%{opacity:0}}
+@keyframes s2h-panel{0%,32.35%{opacity:0;translate:0 calc(var(--u)*24);animation-timing-function:cubic-bezier(.22,1,.36,1)}40%,93.04%{opacity:1;translate:0 0;animation-timing-function:cubic-bezier(.4,0,1,1)}95.22%,100%{opacity:0;translate:0 calc(var(--u)*10)}}
 /* when */
 .s2w{position:relative;display:grid;grid-template-columns:124px minmax(0,1fr) minmax(0,1fr) minmax(0,1.34fr);grid-template-rows:auto auto auto;row-gap:12px;padding:24px;border-radius:24px;background:var(--mg-panel-top)}
 .s2w p{margin:0}
@@ -862,7 +887,73 @@ body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-
   .s2w__b .s2p{background:#f1f3f6;box-shadow:none}
 }
 @media (max-width:480px){.s2w__a--on{padding-left:0}.s2w__a--on>b{padding-left:64px}.s2w__fork{width:100%}.s2w__fork p{text-align:center}.s2r{transform:scale(.86);margin:-22px 0;width:calc(100% + 44px)}.s2r--direct .s2r__say,.s2r--on .s2r__say{font-size:12.5px}}
-@media (prefers-reduced-motion:reduce){.s2h--after .s2h__talk,.s2h--after .s2h__say,.s2h--after .s2h__fab{animation:none}}
+/* the note on the floating button shows only while the button is up */
+.s2h--after .mgl__call{top:calc(var(--u)*457.8 - 17px);height:34px;line-height:17px;animation:s2h-note 11.5s ease-out infinite}
+.s2h--after.is-wait .mgl__call{animation-name:none;opacity:0}
+@keyframes s2h-note{0%,38.26%{opacity:0}41.74%,92.17%{opacity:1}93.91%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.s2h--after .mgl__call{animation:none}}
+@media (prefers-reduced-motion:reduce){.s2h--after :is(.s2h__glow,.s2h__say--you){animation:none;opacity:0}.s2h--after .s2h__ctl{animation:none;opacity:.12}.s2h--after :is(.s2h__shade,.s2h__say--ai,.s2h__panel){animation:none;opacity:1}}
+</style>
+<style id="card-light">
+/* Card surface: a faintly blue card whose whole outline stays visible on the white page.
+   A soft white light opens behind the content and fades out before it reaches any edge. */
+.mgw__card,.mgtt__c,.mgb__panel,.mwm__panel,.mg-result.mg-result--fade,.mg-option:not(.mg-option--selected){
+  --cx:0%;--wx:66%;--wy:150px;--ww:78%;--wh:230px;--ch:250px;--ct:221,228,239;--b0:#eef1f6;--b1:#f1f3f6;--l:.86;
+  background:
+    radial-gradient(var(--ww) var(--wh) at var(--wx) var(--wy),rgba(255,255,255,var(--l)) 0,rgba(255,255,255,calc(var(--l)*.9)) 18%,rgba(255,255,255,calc(var(--l)*.68)) 38%,rgba(255,255,255,calc(var(--l)*.38)) 58%,rgba(255,255,255,calc(var(--l)*.13)) 80%,rgba(255,255,255,0)),
+    radial-gradient(85% var(--ch) at var(--cx) 0%,rgb(var(--ct)),rgba(var(--ct),.7) 26%,rgba(var(--ct),.36) 50%,rgba(var(--ct),.12) 76%,rgba(var(--ct),0)),
+    linear-gradient(180deg,var(--b0),var(--b1))}
+/* the tint sits at the outer corners, the light leans inward, so a pair or a row reads as one surface */
+.mgw__card:last-child,.mgtt__c:last-child,.mg-option:not(.mg-option--selected):last-child{--cx:100%}
+.mg-option:not(.mg-option--selected):nth-child(2){--cx:50%}
+.mgw__card{--wx:54%;--ww:58%;--wy:310px;--wh:450px;--ch:380px}
+.mgw__card:last-child{--wx:46%}
+.mgtt__c{--wx:50%;--ww:56%;--wy:125px;--wh:180px;--ch:210px;--ct:219,228,243;--b0:#ebf0f8}
+/* small cards with dark screens and the colourful brand panel: barely tinted, or the grey looks dull next to them */
+.mg-option:not(.mg-option--selected){--wx:50%;--wy:150px;--wh:170px;--ww:52%;--ch:150px;--ct:227,233,242;--b0:#eef2f7;--b1:#f0f3f7}
+.mwm__panel,.mgb__panel{--wx:50%;--wy:190px;--wh:240px;--ww:54%}
+.mgb__panel{--ct:223,230,240}
+/* the chosen option: white card, blue light melting down from the top, lifted by a soft cool-grey shadow instead of a stroke */
+.mg-options .mg-option.mg-option--selected{border:0;
+  background:radial-gradient(95% 190px at 50% 0%,rgba(208,216,255,.8),rgba(212,220,255,.6) 26%,rgba(220,226,255,.34) 50%,rgba(232,236,255,.12) 76%,rgba(240,243,255,0)),#fff;
+  box-shadow:0 22px 44px -18px rgba(71,85,120,.24),0 6px 16px -6px rgba(71,85,120,.1)}
+/* four-step flow: its picture has an old cyan background baked in. The first layer lifts that background to white,
+   the second lays the same card light over it; phones, labels and motion keep their colours. */
+.mgf{isolation:isolate;border-radius:0;clip-path:inset(0 round 24px)}
+.mgf__base{z-index:-1}
+.mgf__s{z-index:1}
+.mgf::before{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:color-dodge;
+  background:linear-gradient(180deg,rgb(15,9,6) 28%,rgb(12,8,5) 34% 44%,rgb(10,8,5) 50% 58%,rgb(8,6,5) 67% 76%,rgb(7,5,4) 83% 92%,rgb(6,4,2))}
+.mgf::after{z-index:0;box-shadow:none;mix-blend-mode:multiply;
+  background:radial-gradient(60% 75% at 0% 0%,rgba(222,231,243,.95),rgba(222,231,243,.62) 28%,rgba(222,231,243,.28) 54%,rgba(222,231,243,.08) 78%,rgba(222,231,243,0)),radial-gradient(60% 75% at 100% 0%,rgba(222,231,243,.95),rgba(222,231,243,.62) 28%,rgba(222,231,243,.28) 54%,rgba(222,231,243,.08) 78%,rgba(222,231,243,0)),#f1f3f6}
+/* results: the light sits behind the numbers, the tint in the empty corner opposite */
+.mg-result.mg-result--fade{--cx:100%;--wx:30%;--wy:105px;--ww:52%;--wh:170px;--ch:230px;--ct:225,232,243;box-shadow:none}
+/* intent diagram: the light opens from the circle toward the middle of the pair, and the grey ring stays easy to see on it */
+.mgw__card.s2r-card{--wx:50%;--wy:205px;--ww:56%;--wh:240px;--ch:300px}
+.s2r--direct .s2r__ring{border-color:#a7afbf}
+.s2r--direct .s2r__ring--in{border-color:#dba9ae;opacity:.8}
+.s2r__out{background:none}
+.s2r--direct .s2r__ring:not(.s2r__ring--in){
+  -webkit-mask-image:linear-gradient(#000 30%,transparent 82%),conic-gradient(transparent 20deg,#000 21deg 339deg,transparent 340deg);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(#000 30%,transparent 82%),conic-gradient(transparent 20deg,#000 21deg 339deg,transparent 340deg);mask-composite:intersect}
+.mgtt__c,.mg-option:not(.mg-option--selected){box-shadow:none}
+.mgw__card::after,.mgb__panel::after{display:none}
+.mg-option:not(.mg-option--selected) .mg-option__tag{color:#5a6075}
+/* option cards: the verdict reads first, its reason second */
+.mg-options .mg-option .mg-option__title{color:#333944}
+.mg-options .mg-option .mg-option__desc{margin-top:4px;color:#5d677b}
+/* Before bubbles: frosted like the Problem cards, but small and quiet so the After card leads. "You" starts level with the After panel */
+.s2h--before .s2h__talk{top:340px;gap:7px;width:250px}
+.s2h--before .s2p{gap:8px;padding:7px 13px 7px 11px;font-size:12px;line-height:16px;font-weight:500;color:#404a5d;
+  background:linear-gradient(95deg,rgba(255,255,255,.8),rgba(255,255,255,.6) 46%,rgba(255,255,255,.36));-webkit-backdrop-filter:blur(10px) brightness(1.08);backdrop-filter:blur(10px) brightness(1.08);
+  box-shadow:0 8px 18px -12px rgba(50,58,76,.16)}
+.s2h--before .s2p i{width:20px;color:#697183}
+.s2h--before .s2p em{color:inherit;font-weight:600}
+.s2h--before .s2p--you{color:#fff;background:linear-gradient(95deg,rgba(74,84,112,.64),rgba(66,76,104,.75));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.s2h--before .s2p--you i{color:#dde1e9}
+/* Before card in a pair: its tint sits at the inner right edge, a touch paler and running further down,
+   so the white of the After card next to it starts at a visible edge */
+.mgw__card:first-child:not(:last-child){--cx:100%;--wx:48%;--ct:225,231,241;--ch:460px}
 </style>
 </head>
 <body class="page-mel-ai mg-page">
@@ -1158,7 +1249,7 @@ body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-
                   <video class="mwm__vid" muted loop playsinline preload="auto"><source src="../../assets/images/thumb-mel/woman.webm" type="video/webm"><source src="../../assets/images/thumb-mel/woman.mp4" type="video/mp4"></video>
                   <div class="mwm__foot">
                     <img class="mwm__scrim" src="../../assets/images/mel-ai/live/entry-after-24.webp" alt="" style="left:calc(var(--u)*0);top:calc(var(--u)*442.88);width:calc(var(--u)*240);height:calc(var(--u)*77)">
-                    <div class="mwm__glow"><img src="../../assets/images/mel-ai/anim/twotone.webp" alt=""></div>
+                    <div class="mwm__glow"><img src="../../assets/images/mel-ai/anim/twotone-soft.webp" alt=""></div>
                     <div class="mwm__ctl"><img src="../../assets/images/mel-ai/live/entry-after-25.webp" alt="" style="left:calc(var(--u)*9.98);top:calc(var(--u)*459.52);width:calc(var(--u)*33.5);height:calc(var(--u)*35)">
                     <img src="../../assets/images/mel-ai/live/entry-after-26.webp" alt="" style="left:calc(var(--u)*103.1);top:calc(var(--u)*459.52);width:calc(var(--u)*33.5);height:calc(var(--u)*35)">
                     <video muted loop playsinline preload="auto" style="left:calc(var(--u)*203.9);top:calc(var(--u)*467.2);width:calc(var(--u)*17.92);height:calc(var(--u)*17.92);border-radius:50%;object-fit:cover"><source src="../../assets/images/thumb-mel/sphere.webm" type="video/webm"><source src="../../assets/images/thumb-mel/sphere.mp4" type="video/mp4"></video>
@@ -1441,27 +1532,26 @@ body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-
           </div>
           <div class="mgw__card">
             <span class="mgw__chip">After</span>
-            <div class="s2h s2h--after" role="img" aria-label="After: the user says, I wish we could watch the sunset together. Isabel answers, That would be lovely, and a floating button with Go on a date and Dismiss appears at the same time">
+            <div class="s2h s2h--after" role="img" aria-label="After: the user says, I wish we could watch the sunset together. Isabel answers, That would be lovely, and then a floating panel with Go on a date and Dismiss appears">
                 <div class="mg-live mgl"><div class="mgl__clip"><div class="mg-live__stage">
-                <div class="mg-live__clip" style="left:calc(var(--u) * 17.92);top:calc(var(--u) * 467.2);width:calc(var(--u) * 17.92);height:calc(var(--u) * 17.92);border-radius:calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96)"><video class="mg-live__media" style="left:calc(var(--u) * -6.52);top:calc(var(--u) * -5.7);width:calc(var(--u) * 29.32);height:calc(var(--u) * 29.32);object-fit:fill" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/sphere.webm" type="video/webm"><source src="../../assets/images/thumb-mel/sphere.mp4" type="video/mp4"></video></div>
-                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-01.webp" alt="" style="left:calc(var(--u) * 11.52);top:calc(var(--u) * 463.36);width:calc(var(--u) * 31);height:calc(var(--u) * 31);clip-path:inset(calc(var(--u) * 3.84) calc(var(--u) * 6.68) calc(var(--u) * 9.24) calc(var(--u) * 6.4) round calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96))">
                 <div class="mg-live__clip" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 0.0);width:calc(var(--u) * 240);height:calc(var(--u) * 519.68);border-radius:calc(var(--u) * 16.46) calc(var(--u) * 16.46) calc(var(--u) * 0) calc(var(--u) * 0)"><video class="mg-live__media" style="left:calc(var(--u) * -11.56);top:calc(var(--u) * 0);width:calc(var(--u) * 292.32);height:calc(var(--u) * 519.68);object-fit:fill" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/woman.webm" type="video/webm"><source src="../../assets/images/thumb-mel/woman.mp4" type="video/mp4"></video></div>
-                <div class="mg-live__clip" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 0.0);width:calc(var(--u) * 240);height:calc(var(--u) * 519.68);border-radius:calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0);-webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 62%,#000 88%);mask-image:linear-gradient(to bottom,transparent 0,transparent 62%,#000 88%)"><img class="mg-live__media" style="left:calc(var(--u) * -20);top:calc(var(--u) * 366);width:calc(var(--u) * 280);height:calc(var(--u) * 164.27);object-fit:fill;filter:blur(calc(var(--u) * 37.33))" src="../../assets/images/mel-ai/anim/twotone.webp" alt=""></div>
+                <div class="s2h__glow">
+                <div class="mg-live__clip" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 0.0);width:calc(var(--u) * 240);height:calc(var(--u) * 519.68);border-radius:calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0)"><img class="mg-live__media" style="left:calc(var(--u) * 0);top:calc(var(--u) * 250);width:calc(var(--u) * 240);height:calc(var(--u) * 270);object-fit:fill" src="../../assets/images/mel-ai/anim/twotone-soft.webp" alt=""></div>
                 <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-02.webp" alt="" style="left:calc(var(--u) * -10.88);top:calc(var(--u) * 424.08);width:calc(var(--u) * 292);height:calc(var(--u) * 96);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 41.12) calc(var(--u) * 0.4) calc(var(--u) * 10.88))">
-                <p class="s2h__say">That would be lovely.</p>
-                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-04.webp" alt="" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 0.0);width:calc(var(--u) * 240);height:calc(var(--u) * 77);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) round calc(var(--u) * 16.46) calc(var(--u) * 16.46) calc(var(--u) * 0) calc(var(--u) * 0))">
-                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-05.webp" alt="" style="left:calc(var(--u) * 195.84);top:calc(var(--u) * 459.8);width:calc(var(--u) * 33.5);height:calc(var(--u) * 35)">
-                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-06.webp" alt="" style="left:calc(var(--u) * 103.04);top:calc(var(--u) * 459.8);width:calc(var(--u) * 33.5);height:calc(var(--u) * 35)">
-                <div class="mg-live__clip" style="left:calc(var(--u) * 17.92);top:calc(var(--u) * 467.48);width:calc(var(--u) * 17.92);height:calc(var(--u) * 17.92);border-radius:calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96)"><video class="mg-live__media" style="left:calc(var(--u) * -6.52);top:calc(var(--u) * -5.7);width:calc(var(--u) * 29.32);height:calc(var(--u) * 29.32);object-fit:fill" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/sphere.webm" type="video/webm"><source src="../../assets/images/thumb-mel/sphere.mp4" type="video/mp4"></video></div>
-                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-07.webp" alt="" style="left:calc(var(--u) * 11.52);top:calc(var(--u) * 463.64);width:calc(var(--u) * 31);height:calc(var(--u) * 31);clip-path:inset(calc(var(--u) * 2.56) calc(var(--u) * 5.4) calc(var(--u) * 7.96) calc(var(--u) * 5.12))">
-                <div class="mg-live__glass s2h__fab" style="left:calc(var(--u) * 13.71);top:calc(var(--u) * 429.0);width:calc(var(--u) * 212.57);height:calc(var(--u) * 57.6);border-radius:calc(var(--u) * 9.6) calc(var(--u) * 9.6) calc(var(--u) * 9.6) calc(var(--u) * 9.6);background:rgba(0,0,0,0.5);-webkit-backdrop-filter:blur(calc(var(--u) * 9.6));backdrop-filter:blur(calc(var(--u) * 9.6))"></div>
-                <div class="mg-live__glass s2h__fab" style="left:calc(var(--u) * 24.69);top:calc(var(--u) * 442.71);width:calc(var(--u) * 115.2);height:calc(var(--u) * 30.17);border-radius:calc(var(--u) * 17.92) calc(var(--u) * 17.92) calc(var(--u) * 17.92) calc(var(--u) * 17.92);background:rgba(255,255,255,1);-webkit-backdrop-filter:blur(calc(var(--u) * 9.6));backdrop-filter:blur(calc(var(--u) * 9.6))"></div>
-                <img class="mg-live__ov s2h__fab" src="../../assets/images/mel-ai/live/entry-after-08.webp" alt="" style="left:calc(var(--u) * 54.79);top:calc(var(--u) * 452.45);width:calc(var(--u) * 55);height:calc(var(--u) * 11)">
-                <div class="mg-live__glass s2h__fab" style="left:calc(var(--u) * 148.11);top:calc(var(--u) * 442.71);width:calc(var(--u) * 67.2);height:calc(var(--u) * 30.17);border-radius:calc(var(--u) * 17.92) calc(var(--u) * 17.92) calc(var(--u) * 17.92) calc(var(--u) * 17.92);background:rgba(28,27,28,0.8);-webkit-backdrop-filter:blur(calc(var(--u) * 9.6));backdrop-filter:blur(calc(var(--u) * 9.6))"></div>
-                <img class="mg-live__ov s2h__fab" src="../../assets/images/mel-ai/live/entry-after-09.webp" alt="" style="left:calc(var(--u) * 165.73);top:calc(var(--u) * 454.1);width:calc(var(--u) * 32.5);height:calc(var(--u) * 7)">
-                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-10.webp" alt="" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 0.0);width:calc(var(--u) * 240.5);height:calc(var(--u) * 56.5);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0.5) calc(var(--u) * 0) calc(var(--u) * 0) round calc(var(--u) * 16.46) calc(var(--u) * 16.46) calc(var(--u) * 0) calc(var(--u) * 0))">
-              </div></div></div>
-              <p class="s2h__talk"><span class="s2p s2p--you"><i>You</i><span>I wish we could watch<br>the sunset together.</span></span></p>
+                </div>
+                <div class="s2h__shade"></div>
+                <div class="s2h__ctl">
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-25.webp" alt="" style="left:calc(var(--u) * 9.98);top:calc(var(--u) * 459.52);width:calc(var(--u) * 33.5);height:calc(var(--u) * 35)">
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-26.webp" alt="" style="left:calc(var(--u) * 103.1);top:calc(var(--u) * 459.52);width:calc(var(--u) * 33.5);height:calc(var(--u) * 35)">
+                <div class="mg-live__clip" style="left:calc(var(--u) * 203.9);top:calc(var(--u) * 467.2);width:calc(var(--u) * 17.92);height:calc(var(--u) * 17.92);border-radius:calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96)"><video class="mg-live__media" style="left:calc(var(--u) * -6.52);top:calc(var(--u) * -5.7);width:calc(var(--u) * 29.32);height:calc(var(--u) * 29.32);object-fit:fill" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/sphere.webm" type="video/webm"><source src="../../assets/images/thumb-mel/sphere.mp4" type="video/mp4"></video></div>
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-27.webp" alt="" style="left:calc(var(--u) * 202.62);top:calc(var(--u) * 465.91);width:calc(var(--u) * 20.5);height:calc(var(--u) * 20.5);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0.02) calc(var(--u) * 0.02) calc(var(--u) * 0))">
+                </div>
+                <p class="s2h__say s2h__say--you">I wish we could watch<br>the sunset together!</p>
+                <p class="s2h__say s2h__say--ai">That would be lovely.</p>
+                <div class="s2h__panel"><span class="s2h__go"></span><span class="s2h__no"></span><svg class="s2h__ring" viewBox="0 0 212.57 57.6" aria-hidden="true"><defs><linearGradient id="s2hP" x1="0" y1="0" x2="1" y2=".35"><stop stop-color="#d2d2d4" stop-opacity=".68"/><stop offset="1" stop-color="#919193" stop-opacity=".5"/></linearGradient><linearGradient id="s2hG" x1="0" y1="0" x2="1" y2=".35"><stop stop-color="#d4d4d4" stop-opacity=".6"/><stop offset="1" stop-color="#5e5e5e" stop-opacity=".6"/></linearGradient><linearGradient id="s2hN" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0f0f0" stop-opacity=".6"/><stop offset="1" stop-color="#8c8c8c" stop-opacity=".6"/></linearGradient></defs><g fill="none"><rect x=".5" y=".5" width="211.57" height="56.6" rx="9.1" stroke="url(#s2hP)"/><rect x="11.47" y="14.21" width="114.2" height="29.17" rx="14.58" fill="#fff" stroke="url(#s2hG)"/><rect x="134.9" y="14.21" width="66.2" height="29.17" rx="14.58" fill="#1b191b" stroke="url(#s2hN)"/></g></svg><img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-08.webp" alt="" style="left:calc(var(--u) * 41.08);top:calc(var(--u) * 23.45);width:calc(var(--u) * 55);height:calc(var(--u) * 11)"><img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-09.webp" alt="" style="left:calc(var(--u) * 152.02);top:calc(var(--u) * 25.1);width:calc(var(--u) * 32.5);height:calc(var(--u) * 7)"></div>
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-04.webp" alt="" style="z-index:4;left:calc(var(--u) * 0.0);top:calc(var(--u) * 0.0);width:calc(var(--u) * 240);height:calc(var(--u) * 77);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) round calc(var(--u) * 16.46) calc(var(--u) * 16.46) calc(var(--u) * 0) calc(var(--u) * 0))">
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-10.webp" alt="" style="z-index:4;left:calc(var(--u) * 0.0);top:calc(var(--u) * 0.0);width:calc(var(--u) * 240.5);height:calc(var(--u) * 56.5);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0.5) calc(var(--u) * 0) calc(var(--u) * 0) round calc(var(--u) * 16.46) calc(var(--u) * 16.46) calc(var(--u) * 0) calc(var(--u) * 0))">
+              </div></div><span class="mgl__call">Floating<br>button</span></div>
             </div>
             <p class="mgw__cap"><strong>The AI adapts to users</strong><br>It answers and shows a choice, and the chat goes on.</p>
           </div>
@@ -1885,6 +1975,19 @@ s.classList.add('is-wait');
 new IntersectionObserver(function(e){var r=e[e.length-1].intersectionRatio;
 if(r>=.6)s.classList.remove('is-wait');
 else if(r===0)s.classList.add('is-wait')},{threshold:[0,.6]}).observe(s)})();
+</script>
+<script>
+/* Solution 2: the After call always starts from the user speaking */
+(function(){
+  var s=document.querySelector('.s2h--after');
+  if(!s||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  s.classList.add('is-wait');
+  new IntersectionObserver(function(e){
+    var x=e[e.length-1];
+    if(!x.isIntersecting)s.classList.add('is-wait');
+    else if(x.intersectionRatio>=.35)s.classList.remove('is-wait');
+  },{threshold:[0,.35]}).observe(s);
+})();
 </script>
 </body>
 </html>
