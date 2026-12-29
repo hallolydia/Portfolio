@@ -1000,20 +1000,20 @@ body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-
 .s3.s3--old p .s2p.s2p{padding:8px 14px;border-radius:10px;font-size:13px;line-height:18px;letter-spacing:-.01em;color:#5d6779;box-shadow:0 8px 20px -12px rgba(50,58,76,.3)}
 .s3--old>.s3__ai+.s3__you.s3__you{margin-top:30px}
 /* After: the tray hangs from the line that set it off, the same step in on both sides */
-.s3>.s3__tray{position:relative;align-self:center;align-items:flex-start;justify-content:center;box-sizing:border-box;width:308px;height:94px;padding-top:26px;border-radius:0 0 24px 24px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.72) 88%)}
-.s3__tray::before{content:"";position:absolute;z-index:-1;left:22px;right:22px;bottom:-6px;height:40px;border-radius:30px;background:rgba(72,84,112,.22);filter:blur(16px)}
-.s3__tray .s2w__btn{margin:0;padding:0 27px;font-size:15.5px;line-height:48px;box-shadow:0 12px 26px -10px rgba(50,60,90,.42)}
+.s3>.s3__tray{position:relative;align-self:center;align-items:flex-start;justify-content:center;box-sizing:border-box;width:308px;height:94px;padding-top:26px;border-radius:0 0 24px 24px;background:linear-gradient(180deg,rgba(255,255,255,.3),#fff 82%);box-shadow:0 1px 2px rgba(50,60,90,.07),0 14px 30px -10px rgba(50,60,90,.2)}
+.s3__tray::before{content:"";position:absolute;z-index:-1;left:-14px;right:-14px;top:6px;bottom:-12px;border-radius:36px;background:rgba(72,84,112,.13);filter:blur(16px)}
+.s3__tray .s2w__btn{margin:0;padding:0 24px;font-size:15px;line-height:42px;box-shadow:0 12px 26px -10px rgba(50,60,90,.42)}
 .s3__tray .s2w__btn::after{content:none}
 .s3__tray .s2w__btn--no{background:#2a2e37}
-.s3__tray .s2w__btn--no::after{content:"";top:calc(100% + 5px);height:22px;border-left:1px solid #a9b1c3}
-.s3__tray small{position:absolute;left:50%;top:calc(100% + 31px);transform:translateX(-50%);font-size:13px;line-height:18px;font-weight:500;letter-spacing:-.01em;color:#5d6779}
+.s3__tray .s2w__btn--no::after{content:"";top:calc(100% + 5px);height:28px;border-left:1px solid #a9b1c3}
+.s3__tray small{position:absolute;left:50%;top:calc(100% + 37px);transform:translateX(-50%);font-size:13px;line-height:18px;font-weight:500;letter-spacing:-.01em;color:#5d6779}
 /* the Design Strategy cards' light: deeper blue-grey at the outer top, white opening behind the talk */
 .mgw__card:has(>.s3){isolation:isolate;overflow:hidden;background:radial-gradient(75% 62% at 0% 0%,#d6dce7,rgba(214,220,231,0)),radial-gradient(70% 52% at 56% 58%,rgba(255,255,255,.6) 14%,rgba(255,255,255,0)),linear-gradient(180deg,#e8ebf1,#eef0f5 40%,#f3f5f8 72%)}
 .mgw__card:has(>.s3):last-child{background:radial-gradient(75% 62% at 100% 0%,#d6dce7,rgba(214,220,231,0)),radial-gradient(70% 52% at 44% 58%,#fff 14%,rgba(255,255,255,0)),linear-gradient(180deg,#e8ebf1,#f0f2f6 40%,#f6f7f9 72%)}
 .s3+.mgw__cap{max-width:320px}
 @media (max-width:1024px){.s3.s3--old{height:204px}}
-@media (max-width:480px){.s3{max-width:292px}.s3.s3--old p .s2p.s2p{font-size:12px;padding:8px 12px}.s3 .s2p{font-size:12px;padding:8px 12px}.s3 .s3__ai~.s3__you .s2p,.s3 .s3__ai~.s3__ai .s2p{font-size:13.5px;padding:12px 12px}.s3>.s3__tray{width:266px}.s3__tray .s2w__btn{padding:0 21px;font-size:15px}.s3+.mgw__cap{max-width:260px}}
-@media (max-width:379px){.s3{max-width:264px}.s3 .s3__ai~.s3__you .s2p,.s3 .s3__ai~.s3__ai .s2p{font-size:12.5px;padding:12px 10px;letter-spacing:-.025em}.s3>.s3__tray{width:248px}.s3__tray .s2w__btn{padding:0 19px;font-size:14.5px}}
+@media (max-width:480px){.s3{max-width:292px}.s3.s3--old p .s2p.s2p{font-size:12px;padding:8px 12px}.s3 .s2p{font-size:12px;padding:8px 12px}.s3 .s3__ai~.s3__you .s2p,.s3 .s3__ai~.s3__ai .s2p{font-size:13.5px;padding:12px 12px}.s3>.s3__tray{width:266px}.s3__tray .s2w__btn{padding:0 20px;font-size:14.5px}.s3+.mgw__cap{max-width:260px}}
+@media (max-width:379px){.s3{max-width:264px}.s3 .s3__ai~.s3__you .s2p,.s3 .s3__ai~.s3__ai .s2p{font-size:12.5px;padding:12px 10px;letter-spacing:-.025em}.s3>.s3__tray{width:248px}.s3__tray .s2w__btn{padding:0 18px;font-size:14px}}
 /* the brand card above the three options: a low strip, the same gap as between the options, both phones cut just below the blob */
 .mg-stack>.mgb--solo:has(+.mg-options){margin-bottom:-20px}
 @media (max-width:1024px){.mg-stack>.mgb--solo:has(+.mg-options){margin-bottom:-28px}}
