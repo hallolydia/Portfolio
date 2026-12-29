@@ -592,6 +592,16 @@ body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-
 .mgx__call::before{content:"";position:absolute;left:-6px;top:50%;width:30px;border-top:1.5px dashed var(--mg-accent);opacity:.6}
 .mgx__call::after{content:"";position:absolute;left:24px;top:0;height:100%;border-left:2px solid var(--mg-accent)}
 .mgx__call--a{top:calc(39px - 15px)}
+.mgx__date{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .6s ease}
+.mgx.is-date .mgx__date{opacity:1}
+.mgx__date video{display:block;width:100%;height:100%;object-fit:cover}
+.mgx__date img{position:absolute;z-index:1;left:0;top:0;width:100%;height:100%}
+.mgx.a3 .mgx__call--c{opacity:1;transform:none}
+.mgx__call--c{top:calc(39px - 15px)}
+.mgx__hit--pick{left:12px;top:266px;width:86px;height:112px;border-radius:9px;display:none}
+.mgx__hit--close{left:0;top:18px;width:44px;height:44px;display:none}
+.mgx.is-mode:not(.is-date) .mgx__hit--pick,.mgx.is-date .mgx__hit--close{display:block}
+.mgx.is-date .mgx__hit--back{display:none}
 .mgx__call--b{top:calc(223px - 15px)}
 .mgx.a1 .mgx__call--a,.mgx.a2 .mgx__call--b{opacity:1;transform:none}
 @media (max-width:1024px){.mgw--ix{grid-template-columns:1fr}.mgw--ix .mgw__card:last-child .mgw__dev{margin-right:0}}
@@ -1604,7 +1614,75 @@ body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-
     </div>
   </section>
 
-  <!-- Iteration: onboarding, tooltip, clear switch -->
+  <!-- Design Solution 3: a clear switch the user controls -->
+  <section class="mg-solution s3sec">
+    <div class="mg-container mg-solution__inner">
+      <div class="mg-stack">
+        <div class="mg-text mg-text--g20">
+          <div class="mg-head">
+            <span class="mg-label mg-label--chip">SOLUTION 3. MORE USER CONTROL</span>
+            <h2 class="mg-title mg-title--tight">I gave Interactive Mode its own screen,<br class="lt-br"> so users know where they are and choose what's next.</h2>
+          </div>
+          <p class="mg-body">In user testing, people missed that the mode had changed, because the call went from a loading screen straight into a date. Now a clearly titled screen sits between the two, so nothing starts by surprise.</p>
+        </div>
+      <div class="mgw mgw--ix">
+          <div class="mgw__card">
+            <span class="mgw__chip mgw__chip--before">Before</span>
+            <div class="mgw__row">
+              <div class="mgw__dev">
+                <div class="mgz" role="img" aria-label="Before: a loading screen, then straight into the date with no sign that the mode changed">
+                  <div class="mgz__l">
+                    <img class="mgz__bg" src="../../assets/images/mel-ai/flow/p1.webp" alt="">
+                    <div class="mgz__shade"></div>
+                    <img class="mgz__ui" src="../../assets/images/mel-ai/flow/p3ui.webp" width="297" height="70" alt="">
+                    <div class="mgz__txt"><span>Getting ready</span><span>for your date<b class="mgf__dots" style="font-weight:500"><i>.</i><i>.</i><i>.</i></b></span></div>
+                  </div>
+                  <img class="mgz__o" src="../../assets/images/mel-ai/switch-on.webp" width="485" height="1051" alt="">
+                </div>
+                <p class="mgw__cap"><strong>Users land in a date</strong><br>A loading screen, then the date. Nothing names the mode.</p>
+              </div>
+            </div>
+          </div>
+          <div class="mgw__card">
+            <span class="mgw__chip">After</span>
+            <div class="mgw__row">
+              <div class="mgw__dev">
+                <div class="mg-live mgl mgx" id="mgx">
+                  <div class="mgx__scr">
+                    <div class="mgl__clip mgx__chat"><div class="mg-live__stage">
+                <div class="mg-live__clip" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 0.0);width:calc(var(--u) * 240);height:calc(var(--u) * 519.68);border-radius:calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 0) calc(var(--u) * 0)"><video class="mg-live__media" style="left:calc(var(--u) * -11.56);top:calc(var(--u) * 0);width:calc(var(--u) * 292.32);height:calc(var(--u) * 519.68);object-fit:fill" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/woman.webm" type="video/webm"><source src="../../assets/images/thumb-mel/woman.mp4" type="video/mp4"></video></div>
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-23.webp" alt="" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 0.01);width:calc(var(--u) * 240);height:calc(var(--u) * 77);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) round calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 0) calc(var(--u) * 0))">
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-24.webp" alt="" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 442.88);width:calc(var(--u) * 240);height:calc(var(--u) * 77);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0.2) calc(var(--u) * 0))">
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-25.webp" alt="" style="left:calc(var(--u) * 9.98);top:calc(var(--u) * 459.52);width:calc(var(--u) * 33.5);height:calc(var(--u) * 35)">
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-26.webp" alt="" style="left:calc(var(--u) * 103.1);top:calc(var(--u) * 459.52);width:calc(var(--u) * 33.5);height:calc(var(--u) * 35)">
+                <div class="mg-live__clip" style="left:calc(var(--u) * 203.9);top:calc(var(--u) * 467.2);width:calc(var(--u) * 17.92);height:calc(var(--u) * 17.92);border-radius:calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96)"><video class="mg-live__media" style="left:calc(var(--u) * -6.52);top:calc(var(--u) * -5.7);width:calc(var(--u) * 29.32);height:calc(var(--u) * 29.32);object-fit:fill" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/sphere.webm" type="video/webm"><source src="../../assets/images/thumb-mel/sphere.mp4" type="video/mp4"></video></div>
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-27.webp" alt="" style="left:calc(var(--u) * 202.62);top:calc(var(--u) * 465.91);width:calc(var(--u) * 20.5);height:calc(var(--u) * 20.5);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0.02) calc(var(--u) * 0.02) calc(var(--u) * 0))">
+                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-30.webp" alt="" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 0.01);width:calc(var(--u) * 240);height:calc(var(--u) * 56.5);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) round calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 0) calc(var(--u) * 0))">
+              </div></div>
+                    <div class="mgx__dim"></div>
+                    <div class="mgx__mode"><img src="../../assets/images/mel-ai/switch-after.webp" width="396" height="857" alt="The Interactive mode screen with Date and Role-play tabs and date scenarios"></div>
+                    <div class="mgx__date"><video muted loop playsinline preload="metadata" aria-hidden="true"><source src="../../assets/images/mel-ai/video/restaurant.webm" type="video/webm"><source src="../../assets/images/mel-ai/video/restaurant.mp4" type="video/mp4"></video><img src="../../assets/images/mel-ai/date-preset-ui.webp" width="720" height="1560" alt="The Fancy Restaurant date screen, with an X to close it and a Go on a date button"></div>
+                  </div>
+                  <span class="mgx__box mgx__box--a"></span><span class="mgx__box mgx__box--b"></span>
+                  <button class="mgx__hit mgx__hit--entry" type="button" aria-label="Open Interactive mode"></button>
+                  <button class="mgx__hit mgx__hit--back" type="button" aria-label="Back to the call"></button>
+                  <button class="mgx__hit mgx__hit--pick" type="button" aria-label="Open the Fancy Restaurant date"></button>
+                  <button class="mgx__hit mgx__hit--close" type="button" aria-label="Close the Fancy Restaurant date"></button>
+                  <span class="mgx__tap" aria-hidden="true"></span>
+                  <span class="mgx__call mgx__call--a">Clear title and a way back</span>
+                  <span class="mgx__call mgx__call--b">Choices for what to play</span>
+                  <span class="mgx__call mgx__call--c">Leave anytime</span>
+                </div>
+                <p class="mgw__cap"><strong>Users choose to start one</strong><br>Nothing begins<br>until they pick a date.</p>
+              </div>
+            </div>
+          </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Iteration: onboarding, tooltip -->
   <section class="mg-section">
     <div class="mg-container mg-stack">
       <div class="mg-text mg-text--g20">
@@ -1653,59 +1731,6 @@ body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-
                 </div>
               </div>
             <div class="mgt__info"><p class="mgt__lead">Reminds users the mode exists, then gets out of the way.</p><dl class="mgt__spec"><dt>Who</dt><dd>Users who haven't tried the mode</dd><dt>When</dt><dd>After 5 conversation turns</dd><dt>Stays</dt><dd>6 seconds, then it disappears on its own</dd></dl></div>
-          </div>
-      </div>
-      <div class="mg-text mg-text--g20 mgi__sw">
-        <h2 class="mg-title">Making the switch into Interactive Mode clear</h2>
-        <p class="mg-body">Users missed that the mode had changed: after a tap, the call went from a loading screen straight into the date. Now they land first on a dedicated Interactive mode screen, with a clear title, a way back, and choices for what to play.</p>
-      </div>
-      <div class="mgw mgw--ix">
-          <div class="mgw__card">
-            <span class="mgw__chip mgw__chip--before">Before</span>
-            <div class="mgw__row">
-              <div class="mgw__dev">
-                <div class="mgz" role="img" aria-label="Before: a loading screen, then straight into the date with no sign that the mode changed">
-                  <div class="mgz__l">
-                    <img class="mgz__bg" src="../../assets/images/mel-ai/flow/p1.webp" alt="">
-                    <div class="mgz__shade"></div>
-                    <img class="mgz__ui" src="../../assets/images/mel-ai/flow/p3ui.webp" width="297" height="70" alt="">
-                    <div class="mgz__txt"><span>Getting ready</span><span>for your date<b class="mgf__dots" style="font-weight:500"><i>.</i><i>.</i><i>.</i></b></span></div>
-                  </div>
-                  <img class="mgz__o" src="../../assets/images/mel-ai/switch-on.webp" width="485" height="1051" alt="">
-                </div>
-                <p class="mgw__cap">A loading screen, then straight into the date. Nothing said the mode had changed.</p>
-              </div>
-            </div>
-          </div>
-          <div class="mgw__card">
-            <span class="mgw__chip">After</span>
-            <div class="mgw__row">
-              <div class="mgw__dev">
-                <div class="mg-live mgl mgx" id="mgx">
-                  <div class="mgx__scr">
-                    <div class="mgl__clip mgx__chat"><div class="mg-live__stage">
-                <div class="mg-live__clip" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 0.0);width:calc(var(--u) * 240);height:calc(var(--u) * 519.68);border-radius:calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 0) calc(var(--u) * 0)"><video class="mg-live__media" style="left:calc(var(--u) * -11.56);top:calc(var(--u) * 0);width:calc(var(--u) * 292.32);height:calc(var(--u) * 519.68);object-fit:fill" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/woman.webm" type="video/webm"><source src="../../assets/images/thumb-mel/woman.mp4" type="video/mp4"></video></div>
-                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-23.webp" alt="" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 0.01);width:calc(var(--u) * 240);height:calc(var(--u) * 77);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) round calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 0) calc(var(--u) * 0))">
-                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-24.webp" alt="" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 442.88);width:calc(var(--u) * 240);height:calc(var(--u) * 77);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0.2) calc(var(--u) * 0))">
-                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-25.webp" alt="" style="left:calc(var(--u) * 9.98);top:calc(var(--u) * 459.52);width:calc(var(--u) * 33.5);height:calc(var(--u) * 35)">
-                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-26.webp" alt="" style="left:calc(var(--u) * 103.1);top:calc(var(--u) * 459.52);width:calc(var(--u) * 33.5);height:calc(var(--u) * 35)">
-                <div class="mg-live__clip" style="left:calc(var(--u) * 203.9);top:calc(var(--u) * 467.2);width:calc(var(--u) * 17.92);height:calc(var(--u) * 17.92);border-radius:calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96) calc(var(--u) * 8.96)"><video class="mg-live__media" style="left:calc(var(--u) * -6.52);top:calc(var(--u) * -5.7);width:calc(var(--u) * 29.32);height:calc(var(--u) * 29.32);object-fit:fill" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/sphere.webm" type="video/webm"><source src="../../assets/images/thumb-mel/sphere.mp4" type="video/mp4"></video></div>
-                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-27.webp" alt="" style="left:calc(var(--u) * 202.62);top:calc(var(--u) * 465.91);width:calc(var(--u) * 20.5);height:calc(var(--u) * 20.5);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0.02) calc(var(--u) * 0.02) calc(var(--u) * 0))">
-                <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-30.webp" alt="" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 0.01);width:calc(var(--u) * 240);height:calc(var(--u) * 56.5);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) round calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 0) calc(var(--u) * 0))">
-              </div></div>
-                    <div class="mgx__dim"></div>
-                    <div class="mgx__mode"><img src="../../assets/images/mel-ai/switch-after.webp" width="396" height="857" alt="The Interactive mode screen with Date and Role-play tabs and date scenarios"></div>
-                  </div>
-                  <span class="mgx__box mgx__box--a"></span><span class="mgx__box mgx__box--b"></span>
-                  <button class="mgx__hit mgx__hit--entry" type="button" aria-label="Open Interactive mode"></button>
-                  <button class="mgx__hit mgx__hit--back" type="button" aria-label="Back to the call"></button>
-                  <span class="mgx__tap" aria-hidden="true"></span>
-                  <span class="mgx__call mgx__call--a">Clear title and a way back</span>
-                  <span class="mgx__call mgx__call--b">Choices for what to play</span>
-                </div>
-                <p class="mgw__cap">Entering opens a dedicated screen. Back returns to the call.</p>
-              </div>
-            </div>
           </div>
       </div>
     </div>
@@ -1852,7 +1877,7 @@ body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-
 <script>
 /* TEST ONLY: build left TOC from section labels */
 (function () {
-  var map = {'TRY IT':'Try it',OVERVIEW:'Overview',CONTEXT:'Context',PROBLEM:'Problem','WHY IT MATTERS':'Why It Matters','TRADE-OFF':'Trade-off',GOAL:'Goal',EXPLORATION:'Exploration',HYPOTHESIS:'Hypothesis','DESIGN STRATEGY':'Design Strategy','SOLUTION 1. EASIER TO FIND':'Solution 1','SOLUTION 2. MORE NATURAL TO START':'Solution 2',RESULT:'Result','LESSONS LEARNED':'Lessons Learned',ITERATION:'Iteration'};
+  var map = {'TRY IT':'Try it',OVERVIEW:'Overview',CONTEXT:'Context',PROBLEM:'Problem','WHY IT MATTERS':'Why It Matters','TRADE-OFF':'Trade-off',GOAL:'Goal',EXPLORATION:'Exploration',HYPOTHESIS:'Hypothesis','DESIGN STRATEGY':'Design Strategy','SOLUTION 1. EASIER TO FIND':'Solution 1','SOLUTION 2. MORE NATURAL TO START':'Solution 2','SOLUTION 3. MORE USER CONTROL':'Solution 3',RESULT:'Result','LESSONS LEARNED':'Lessons Learned',ITERATION:'Iteration'};
   var nav = document.createElement('nav'); nav.className = 'lt-toc'; nav.setAttribute('aria-label','On this page');
   var items = [];
   document.querySelectorAll('section .mg-label').forEach(function (l) {
@@ -1903,21 +1928,22 @@ body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-
 </script>
 <script src="../cs-nav.js"></script>
 <script>document.querySelectorAll('.o3__vid--slow').forEach(function(v){var s=function(){v.playbackRate=.6};s();v.addEventListener('loadedmetadata',s);v.addEventListener('play',s)})</script>
-<script>(function(){var r=document.getElementById('mgx');if(!r)return;var tap=r.querySelector('.mgx__tap'),eB=r.querySelector('.mgx__hit--entry'),bB=r.querySelector('.mgx__hit--back');var T=[],auto=true,vis=false,reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var E={x:(203.9+8.96)*220/240,y:(467.2+8.96)*220/240},B={x:22,y:38};
+<script>(function(){var r=document.getElementById('mgx');if(!r)return;var tap=r.querySelector('.mgx__tap'),eB=r.querySelector('.mgx__hit--entry'),bB=r.querySelector('.mgx__hit--back'),pB=r.querySelector('.mgx__hit--pick'),cB=r.querySelector('.mgx__hit--close'),dv=r.querySelector('.mgx__date video');var T=[],auto=true,vis=false,reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var E={x:(203.9+8.96)*220/240,y:(467.2+8.96)*220/240},B={x:22,y:38},P={x:55,y:312},C={x:17,y:39};
 function at(t,f){T.push(setTimeout(f,t))}function clr(){T.forEach(clearTimeout);T=[]}
 function ring(p){tap.style.setProperty('--tx',p.x+'px');tap.style.setProperty('--ty',p.y+'px')}
 function off(){tap.className='mgx__tap'}
-function ann(on){r.classList.remove('a1','a2');if(on){at(750,function(){r.classList.add('a1')});at(1850,function(){r.classList.add('a2')})}}
-function go(on){r.classList.toggle('is-mode',on);ann(on)}
+function ann(on){r.classList.remove('a1','a2','a3');if(on){at(750,function(){r.classList.add('a1')});at(1850,function(){r.classList.add('a2')})}}
+function go(on,quiet){r.classList.remove('is-date');dv.pause();r.classList.toggle('is-mode',on);ann(on&&!quiet)}
+function date(){ann(false);r.classList.add('is-date');dv.currentTime=0;var p=dv.play();if(p&&p.catch)p.catch(function(){});at(750,function(){r.classList.add('a3')})}
 function touch(p,done,t0){at(t0,function(){tap.className='mgx__tap is-jump';ring({x:p.x+42,y:p.y+96});void tap.offsetWidth});
 at(t0+40,function(){tap.className='mgx__tap is-on';ring(p)});at(t0+1250,function(){tap.classList.add('is-press')});
 at(t0+1560,function(){tap.className='mgx__tap is-out';done()});at(t0+2100,off)}
 function cycle(){if(!auto||!vis)return;clr();go(false);off();
-touch(E,function(){go(true)},700);at(8400,function(){touch(B,function(){go(false)},0)});at(12000,cycle)}
+touch(E,function(){go(true)},700);at(7600,function(){touch(P,date,0)});at(12600,function(){touch(C,function(){go(true,true)},0)});at(15400,function(){touch(B,function(){go(false)},0)});at(19000,cycle)}
 function manual(on){auto=false;clr();off();go(on)}
-[[eB,E],[bB,B]].forEach(function(x){x[0].addEventListener('mouseenter',function(){if(auto)return;tap.className='mgx__tap is-jump';ring(x[1]);void tap.offsetWidth;tap.className='mgx__tap is-on'});x[0].addEventListener('mouseleave',function(){if(auto)return;off()});x[0].addEventListener('mousedown',function(){if(!auto)tap.classList.add('is-press')});x[0].addEventListener('mouseup',function(){tap.classList.remove('is-press')})});
-eB.addEventListener('click',function(){manual(true)});bB.addEventListener('click',function(){manual(false)});
+[[eB,E],[bB,B],[pB,P],[cB,C]].forEach(function(x){x[0].addEventListener('mouseenter',function(){if(auto)return;tap.className='mgx__tap is-jump';ring(x[1]);void tap.offsetWidth;tap.className='mgx__tap is-on'});x[0].addEventListener('mouseleave',function(){if(auto)return;off()});x[0].addEventListener('mousedown',function(){if(!auto)tap.classList.add('is-press')});x[0].addEventListener('mouseup',function(){tap.classList.remove('is-press')})});
+eB.addEventListener('click',function(){manual(true)});bB.addEventListener('click',function(){manual(false)});pB.addEventListener('click',function(){auto=false;clr();off();date()});cB.addEventListener('click',function(){manual(true)});
 if('IntersectionObserver' in window&&!reduce){new IntersectionObserver(function(en){vis=en[0].isIntersecting;if(vis&&auto)cycle();else if(!vis&&auto){clr();go(false);off()}},{threshold:.5}).observe(r)}
 })();</script>
 <script>document.querySelectorAll('.mgb__ph video,.mgw video').forEach(function(v){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){v.removeAttribute('autoplay');v.pause()}})</script>
