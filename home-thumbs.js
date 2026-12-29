@@ -1,8 +1,9 @@
-/* Home Featured Work: motion inside the thumbnails (Mel real flow, MemeCore scroll, SK on gloves). Spot stays still. */
+/* Home Featured Work: motion inside the thumbnails (Mel real flow, MemeCore scroll, SK on gloves). Spot stays still.
+   The Mel case study's hero shows the same Mel scene with this same file, so a card that isn't on the page is skipped. */
 (() => {
   const cards = [...document.querySelectorAll('#work .work-card')];
   /* Find each card by what is in it, so reordering the cards never breaks the motion */
-  const cardWith = sel => cards.find(c => c.querySelector(sel));
+  const cardWith = sel => cards.find(c => c.querySelector(sel)), skCard = cardWith('a[href="work/sk/"]');
   const add = (parent, html) => parent.insertAdjacentHTML('beforeend', html);
 
   const layer = (card, cls, src) => {
@@ -11,33 +12,35 @@
     img.remove();
     return t.querySelector('.' + cls);
   };
-  const skArt = layer(cardWith('a[href="work/sk/"]'), 'v8-sk', 'assets/images/thumb-work-sk-hmi.webp');
+  const skArt = skCard && layer(skCard, 'v8-sk', '/assets/images/thumb-work-sk-hmi.webp');
   const pct = (x, y, w, h, H) => `left:${x / 20}%;top:${y / H * 100}%;width:${w / 20}%;height:${h / H * 100}%`;
 
   /* 1. Mel: the real Figma flow, with a single zoom on the key moment.
      Tutorial (Skip) > "Hi there!" > rainbow button > date modes > Fancy Restaurant > conversation.
      The bottom bar is ONE persistent layer (today's live bar), so it never shifts between screens. */
   (() => {
-    const card = cardWith('.thumb-scene--mel'), scene = card.querySelector('.thumb-scene--mel'), phone = scene.querySelector('.tsl-front');
+    const card = cardWith('.thumb-scene--mel');
+    if (!card) return;
+    const scene = card.querySelector('.thumb-scene--mel'), phone = scene.querySelector('.tsl-front');
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const cam = document.createElement('div'); cam.className = 'v9-cam';
     const logo = scene.querySelector('.tsl-logo');
     cam.append(...[...scene.children].filter(n => n !== logo && !n.classList.contains('tsl-bg'))); scene.append(cam, logo);
     cam.querySelectorAll('video').forEach(v => v.play().catch(() => {}));
-    const art = n => `assets/images/home-thumbs/${n}.webp`;
+    const art = n => `/assets/images/home-thumbs/${n}.webp`;
     const live = phone.querySelector('.tsl-front__video'); live.poster = art('mel-woman-poster'); live.preload = 'auto';
-    ['mel-3-modes', 'mel-detail-v2', 'mel-restaurant-clean', 'mel-detail-btn.png'].forEach(n => { new Image().src = n.includes('.') ? `assets/images/home-thumbs/${n}` : art(n); });
+    ['mel-3-modes', 'mel-detail-v2', 'mel-restaurant-clean', 'mel-detail-btn.png'].forEach(n => { new Image().src = n.includes('.') ? `/assets/images/home-thumbs/${n}` : art(n); });
     phone.insertAdjacentHTML('beforeend', `
       <i class="v9-m v9-dim"></i>
       <div class="v9-m v9-tip"><div class="v9-oc"><b class="v9-oc__t">Interactive mode</b><p class="v9-oc__b">Go on virtual dates and role-play with your AI!</p><div class="v9-oc__f"><span class="v9-oc__skip">Skip</span><i class="v9-oc__dots"><u></u><u></u><u class="on"></u><u></u></i><span class="v9-oc__next">Next<svg viewBox="0 0 6 6" width="6" height="6"><path d="M2 .8L4.2 3L2 5.2" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><svg class="v9-oc__tail" viewBox="0 0 12 6"><path d="M0 0H12L7.2 5Q6 6.3 4.8 5Z" fill="#fff"/></svg></div></div>
       <p class="v9-m v9-hi">Hi there!</p>
       <div class="v9-m v9-modes"><img src="${art('mel-3-modes')}" alt=""><b class="v9-card" style="background-image:url(${art('mel-3-modes')})"></b></div>
       <div class="v9-m v9-rest"><img src="${art('mel-restaurant-clean')}" alt=""></div>
-      <div class="v9-m v9-detail"><img src="${art('mel-detail-v2')}" alt=""><img class="v9-go" src="assets/images/home-thumbs/mel-detail-btn.png" alt=""></div>
+      <div class="v9-m v9-detail"><img src="${art('mel-detail-v2')}" alt=""><img class="v9-go" src="/assets/images/home-thumbs/mel-detail-btn.png" alt=""></div>
       <p class="v9-m v9-cap"><span>Do you like cream or tomato</span><br><span>sauce better?</span></p>
       <i class="v9-m v9-veil"></i>
       <i class="v9-m v9-dot"></i>`);
-    phone.querySelector('.tsl-front__bar').lastElementChild.insertAdjacentHTML('beforeend', '<img class="v9-bulb" src="assets/images/home-thumbs/mel-bulb.png" alt="">');
+    phone.querySelector('.tsl-front__bar').lastElementChild.insertAdjacentHTML('beforeend', '<img class="v9-bulb" src="/assets/images/home-thumbs/mel-bulb.png" alt="">');
     const q = s => phone.querySelector(s);
     const dim = q('.v9-dim'), tip = q('.v9-tip'), hi = q('.v9-hi'), modes = q('.v9-modes'), tile = q('.v9-card'),
           rest = q('.v9-rest'), restImg = rest.firstElementChild, detail = q('.v9-detail'), go = q('.v9-go'), phoneBack = scene.querySelector('.tsl-back'), cap = q('.v9-cap'), lines = [...cap.querySelectorAll('span')], veil = q('.v9-veil'), dot = q('.v9-dot'), bulb = q('.v9-bulb'), sphere = q('.tsl-sphere');
@@ -155,9 +158,11 @@
      one big coin burst. The camera snaps back and the endless white turns out to be the site's rounded card; the card
      lifts away into the full exchange layout, which dissolves into the landing page. */
   (() => {
-    const card = cardWith('.tsm-browser'), browser = card.querySelector('.tsm-browser');
+    const card = cardWith('.tsm-browser');
+    if (!card) return;
+    const browser = card.querySelector('.tsm-browser');
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const src = 'assets/images/home-thumbs/meme-film-v15';
+    const src = '/assets/images/home-thumbs/meme-film-v15';
     browser.insertAdjacentHTML('beforeend', `
       <i class="v13-dim"></i>
       <div class="v13-reveal"><video class="v13-film" muted playsinline preload="auto" aria-hidden="true" src="${src}.webm"></video></div>
@@ -180,7 +185,7 @@
     };
     const title = browser.querySelector('.tsm-browser__title');
     const city = browser.querySelector('.tsm-browser__video');
-    browser.querySelector('.tsm-browser__header').src = 'assets/images/home-thumbs/meme-nav.webp';
+    browser.querySelector('.tsm-browser__header').src = '/assets/images/home-thumbs/meme-nav.webp';
     browser.classList.add('v14');
     browser.insertAdjacentHTML('afterend', '<i class="tsm-browser v15-edge" aria-hidden="true"></i>');
     browser.nextElementSibling.style.height = getComputedStyle(browser).height;   /* the narrow-screen scaling hangs from the bottom */
@@ -263,9 +268,10 @@
   /* 3. SK: both hands start as the artwork's dashed "wear gloves here" outline. "4-1. Heat-resistant" is touched
      and presses in, the outline goes away, and the same hands are left wearing the black heat-resistant gloves. */
   (() => {
-    skArt.querySelector('img').src = 'assets/images/home-thumbs/sk-base.webp';
+    if (!skArt) return;
+    skArt.querySelector('img').src = '/assets/images/home-thumbs/sk-base.webp';
     const S = (x, y, w, h) => pct(x, y, w, h, 1144);
-    const img = (cls, src, box) => `<img class="v9-sk ${cls}" src="assets/images/home-thumbs/${src}" alt="" style="${box}">`;
+    const img = (cls, src, box) => `<img class="v9-sk ${cls}" src="/assets/images/home-thumbs/${src}" alt="" style="${box}">`;
     const hand = (side, x) => img('v9-sk-glow', `sk-dash-${side}.png`, S(x, 830, 124, 120))
       + img('v9-sk-wall', `sk-wall-${side}.png`, S(x, 830, 124, 120))
       + img(`v9-sk-worn v9-sk-worn--${side}`, `sk-worn-${side}.png`, S(x, 830, 124, 120));

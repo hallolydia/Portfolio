@@ -39,6 +39,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Inter:wght@400;500;600&family=DM+Mono:wght@500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../styles.css" />
   <link rel="stylesheet" href="../case-study.css?v=8f0ff67cb8" />
+  <link rel="stylesheet" href="../../home-thumbs.css?v=6" />
   <link rel="stylesheet" href="mel-ai.css?v=ctxg9" />
 
 <style id="layout-test">
@@ -183,7 +184,7 @@
 /* Image / screen boxes run from the text line to the LinkedIn line (80px from the right edge),
    capped at the original 1280px; text stays 940px. Box text one step up. */
 @media (min-width: 1025px) {
-  .mg-cover,
+  .mg-scene,
   .mg-stack > .mg-panel, .mg-stack > .mg-row, .mg-stack > .mg-explore,
   .mg-stack > .mgb, .mg-stack > .mgw, .mg-stack > .mg-options, .mg-stack > .mg-panel-wrap--680, .mg-stack > .mgf-scroll, .mg-stack > .mgr, .mg-stack > .mgtt, .mg-stack > .mgd,
   .mg-container > .mg-split, .mg-hypo .lt-hyp,
@@ -205,7 +206,7 @@
     padding-left: min(calc(100cqw - 1119px), max(calc((100cqw - 940px) / 2), 306px));
     padding-right: 104px;
   }
-  .mg-cover,
+  .mg-scene,
   .mg-stack > .mg-panel, .mg-stack > .mg-row, .mg-stack > .mg-explore,
   .mg-stack > .mgb, .mg-stack > .mgw, .mg-stack > .mg-options, .mg-stack > .mg-panel-wrap--680, .mg-stack > .mgf-scroll, .mg-stack > .mgr, .mg-stack > .mgtt, .mg-stack > .mgd,
   .mg-container > .mg-split, .mg-hypo .lt-hyp,
@@ -981,6 +982,13 @@ body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-
 /* the cues the new AI picks up on */
 .s2r--on .s2r__say em{font-style:normal;color:#f0607f}
 </style>
+<style id="hero-scene">
+/* Hero: the Home thumbnail's scene, whole and uncropped at its own 616:350 shape (phones keep Home's 3:2 crop) */
+#work.mg-scene{width:100%;margin:0;padding:0;background:none;border-radius:20px;overflow:hidden}
+.mg-scene .work-card__thumb{will-change:auto}
+@media (min-width:769px){.mg-scene .work-card .work-card__thumb{height:auto;aspect-ratio:616/350}.mg-scene .work-card .work-card__thumb .thumb-scene{transform-origin:308px 0;scale:var(--ts-cover,1.01)}}
+@media (max-width:768px){#work.mg-scene{border-radius:16px}}
+</style>
 <style id="steps-in">
 /* WHEN AI STEPS IN: the same talk in both cards. In After the first exchange is small and quiet and the second one leads; in Before every line is small.
    The button tray and the card colours come from the Design Strategy cards; the AI is shown by its face */
@@ -1076,23 +1084,79 @@ body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-
           <p class="mg-hero__summary">Mel users could go on role-play dates with their AI partner, but only 13% had ever tried it.<br>I redesigned the way in with an entry button that lives inside the video call.</p>
         </div>
       </div>
-      <div class="mg-cover">
-        <div class="mg-live"><img src="../../assets/images/mel-ai/hero-cover-2026.webp?v=4" srcset="../../assets/images/mel-ai/hero-cover-2026.webp?v=2 1280w, ../../assets/images/mel-ai/hero-cover-2026-2x.webp?v=2 2560w" sizes="(min-width: 1360px) 1280px, (max-width: 768px) calc(100vw - 40px), calc(100vw - 80px)" width="1280" height="520" alt="Mel AI video dating app screens on a Match Group cover" loading="eager">
-          <div class="mg-live__stage" style="--u: calc(100cqw / 1280)">
-            <div class="mg-live__clip" style="left:calc(var(--u) * 427);top:calc(var(--u) * 92);width:calc(var(--u) * 320);height:calc(var(--u) * 692.91);border-radius:calc(var(--u) * 24) calc(var(--u) * 24) calc(var(--u) * 0) calc(var(--u) * 0)"><video class="mg-live__media" style="left:calc(var(--u) * -15.42);top:calc(var(--u) * 0);width:calc(var(--u) * 389.76);height:calc(var(--u) * 692.91);object-fit:fill" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/woman.webm" type="video/webm"><source src="../../assets/images/thumb-mel/woman.mp4" type="video/mp4"></video></div>
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/hero-cover-01.webp" alt="" style="left:calc(var(--u) * 427);top:calc(var(--u) * 92);width:calc(var(--u) * 320);height:calc(var(--u) * 112);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) round calc(var(--u) * 24) calc(var(--u) * 24) calc(var(--u) * 0) calc(var(--u) * 0))">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/hero-cover-02.webp" alt="" style="left:calc(var(--u) * 427);top:calc(var(--u) * 682.51);width:calc(var(--u) * 320);height:calc(var(--u) * 102.5);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0.1) calc(var(--u) * 0))">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/hero-cover-03.webp" alt="" style="left:calc(var(--u) * 427);top:calc(var(--u) * 129.55);width:calc(var(--u) * 320);height:calc(var(--u) * 38)">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/hero-cover-04.webp" alt="" style="left:calc(var(--u) * 440.31);top:calc(var(--u) * 704.7);width:calc(var(--u) * 44.5);height:calc(var(--u) * 46.5)">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/hero-cover-05.webp" alt="" style="left:calc(var(--u) * 564.46);top:calc(var(--u) * 704.7);width:calc(var(--u) * 44.5);height:calc(var(--u) * 46.5)">
-            <div class="mg-live__clip" style="left:calc(var(--u) * 698.87);top:calc(var(--u) * 714.94);width:calc(var(--u) * 23.89);height:calc(var(--u) * 23.89);border-radius:calc(var(--u) * 11.95) calc(var(--u) * 11.95) calc(var(--u) * 11.95) calc(var(--u) * 11.95)"><video class="mg-live__media" style="left:calc(var(--u) * -8.69);top:calc(var(--u) * -7.6);width:calc(var(--u) * 39.1);height:calc(var(--u) * 39.1);object-fit:fill" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="../../assets/images/thumb-mel/sphere.webm" type="video/webm"><source src="../../assets/images/thumb-mel/sphere.mp4" type="video/mp4"></video></div>
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/hero-cover-06.webp" alt="" style="left:calc(var(--u) * 697.16);top:calc(var(--u) * 713.23);width:calc(var(--u) * 27.5);height:calc(var(--u) * 27.5);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0.19) calc(var(--u) * 0.19) calc(var(--u) * 0))">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/hero-cover-07.webp" alt="" style="left:calc(var(--u) * 427);top:calc(var(--u) * 606.74);width:calc(var(--u) * 320);height:calc(var(--u) * 98.5)">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/hero-cover-08.webp" alt="" style="left:calc(var(--u) * 427);top:calc(var(--u) * 92.01);width:calc(var(--u) * 320);height:calc(var(--u) * 38);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) round calc(var(--u) * 24) calc(var(--u) * 24) calc(var(--u) * 0) calc(var(--u) * 0))">
-            <img class="mg-live__ov" src="../../assets/images/mel-ai/live/hero-cover-09.webp" alt="" style="left:calc(var(--u) * 427);top:calc(var(--u) * 755.9);width:calc(var(--u) * 320);height:calc(var(--u) * 29.5);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0.49) calc(var(--u) * 0))">
+      <!-- The same live scene as the Mel thumbnail on Home (styles.css, home-thumbs.css, home-thumbs.js) -->
+      <div class="mg-scene" id="work">
+        <div class="work-card">
+          <div class="work-card__thumb">
+          <div class="thumb-scene thumb-scene--mel" role="img" aria-label="Mel AI video chat thumbnail">
+            <img class="tsl-bg" src="/assets/images/thumb-mel/bg.webp" alt="">
+            <div class="thumb-scene__shade tsl-shade"></div>
+            <img class="tsl-top-fade" src="/assets/images/thumb-mel/top-fade.svg" alt="">
+            <img class="tsl-logo" src="/assets/images/thumb-mel/logo-match-group.webp" alt="">
+
+            <!-- Back phone: Create your own AI appearance -->
+            <div class="tsl-back">
+              <div class="tsl-back__collage"><img src="/assets/images/thumb-mel/collage.webp" alt=""></div>
+              <div class="tsl-back__dim"></div>
+              <div class="tsl-back__top-fade"></div>
+              <p class="tsl-back__heading">Create your own AI appearance</p>
+              <div class="tsl-back__pills">
+                <span class="tsl-pill">Discover<i><img src="/assets/images/thumb-mel/arrow-right.svg" alt=""></i></span>
+                <span class="tsl-pill">Upload photo<i><img src="/assets/images/thumb-mel/arrow-right.svg" alt=""></i></span>
+                <span class="tsl-pill">Choose<br>physical attributes<i><img src="/assets/images/thumb-mel/arrow-right.svg" alt=""></i></span>
+              </div>
+              <div class="tsl-back__nav">
+                <img class="tsl-back__nav-list" src="/assets/images/thumb-mel/ic-list.svg" alt="">
+                <img class="tsl-back__nav-logo" src="/assets/images/thumb-mel/mel-logo.svg" alt="">
+                <img class="tsl-back__nav-user" src="/assets/images/thumb-mel/user.svg" alt="">
+              </div>
+              <div class="tsl-status tsl-status--back">
+                <span class="tsl-status__time">9:41</span>
+                <img class="tsl-status__signal" src="/assets/images/thumb-mel/signal-back.svg" alt="">
+                <img class="tsl-status__wifi" src="/assets/images/thumb-mel/wifi-back.svg" alt="">
+                <img class="tsl-status__battery" src="/assets/images/thumb-mel/battery-back.svg" alt="">
+              </div>
+            </div>
+
+            <!-- Sharp still of the static layers (background, logo, back phone); the front phone and its videos sit on top -->
+            <img class="tsl-still" src="/assets/images/thumb-mel/still-v2.webp" alt="">
+
+            <!-- Front phone: video chat -->
+            <div class="tsl-front">
+              <video class="tsl-front__video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+                <source src="/assets/images/thumb-mel/woman.webm" type="video/webm">
+                <source src="/assets/images/thumb-mel/woman.mp4" type="video/mp4">
+              </video>
+              <div class="tsl-front__top-fade"></div>
+              <div class="tsl-front__bottom-fade"></div>
+              <div class="tsl-front__nav">
+                <img class="tsl-front__nav-icon" src="/assets/images/thumb-mel/arrow-left.svg" alt="">
+                <span class="tsl-front__name">Isabel, 24<img src="/assets/images/thumb-mel/chevron-right.svg" alt=""></span>
+                <img class="tsl-front__nav-icon" src="/assets/images/thumb-mel/volume.svg" alt="">
+              </div>
+              <div class="tsl-front__bar">
+                <span class="tsl-front__btn"><img class="tsl-front__btn-icon tsl-front__btn-icon--shadow" src="/assets/images/thumb-mel/message.svg" alt=""></span>
+                <span class="tsl-front__btn"><img class="tsl-front__btn-icon tsl-front__btn-icon--shadow" src="/assets/images/thumb-mel/mic.svg" alt=""></span>
+                <span class="tsl-front__btn">
+                  <span class="tsl-sphere">
+                    <video class="tsl-sphere__video" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+                      <source src="/assets/images/thumb-mel/sphere.webm" type="video/webm">
+                      <source src="/assets/images/thumb-mel/sphere.mp4" type="video/mp4">
+                    </video>
+                    <img class="tsl-sphere__ring" src="/assets/images/thumb-mel/sphere-ring.svg" alt="">
+                  </span>
+                </span>
+              </div>
+              <div class="tsl-status tsl-status--front">
+                <span class="tsl-status__time">9:41</span>
+                <img class="tsl-status__signal" src="/assets/images/thumb-mel/signal.svg" alt="">
+                <img class="tsl-status__wifi" src="/assets/images/thumb-mel/wifi.svg" alt="">
+                <img class="tsl-status__battery" src="/assets/images/thumb-mel/battery.svg" alt="">
+              </div>
+              <img class="tsl-front__home" src="/assets/images/thumb-mel/home-indicator.svg" alt="">
+            </div>
           </div>
-          <!-- Match Group logo above the cover gradient (cover art: x60 y60, 218 wide on 1280×520) -->
-          <img class="mg-live__ov" src="../../assets/images/thumb-mel/logo-match-group.webp" alt="" style="left:4.6875%;top:11.5385%;width:17.03%;height:auto">
+          </div>
         </div>
       </div>
     </div>
@@ -1918,6 +1982,7 @@ body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-
   </footer>
 
   <script src="../../script.js"></script>
+  <script src="../../home-thumbs.js?v=12"></script>
   <script src="mel-ai.js"></script>
   <script src="mel-try.js" defer></script>
 
