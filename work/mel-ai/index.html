@@ -923,10 +923,15 @@ body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-
 .mg-option:not(.mg-option--selected){--wx:50%;--wy:150px;--wh:170px;--ww:52%;--ch:150px;--ct:227,233,242;--b0:#eef2f7;--b1:#f0f3f7}
 .mwm__panel,.mgb__panel{--wx:50%;--wy:190px;--wh:240px;--ww:54%}
 .mgb__panel{--ct:223,230,240}
-/* the chosen option: white card, blue light melting down from the top, lifted by a soft cool-grey shadow instead of a stroke */
-.mg-options .mg-option.mg-option--selected{border:0;
-  background:radial-gradient(95% 190px at 50% 0%,rgba(208,216,255,.8),rgba(212,220,255,.6) 26%,rgba(220,226,255,.34) 50%,rgba(232,236,255,.12) 76%,rgba(240,243,255,0)),#fff;
-  box-shadow:0 22px 44px -18px rgba(71,85,120,.24),0 6px 16px -6px rgba(71,85,120,.1)}
+/* Solution 1 cards: just enough cool grey to part from the white page, gathered at the top */
+.mgb--solo:has(+.mg-options) .mgb__panel{background:radial-gradient(60% 90% at 0% 0%,#e6ebf3,#e6ebf300),radial-gradient(70% 46% at 50% 48%,#fff 14%,#fff0),linear-gradient(180deg,#f2f4f8,#f5f6f9 40%,#f7f8fa 66%)}
+.mg-options .mg-option:not(.mg-option--selected){background:radial-gradient(75% 58% at 0% 0%,#e6ebf3,#e6ebf300),radial-gradient(70% 46% at 50% 48%,#fff 14%,#fff0),linear-gradient(180deg,#f2f4f8,#f5f6f9 40%,#f7f8fa 66%)}
+.mg-options .mg-option:not(.mg-option--selected):nth-child(2){background:radial-gradient(85% 50% at 50% -6%,#e6ebf3,#e6ebf300),radial-gradient(70% 46% at 50% 48%,#fff 14%,#fff0),linear-gradient(180deg,#f2f4f8,#f5f6f9 40%,#f7f8fa 66%)}
+/* the chosen option: the same card in clear blue, lifted by a soft drop shadow */
+.mg-options .mg-option.mg-option--selected{border:0;background:radial-gradient(75% 58% at 100% 0%,#cfdefa,#cfdefa00),radial-gradient(70% 46% at 50% 48%,#fff 14%,#fff0),linear-gradient(180deg,#e6eefd,#eff4fe 40%,#f6f9ff 66%);
+  box-shadow:0 20px 40px -14px rgba(52,84,150,.3),0 4px 14px -2px rgba(52,84,150,.1)}
+.mg-options .mg-option__tag--selected{color:#3a68c8}
+.mg-option--selected .mg-option__title img{filter:hue-rotate(-12deg) saturate(.92)}
 /* four-step flow: its picture has an old cyan background baked in. The first layer lifts that background to white,
    the second lays the same card light over it; phones, labels and motion keep their colours. */
 .mgf{isolation:isolate;border-radius:0;clip-path:inset(0 round 24px)}
@@ -1026,6 +1031,8 @@ body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-
 .mg-stack>.mgb--solo:has(+.mg-options) .mgb__ph video{aspect-ratio:450/720;border-radius:12px 12px 0 0}
 .mg-stack>.mgb--solo:has(+.mg-options) .mgb__note{flex-basis:264px;margin:101px 0 0 -6px;text-wrap:balance}
 .mg-stack>.mgb--solo:has(+.mg-options) .mgb__note strong{margin-bottom:3px}
+/* desktop: the two screens and the note sit close together as one group in the middle of the strip */
+@media (min-width:1025px){.mg-stack>.mgb--solo:has(+.mg-options) .mgb__panel{gap:16px}.mg-stack>.mgb--solo:has(+.mg-options) .mgb__ph{width:136px;filter:drop-shadow(0 10px 22px rgba(62,80,122,.14))}.mg-stack>.mgb--solo:has(+.mg-options) .mgb__note{flex:0 0 252px;margin:108px 0 0 10px}.mg-stack>.mgb--solo:has(+.mg-options) .mgb__note::before{width:26px}}
 @media (max-width:720px){.mg-stack>.mgb--solo:has(+.mg-options) .mgb__panel{gap:20px}.mg-stack>.mgb--solo:has(+.mg-options) .mgb__note{flex-basis:100%;margin:0;text-wrap:pretty}}
 </style>
 </head>
