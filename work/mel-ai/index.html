@@ -961,6 +961,10 @@ body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-
     linear-gradient(180deg,#eef1f6,#f1f3f6)}
 /* one gap for every row of cards, side by side or stacked */
 .mgd,.mgtt,.mg-options,.mg-row:has(> .mg-result){gap:20px}
+/* the fixed words the old AI listened for */
+.s2r--direct .s2r__say em{font-style:normal;color:#e77c8e}
+/* the cues the new AI picks up on */
+.s2r--on .s2r__say em{font-style:normal;color:#f0607f}
 </style>
 </head>
 <body class="page-mel-ai mg-page">
@@ -1509,12 +1513,12 @@ body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-
         <div class="mgw mgw--even">
           <div class="mgw__card s2r-card">
             <span class="mgw__chip mgw__chip--before">Before</span>
-            <div class="s2r s2r--direct"><span class="s2r__ring"></span><span class="s2r__ring s2r__ring--in"></span><span class="s2r__out">Not recognized</span><span class="s2r__field"></span><span class="s2r__core">Explicit<br>requests</span><span class="s2r__say s2r__say--1">Let&rsquo;s role-play now.</span><span class="s2r__say s2r__say--2">I want to try Interactive Mode.</span><span class="s2r__say s2r__say--3">Let&rsquo;s go on a date at the beach.</span></div>
+            <div class="s2r s2r--direct"><span class="s2r__ring"></span><span class="s2r__ring s2r__ring--in"></span><span class="s2r__out">Not recognized</span><span class="s2r__field"></span><span class="s2r__core">Explicit<br>requests</span><span class="s2r__say s2r__say--1">Let&rsquo;s <em>role-play</em> now.</span><span class="s2r__say s2r__say--2">I want to try <em>Interactive Mode</em>.</span><span class="s2r__say s2r__say--3">Let&rsquo;s <em>go on a date</em> at the beach.</span></div>
             <p class="mgw__cap"><strong>Narrow understanding</strong><br>The AI only recognized explicit&nbsp;requests.</p>
           </div>
           <div class="mgw__card s2r-card">
             <span class="mgw__chip">After</span>
-            <div class="s2r s2r--on"><span class="s2r__field"></span><span class="s2r__wave"></span><span class="s2r__wave s2r__wave--in"></span><span class="s2r__in">Recognized</span><span class="s2r__core">Conversational<br>intent</span><span class="s2r__say s2r__say--tl">I wish we could watch the sunset.</span><span class="s2r__say s2r__say--tr">You&rsquo;d make a great rock star.</span><span class="s2r__say s2r__say--bl">You&rsquo;d look good in a suit.</span><span class="s2r__say s2r__say--br">I miss that caf&eacute; in Paris.</span></div>
+            <div class="s2r s2r--on"><span class="s2r__field"></span><span class="s2r__wave"></span><span class="s2r__wave s2r__wave--in"></span><span class="s2r__in">Recognized</span><span class="s2r__core">Conversational<br>intent</span><span class="s2r__say s2r__say--tl"><em>I wish</em> we could <em>watch</em> the sunset.</span><span class="s2r__say s2r__say--tr">You&rsquo;d make a great <em>rock star</em>.</span><span class="s2r__say s2r__say--bl">You&rsquo;d look good in a <em>suit</em>.</span><span class="s2r__say s2r__say--br">I miss that <em>caf&eacute;</em> in Paris.</span></div>
             <p class="mgw__cap" style="max-width:380px"><strong>Broader understanding</strong><br>AI recognizes potential intent beyond explicit&nbsp;requests.</p>
           </div>
         </div>
