@@ -954,6 +954,11 @@ body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-
 /* Before card in a pair: its tint sits at the inner right edge, a touch paler and running further down,
    so the white of the After card next to it starts at a visible edge */
 .mgw__card:first-child:not(:last-child){--cx:100%;--wx:48%;--ct:225,231,241;--ch:460px}
+/* root cause: one wide, low card, so the light lies flat behind the sentence and the tint rests in the empty right corner, like Results */
+.mgrc{--ct:223,231,243;background:
+    radial-gradient(46% 120px at 24% 62%,rgba(255,255,255,.86) 0,rgba(255,255,255,.77) 18%,rgba(255,255,255,.58) 38%,rgba(255,255,255,.33) 58%,rgba(255,255,255,.11) 80%,rgba(255,255,255,0)),
+    radial-gradient(62% 190px at 100% 0%,rgb(var(--ct)),rgba(var(--ct),.7) 26%,rgba(var(--ct),.36) 50%,rgba(var(--ct),.12) 76%,rgba(var(--ct),0)),
+    linear-gradient(180deg,#eef1f6,#f1f3f6)}
 </style>
 </head>
 <body class="page-mel-ai mg-page">
