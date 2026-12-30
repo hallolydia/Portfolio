@@ -726,8 +726,8 @@ body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-
 .mwm__scr img,.mwm__scr video{position:absolute;display:block;max-width:none}
 .mwm__vid{transition:transform .8s var(--ease);left:calc(var(--u)*-11.56);top:0;width:calc(var(--u)*292.32);height:calc(var(--u)*519.68)}
 .mwm__foot{position:absolute;left:0;bottom:4px;width:100%;height:calc(var(--u)*519.68)}
-.mwm__glow{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity 1.6s cubic-bezier(.45,0,.35,1)}
-.mwm__scrim{transition:opacity 1.6s cubic-bezier(.45,0,.35,1)}
+.mwm__glow{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity .9s cubic-bezier(.45,0,.35,1)}
+.mwm__scrim{transition:opacity .9s cubic-bezier(.45,0,.35,1)}
 .mwm.is-user .mwm__glow{opacity:1}
 .mwm.is-user .mwm__scrim{opacity:0}
 .mwm__glow img{left:0;top:calc(var(--u)*250);width:calc(var(--u)*240);height:calc(var(--u)*270)}
@@ -2086,11 +2086,11 @@ if('IntersectionObserver' in window&&!reduce){new IntersectionObserver(function(
   function close() { on('is-note', false); on('is-sheet', false); sheet.style.removeProperty('--y'); }
   function play() {
     clear(); close(); on('is-user', false); on('is-done', false); hush();
-    at(700, function () { speak('So, what happened at the show last night?', 90); });
-    at(3500, hush);
-    at(3600, function () { on('is-user', true); });
-    at(4500, function () { speak('Okay, so he pulls me up on stage and\u2026', 230); });
-    at(8000, open);
+    at(300, function () { speak('So, what happened at the show last night?', 70); });
+    at(2300, hush);
+    at(2300, function () { on('is-user', true); });
+    at(2700, function () { speak('Okay, so he pulls me up on stage and\u2026', 130); });
+    at(5000, open);
   }
   function after(line) {
     clear(); close(); on('is-user', false); on('is-done', false); hush();
