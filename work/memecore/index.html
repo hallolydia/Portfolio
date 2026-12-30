@@ -36,7 +36,7 @@
   <script defer src="/_vercel/insights/script.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=DM+Mono:wght@500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Inter:wght@400;500;600&family=DM+Mono:wght@500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
   <link rel="stylesheet" href="../../styles.css" />
   <link rel="stylesheet" href="../case-study.css?v=8f0ff67cb8" />
@@ -260,6 +260,246 @@
 </style>
   <link rel="stylesheet" href="../cs-polish.css?v=dmmono6">
   <style>.pd-outcome, .pd-did { --pd-accent: var(--mc-accent); --pd-accent-bg: var(--mc-accent-bg); --pd-panel: var(--mc-panel-top); --pd-body: var(--mc-body); --pd-text: var(--mc-text); }</style>
+<style id="mc-mel-match">
+/* ══ Match the Match Group (Mel) case study ═══════════════════════════════
+   Values measured on work/mel-ai/index.html, 2026-12-29. Same type, spacing and card light;
+   where Mel uses its pink accent this page keeps MemeCore purple.
+   .mc-page.mc-page is doubled on purpose: it beats the older blocks above and cs-polish.css. */
+.mc-page.mc-page {
+  --mc-card-title: #333944;
+  --mc-card-body: #5d677b;
+  --mc-card-muted: #8a909c;
+  --mc-accent-ink: #7f45f0; /* small purple text on cards: 4.9:1 */
+  --mc-body: #424751; /* phones and tablets, as on Mel */
+}
+@media (min-width: 1025px) { .mc-page.mc-page { --mc-body: #6b7280; } }
+
+/* ---------- Text ---------- */
+.mc-page.mc-page .mc-label { font-size: 13px; padding: 0; border-radius: 0; background: none; }
+.mc-page.mc-page .mc-overview__label { font-size: 13px; line-height: 22.4px; letter-spacing: 0.52px; --overview-label-color: #c0c5cd; }
+.mc-page.mc-page :is(.mc-hero__summary, .mc-lead) { color: var(--mc-body); letter-spacing: normal; }
+.mc-page.mc-page .mc-eyebrow { margin: 0; font-size: 16px; line-height: 1.5; font-weight: 400; color: var(--mc-body); }
+.mc-page.mc-page :is(.mc-challenge__title, .mc-card__title, .mc-subhead__title, .mc-impl__title) {
+  font-size: 18px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; color: var(--mc-card-title);
+}
+.mc-page.mc-page .mc-subhead__num { color: var(--mc-accent-ink); }
+@media (min-width: 1025px) {
+  .mc-page.mc-page .mc-hero__title { line-height: 1.25; letter-spacing: -0.36px; }
+  .mc-page.mc-page .mc-label { line-height: 16px; }
+  .mc-page.mc-page :is(.mc-text > .mc-body, .mc-text > .mc-lead, .mc-subhead > .mc-body, .mc-eyebrow) { font-size: 15px; line-height: 1.62; }
+  .mc-page.mc-page .mc-text > .mc-lead strong { font-size: inherit; line-height: inherit; }
+  .mc-page.mc-page .mc-did li { font-size: 15px; line-height: 1.6; }
+}
+@media (max-width: 1024px) {
+  .mc-page.mc-page .mc-title { letter-spacing: normal; }
+}
+
+/* ---------- Goal: a plain white section like Mel's, no colour band ---------- */
+.mc-page.mc-page .mc-goal { display: block; height: auto; background: var(--mc-white); }
+.mc-page.mc-page .mc-goal__label {
+  font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500; line-height: 21px; letter-spacing: 0.52px; color: var(--mc-accent);
+}
+.mc-page.mc-page .mc-goal__title { font-size: 32px; line-height: 1.28; font-weight: 800; letter-spacing: normal; color: var(--mc-text); }
+@media (max-width: 768px) { .mc-page.mc-page .mc-goal__title { font-size: 24px; line-height: 1.35; } }
+@media (min-width: 1025px) {
+  .mc-page.mc-page .mc-goal__label { line-height: 16px; }
+  .mc-page.mc-page .mc-goal__text { gap: 12px; }
+  .mc-page.mc-page .mc-goal__title { font-size: 28px; line-height: 1.2; font-weight: 600; letter-spacing: -0.03em; }
+}
+/* the TOC turned white over the old purple band */
+.mc-page.mc-page .lt-toc a.on-dark { color: var(--lt-toc); }
+.mc-page.mc-page .lt-toc a.on-dark:hover { color: var(--mc-body); }
+.mc-page.mc-page .lt-toc a.on-dark.is-active { color: var(--mc-text); border-left-color: var(--mc-text); }
+
+/* ---------- Spacing ---------- */
+.mc-page.mc-page :is(.mc-overview, .mc-intro, .mc-split, .mc-challenge, .mc-block, .mc-goal) { padding-top: 40px; padding-bottom: 100px; }
+.mc-page.mc-page :is(.mc-intro__inner, .mc-challenge__inner, .mc-container.mc-stack) { gap: 48px; }
+@media (min-width: 1025px) {
+  .mc-page.mc-page .mc-hero { padding-bottom: 56px; }
+  .mc-page.mc-page :is(.mc-intro, .mc-split, .mc-challenge, .mc-block, .mc-goal) { padding-top: 48px; padding-bottom: 48px; }
+  .mc-page.mc-page .mc-overview { padding-bottom: 48px; }
+  .mc-page.mc-page :is(.mc-text, .mc-intro__text) { gap: 12px; }
+  .mc-page.mc-page :is(.mc-intro__inner, .mc-challenge__inner, .mc-container.mc-stack) { gap: 40px; }
+  .mc-page.mc-page .mc-tradeoff { margin-top: 96px; }
+}
+@media (min-width: 1400px) {
+  /* content column 960px, as on Mel */
+  .mc-page.mc-page :is(.mc-container, .whats-next__inner) {
+    padding-left: max(calc((100cqw - 960px) / 2), 240px);
+    padding-right: max(calc((100cqw - 960px) / 2), 240px);
+  }
+}
+/* 01 / 02 parts: heading 40px above its cards, 72px between parts */
+.mc-page.mc-page .mc-subhead { gap: 12px; }
+.mc-page.mc-page .mc-stack--28:has(> .mc-impl__title) { gap: 40px; }
+.mc-page.mc-page .mc-stack--48:has(> .mc-stack--28 > .mc-impl__title) { gap: 72px; }
+.mc-page.mc-page .mc-tradeoff > .mc-stack--40 { margin-top: 32px; }
+
+/* text + picture rows: two halves, 48px apart (60px for the closing row) */
+@media (min-width: 1025px) {
+  .mc-page.mc-page .mc-tradeoff__head { max-width: none; }
+  .mc-page.mc-page :is(.mc-tradeoff__head, .mc-split__row--problem) { gap: 48px; }
+  .mc-page.mc-page :is(.mc-tradeoff__head, .mc-split__row--problem) > :last-child { flex: 0 0 50%; }
+  .mc-page.mc-page :is(.mc-split__row--result, .mc-split__row--learning) { gap: 60px; align-items: flex-start; }
+  .mc-page.mc-page .mc-split__row--result > .mc-media--result { flex: 1 1 calc((100% - 60px) / 2); }
+}
+
+/* ---------- Text in cards ---------- */
+.mc-page.mc-page :is(.mc-challenge__card, .mc-card, .mc-panel, .mc-art__txt) :is(.mc-body, .mc-lead) {
+  font-size: 14px; line-height: 1.55; font-weight: 400; letter-spacing: normal; color: var(--mc-card-body);
+}
+.mc-page.mc-page :is(.mc-challenge__card, .mc-card, .mc-panel) :is(.mc-body, .mc-lead) strong { font-size: inherit; line-height: inherit; font-weight: 500; color: var(--mc-card-title); }
+.mc-page.mc-page .mc-zone .mc-lead strong { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+/* captions under pictures: centred */
+.mc-page.mc-page :is(.mc-card--shot > .mc-body, .mc-zone > .mc-lead) { max-width: 350px; margin: 0 auto; text-align: center; text-wrap: balance; }
+
+/* small labels on cards */
+.mc-page.mc-page :is(.mc-challenge__chip, .mc-tag--muted) {
+  padding: 0; border-radius: 0; background: none;
+  font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500; line-height: 1; letter-spacing: 0.04em; color: var(--mc-accent-ink);
+}
+.mc-page.mc-page .mc-challenge__head { gap: 14px; }
+.mc-page.mc-page .mc-card--hyp { gap: 14px; }
+
+/* pills */
+.mc-page.mc-page :is(.mc-tag--before, .mc-tag--after, .mc-tl__pill, .mc-feedback__chip) {
+  padding: 8px 18px; border-radius: 999px; font-family: 'Manrope', sans-serif; font-size: 14px; font-weight: 700; line-height: 1; letter-spacing: normal;
+}
+.mc-page.mc-page :is(.mc-tag--before, .mc-feedback__chip) { background: var(--mc-card-body); }
+.mc-page.mc-page .mc-card__shot-top > .mc-tag { align-self: center; }
+.mc-page.mc-page .mc-card__shot-top { gap: 28px; }
+
+/* numbers */
+.mc-page.mc-page .mc-stat__label { font-size: 18px; line-height: 1.3; font-weight: 600; letter-spacing: -0.01em; color: var(--mc-card-title); }
+.mc-page.mc-page .mc-stat__value {
+  margin-top: 8px; padding-top: 0; gap: 12px; font-family: 'Geist', 'Manrope', sans-serif; font-size: 60px; line-height: 1.2; font-weight: 600; letter-spacing: normal;
+}
+.mc-page.mc-page .mc-stats--3 .mc-stat__label { font-size: 16px; font-weight: 500; }
+.mc-page.mc-page .mc-stats--3 .mc-stat__value { font-size: 40px; }
+.mc-page.mc-page .mc-stat__num { height: auto; font-size: inherit; line-height: inherit; letter-spacing: inherit; }
+.mc-page.mc-page .mc-stats--3 .mc-w400 { font-weight: 400; }
+.mc-page.mc-page .mc-stat__arrow { font-family: 'Manrope', sans-serif; font-size: 28px; line-height: 1.2; color: #9aa1ab; }
+@media (max-width: 768px) { .mc-page.mc-page .mc-stats--2 .mc-stat__value { font-size: 44px; } }
+.mc-page.mc-page .mc-kpis__num { font-size: 22px; line-height: 1.2; font-weight: 600; letter-spacing: -0.01em; color: var(--mc-card-title); }
+.mc-page.mc-page .mc-kpis__label { font-size: 14px; line-height: 1.4; color: var(--mc-card-body); }
+@media (max-width: 480px) { .mc-page.mc-page .mc-kpis__num { white-space: normal; } }
+
+/* timeline */
+.mc-page.mc-page .mc-tl__date { font-family: 'DM Mono', monospace; font-size: 13px; line-height: 16px; font-weight: 500; letter-spacing: 0.04em; color: var(--mc-card-muted); }
+.mc-page.mc-page .mc-tl__date--lg { top: -0.4px; }
+.mc-page.mc-page .mc-tl__col .mc-tl__card { gap: 16px; }
+.mc-page.mc-page .mc-tl__head { gap: 16px; }
+.mc-page.mc-page .mc-tl__sub { font-size: 15px; line-height: 1.55; font-weight: 600; letter-spacing: -0.01em; color: var(--mc-card-title); }
+.mc-page.mc-page .mc-tl__list { gap: 4px; padding-left: 18px; }
+.mc-page.mc-page .mc-tl__list li { font-size: 14px; line-height: 1.55; letter-spacing: normal; color: var(--mc-card-body); }
+
+/* quotes and chat bubbles */
+.mc-page.mc-page .mc-feedback__card { border-radius: 12px; box-shadow: 0 10px 22px -8px rgba(50, 58, 76, .24); }
+.mc-page.mc-page .mc-feedback__quote { font-family: 'Manrope', sans-serif; font-size: 14px; line-height: 1.55; font-weight: 500; letter-spacing: normal; color: var(--mc-card-title); }
+.mc-page.mc-page .mc-feedback__by { font-size: 13px; line-height: 1.5; font-weight: 400; color: var(--mc-card-body); }
+.mc-page.mc-page .mc-chat__bubble { padding: 14px 18px; filter: drop-shadow(0 8px 10px rgba(50, 58, 76, .1)); }
+.mc-page.mc-page .mc-chat__bubble p { font-family: 'Inter', 'Manrope', sans-serif; font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: -0.01em; color: var(--mc-card-title); }
+.mc-page.mc-page .mc-chat__who { font-family: 'Manrope', sans-serif; letter-spacing: normal; }
+.mc-page.mc-page .mc-chat__who--them { color: var(--mc-card-body); }
+
+/* ---------- Before / After motion cards: pill and caption centred, both scenes on one line ---------- */
+.mc-page.mc-page .mc-impl-card__head { align-items: center; }
+.mc-page.mc-page .mc-impl-card__head .mc-tag { align-self: center; }
+.mc-page.mc-page .mc-impl-card__head .mc-body { max-width: 330px; text-align: center; text-wrap: balance; }
+.mc-page.mc-page .mc-impl-card__body--after > .mc-tag { left: 50%; transform: translateX(-50%); }
+.mc-page.mc-page .mc-impl-note { color: var(--mc-card-body); }
+@media (min-width: 1025px) {
+  /* Before: pill 30 + 14 + two 14px lines 43.4 + 28 = 115.4px down to the scene. The After scene starts at 27.7% of a 546:330 box. */
+  .mc-page.mc-page .mc-impl-card__body--after > :is(.mc-impl-art--after, .mc-impl-assets, .mc-impl-boxes) { transform: translateY(calc(115.4px - 100cqw * 330 / 546 * .277)); }
+}
+@media (max-width: 768px) {
+  /* small card: the pill gets its own line above the notes */
+  .mc-page.mc-page .mc-impl-card__body--after { margin-top: 44px; }
+  .mc-page.mc-page .mc-impl-card__body--after > .mc-tag { top: -44px; }
+}
+
+.mc-page.mc-page .mc-zone { gap: 28px; }
+@media (max-width: 1024px) {
+  .mc-page.mc-page .mc-tradeoff { margin-top: 140px; }
+  .mc-page.mc-page .mc-tradeoff__head { gap: 40px; }
+}
+
+/* ---------- Before / After of the information sections: same card as the others (pill, picture, caption, all centred).
+   The picture file is untouched; only its phone area (x 314 or 310, 240 wide, of 626 x 290) is shown, at 0.9 scale. ---------- */
+.mc-page.mc-page .mc-pair > .mc-art--round {
+  --px: 434;
+  container-type: normal; display: flex; flex-direction: column; align-items: center; gap: 28px;
+}
+.mc-page.mc-page .mc-pair > .mc-art--round:last-child { --px: 430; }
+.mc-page.mc-page .mc-pair > .mc-art--round::after { content: ''; position: absolute; inset: calc(var(--mc-card-pad) + 53px) auto auto 50%; z-index: 0; width: 226px; height: 266px; transform: translateX(-50%); border-radius: 17px; background: var(--mc-white); mix-blend-mode: normal; }
+.mc-page.mc-page .mc-pair > .mc-art--round > img {
+  position: relative; z-index: 1; order: 1; flex: none; width: 563.4px; max-width: none; height: 261px; margin-bottom: -5px;
+  transform: translateX(calc((313 - var(--px)) * .9px));
+  clip-path: inset(0 calc((626 - var(--px) - 120) * .9px) 5px calc((var(--px) - 120) * .9px) round 12px);
+}
+.mc-page.mc-page .mc-pair > .mc-art--round > .mc-art__clip { z-index: 2; left: calc(50% + (var(--x) - var(--px)) * .9px); top: calc(var(--mc-card-pad) + 58px + var(--y) * .9px); width: calc(var(--w) * .9px); height: calc(var(--h) * .9px); }
+.mc-page.mc-page .mc-pair > .mc-art--round > .mc-art__txt { display: contents; }
+.mc-page.mc-page .mc-pair > .mc-art--round .mc-tag { order: 0; align-self: center; }
+.mc-page.mc-page .mc-pair > .mc-art--round .mc-body { order: 2; max-width: 350px; text-align: center; text-wrap: balance; }
+
+
+/* ══ Cards ══ one flat, very light surface; one radius, one gap, one padding.
+   The surface is the pale tone already baked into this page's own pictures (#f4f8fb), so drawn cards and picture cards look alike.
+   No gradients: MemeCore's art brings the colour, the card only holds it. */
+.mc-page.mc-page { --mc-card-bg: #f5f8fb; --mc-card-r: 20px; --mc-card-gap: 20px; --mc-card-pad: 28px; }
+@media (max-width: 768px) { .mc-page.mc-page { --mc-card-r: 16px; --mc-card-gap: 16px; --mc-card-pad: 24px; } }
+.mc-page.mc-page :is(.mc-kpis > li, .mc-feedback, .mc-challenge__card, .mc-card, .mc-tl__card, .mc-panel, .mc-stat, .mc-pair > .mc-art--round) {
+  padding: var(--mc-card-pad); background: var(--mc-card-bg); box-shadow: none;
+}
+.mc-page.mc-page .mc-kpis.mc-kpis > li { padding: 20px 18px; gap: 6px; }
+.mc-page.mc-page :is(.mc-scene, .mc-kpis > li, .mc-feedback, .mc-challenge__card, .mc-card, .mc-tl__card, .mc-panel, .mc-stat, .mc-shotimg, .mc-split__row .mc-media, .mc-art:not(.mc-art--bleed)) { border-radius: var(--mc-card-r); }
+.mc-page.mc-page :is(.mc-challenge__shot, .mc-frame, .mc-impl-art) { border-radius: 12px; }
+.mc-page.mc-page :is(.mc-pair, .mc-challenge__cards, .mc-stats, .mc-tl__grid, .mc-kpis, .mc-stack--28:has(> .mc-shotimg)) { gap: var(--mc-card-gap); }
+@media (max-width: 768px) {
+  .mc-page.mc-page .mc-kpis.mc-kpis > li { padding: 16px; }
+  .mc-page.mc-page .mc-feedback.mc-feedback, .mc-page.mc-page .mc-chat.mc-panel { padding: 24px 16px; }
+  .mc-page.mc-page .mc-panel--info.mc-panel { padding: 16px; }
+}
+/* two picture cards, one under the other: the card gap, not the section gap */
+.mc-page.mc-page .mc-art--round + .mc-art--round:not(.mc-pair > *) { margin-top: calc(var(--mc-card-gap) - 48px); }
+@media (min-width: 1025px) { .mc-page.mc-page .mc-art--round + .mc-art--round:not(.mc-pair > *) { margin-top: calc(var(--mc-card-gap) - 40px); } }
+
+/* one label style on every card: small mono, purple, left. Pills are left for Before / After only. */
+.mc-page.mc-page :is(.mc-tl__pill, .mc-feedback__chip) {
+  align-self: flex-start; padding: 0; border-radius: 0; background: none;
+  font-family: 'DM Mono', monospace; font-size: 13px; font-weight: 500; line-height: 1; letter-spacing: 0.04em; text-transform: uppercase; color: var(--mc-accent-ink);
+}
+.mc-page.mc-page .mc-tl__head { align-items: flex-start; gap: 14px; text-align: left; }
+.mc-page.mc-page .mc-tl__sub { font-size: 18px; line-height: 1.3; text-align: left; }
+.mc-page.mc-page .mc-feedback__inner { align-items: stretch; }
+/* quotes sit on white with a hairline of shadow, so the words lead */
+.mc-page.mc-page .mc-feedback__card { box-shadow: 0 2px 8px rgba(50, 58, 76, .06); }
+.mc-page.mc-page .mc-chat__bubble { filter: drop-shadow(0 2px 4px rgba(50, 58, 76, .06)); }
+
+/* result numbers: the same size in both sections (Mel's supporting result: 16/500 label, 40/600 number) */
+.mc-page.mc-page .mc-stats .mc-stat .mc-stat__label { font-size: 16px; font-weight: 500; }
+.mc-page.mc-page .mc-stats .mc-stat .mc-stat__value { font-size: 40px; }
+
+.mc-page.mc-page .mc-tl__date { color: var(--mc-card-body); }
+
+/* phones: balanced headings, and the two notes on the After scene at a readable size */
+@media (max-width: 768px) { .mc-page.mc-page :is(.mc-goal__title, .mc-kpis__num, .mc-impl__title, .mc-subhead__title) { text-wrap: balance; } .mc-page.mc-page .mc-title { text-wrap: pretty !important; } }
+@media (max-width: 480px) {
+  .mc-page.mc-page .mc-impl-card__body--after > .mc-impl-note { width: 44% !important; font-size: 12px; line-height: 16px; transform: translateY(-8px); }
+  .mc-page.mc-page .mc-impl-card__body--after > .mc-impl-note + .mc-impl-note { left: 47% !important; width: 53% !important; }
+}
+/* units as bold as their number, on every result card */
+.mc-page.mc-page .mc-stats.mc-stats .mc-stat .mc-w400 { font-weight: 600; }
+
+/* ---------- Readability pass: small coloured and grey text at 4.5:1 or more ---------- */
+.mc-page.mc-page :is(.mc-label, .mc-goal__label, .whats-next__label) { color: var(--mc-accent-ink); }
+.mc-page.mc-page .overview-copy { --overview-accent: var(--mc-accent-ink) !important; }
+.mc-page.mc-page .mc-overview__label { --overview-label-color: #6b7280; color: #6b7280; }
+/* 01 / 02: same space after the number in both sections */
+.mc-page.mc-page .mc-subhead__title .mc-subhead__num { margin-right: 4px; }
+/* the two notes on the After scene start on one line */
+.mc-page.mc-page .mc-impl-card__body--after > .mc-impl-note { top: 11.8% !important; }
+</style>
 </head>
 <body class="mc-page">
 
