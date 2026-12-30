@@ -34,7 +34,7 @@
       <i class="v9-m v9-dim"></i>
       <div class="v9-m v9-tip"><div class="v9-oc"><b class="v9-oc__t">Interactive mode</b><p class="v9-oc__b">Go on virtual dates and role-play with your AI!</p><div class="v9-oc__f"><span class="v9-oc__skip">Skip</span><i class="v9-oc__dots"><u></u><u></u><u class="on"></u><u></u></i><span class="v9-oc__next">Next<svg viewBox="0 0 6 6" width="6" height="6"><path d="M2 .8L4.2 3L2 5.2" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><svg class="v9-oc__tail" viewBox="0 0 12 6"><path d="M0 0H12L7.2 5Q6 6.3 4.8 5Z" fill="#fff"/></svg></div></div>
       <p class="v9-m v9-hi">Hi there!</p>
-      <div class="v9-m v9-modes"><img src="${art('mel-3-modes')}" alt=""><b class="v9-card" style="background-image:url(${art('mel-3-modes')})"></b></div>
+      <div class="v9-m v9-modes"><img src="${art('mel-3-modes')}" alt=""><img class="v9-x" src="/assets/images/mel-ai/icon-x-close.svg" alt=""><b class="v9-card" style="background-image:url(${art('mel-3-modes')})"></b></div>
       <div class="v9-m v9-rest"><img src="${art('mel-restaurant-clean')}" alt=""></div>
       <div class="v9-m v9-detail"><img src="${art('mel-detail-v2')}" alt=""><img class="v9-go" src="/assets/images/home-thumbs/mel-detail-btn.png" alt=""></div>
       <p class="v9-m v9-cap"><span>Do you like cream or tomato</span><br><span>sauce better?</span></p>

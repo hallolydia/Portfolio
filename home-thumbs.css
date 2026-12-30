@@ -108,6 +108,8 @@
 #work .thumb-scene .v9-modes img, #work .thumb-scene .v9-rest img { position: absolute; left: -.6%; top: 0; width: 101.2%; height: 100%; object-fit: cover; }
 /* the Fancy Restaurant card as its own piece, so it can press in (crop measured on the Figma frame) */
 .v9-card { position: absolute; left: 6.4%; top: 56.8%; width: 37%; height: 17%; border-radius: 6px; background-size: 270.3% auto; background-position: 10.2% 68.4%; opacity: 0; box-shadow: 0 0 0 1px rgba(255,255,255,.35); }
+/* leaving the mode, not going back: the close icon covers the picture's arrow, same spot as the X on the date screen */
+#work .thumb-scene .v9-modes img.v9-x { left: 3.05%; top: 6.13%; width: 7.2%; height: auto; aspect-ratio: 1; background: #000; }
 #work .tsl-front__bar > .tsl-front__btn { position: relative; }
 #work .thumb-scene .v9-bulb { position: absolute; left: 50%; top: 50%; width: 8.6px; height: auto; transform: translate(-50%, -50%); opacity: 0; }
 #work .tsl-front .v9-dot { z-index: 14; aspect-ratio: 1; border-radius: 50%; opacity: 0; translate: none; animation: none;

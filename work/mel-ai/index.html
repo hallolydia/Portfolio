@@ -39,7 +39,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Inter:wght@400;500;600&family=DM+Mono:wght@500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../../styles.css" />
   <link rel="stylesheet" href="../case-study.css?v=8f0ff67cb8" />
-  <link rel="stylesheet" href="../../home-thumbs.css?v=6" />
+  <link rel="stylesheet" href="../../home-thumbs.css?v=7" />
   <link rel="stylesheet" href="mel-ai.css?v=ctxg9" />
 
 <style id="layout-test">
@@ -454,6 +454,7 @@
 .mgd__v .mgba__btns{top:110px}
 .mgd__v--scr::before{top:62px;width:290px;height:84px;margin-left:-145px;background:rgba(72,84,112,.24)}
 .mgd__v .mgba__scr{top:40px;width:328px;margin-left:-164px;border-radius:14px 14px 0 0;-webkit-mask-image:linear-gradient(to bottom,#000 26%,transparent 76%);mask-image:linear-gradient(to bottom,#000 26%,transparent 76%)}
+.mgd__v--scr .mgba__x{position:absolute;left:calc(50% - 152.6px);top:52.8px;width:25px;height:25px;background:#000}
 .mgd__v--scr .mgba__hov{left:calc(50% - 139.5px);top:64.5px;width:36px;height:36px;margin:-18px 0 0 -18px}
 .mgd__v--scr .mgba__cur{left:calc(50% - 135px);top:68px;width:24px;height:24px;filter:none}
 .mgd__v--scr .mgba__cur path{stroke:none}
@@ -575,6 +576,8 @@ body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-
 .mgx__mode{position:absolute;inset:0;transform:translateX(102%);transition:transform .6s cubic-bezier(.32,.72,0,1);box-shadow:-10px 0 24px rgba(0,0,0,.35);background:#000}
 .mgx.is-mode .mgx__mode{transform:none}
 .mgx__mode img{display:block;width:100%;height:100%;object-fit:cover}
+/* the close icon covers the back arrow in the picture: same size and spot as the X on the date screen, level with the title */
+.mgx__mode .mgx__x{position:absolute;left:3.63%;top:6.26%;width:7.65%;height:auto;aspect-ratio:1;background:#000}
 .mgx__hit{position:absolute;padding:0;border:0;background:transparent;cursor:pointer;border-radius:50%;z-index:6;-webkit-tap-highlight-color:transparent}
 .mgx__hit--entry{left:calc(203.9*var(--u) + 8.96*var(--u) - 22px);top:calc(467.2*var(--u) + 8.96*var(--u) - 22px);width:44px;height:44px}
 .mgx__hit--back{left:0;top:calc(var(--u)*0 + 20px);width:44px;height:36px;border-radius:12px;display:none}
@@ -1508,7 +1511,7 @@ body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-
           <p class="mgd__d">Let AI understand natural speech without requiring specific commands.</p>
         </div>
         <div class="mgd__c">
-          <div class="mgba__v mgd__v mgd__v--scr"><img class="mgba__scr" src="../../assets/images/mel-ai/goal-call/mode.webp" alt="Interactive mode screen with a back arrow and date choices" loading="lazy"><i class="mgba__hov"></i><svg class="mgba__cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 3.8 20 9.6l-6.6 2.9-2.9 6.9z" fill="#fff" stroke="#333944" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+          <div class="mgba__v mgd__v mgd__v--scr"><img class="mgba__scr" src="../../assets/images/mel-ai/goal-call/mode.webp" alt="Interactive mode screen with a close button and date choices" loading="lazy"><img class="mgba__x" src="../../assets/images/mel-ai/icon-x-close.svg" width="24" height="24" alt=""><i class="mgba__hov"></i><svg class="mgba__cur" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 3.8 20 9.6l-6.6 2.9-2.9 6.9z" fill="#fff" stroke="#333944" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
           <span class="mgd__n">03</span>
           <h3 class="mgd__t">More user control</h3>
           <p class="mgd__d">Clarify mode changes and let users start or end experiences on their own.</p>
@@ -1771,7 +1774,7 @@ body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-
                 <img class="mg-live__ov" src="../../assets/images/mel-ai/live/entry-after-30.webp" alt="" style="left:calc(var(--u) * 0.0);top:calc(var(--u) * 0.01);width:calc(var(--u) * 240);height:calc(var(--u) * 56.5);clip-path:inset(calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) calc(var(--u) * 0) round calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 0) calc(var(--u) * 0))">
               </div></div>
                     <div class="mgx__dim"></div>
-                    <div class="mgx__mode"><img src="../../assets/images/mel-ai/switch-after.webp" width="396" height="857" alt="The Interactive mode screen with Date and Role-play tabs and date scenarios"></div>
+                    <div class="mgx__mode"><img src="../../assets/images/mel-ai/switch-after.webp" width="396" height="857" alt="The Interactive mode screen with Date and Role-play tabs and date scenarios"><img class="mgx__x" src="../../assets/images/mel-ai/icon-x-close.svg" width="24" height="24" alt=""></div>
                     <div class="mgx__date"><video muted loop playsinline preload="metadata" aria-hidden="true"><source src="../../assets/images/mel-ai/video/restaurant-loop.webm" type="video/webm"><source src="../../assets/images/mel-ai/video/restaurant-loop.mp4" type="video/mp4"></video><img src="../../assets/images/mel-ai/date-preset-ui.webp" width="720" height="1560" alt="The Fancy Restaurant date screen, with an X to close it and a Go on a date button"></div>
                   </div>
                   <span class="mgx__box mgx__box--a"></span><span class="mgx__box mgx__box--b"></span>
@@ -1780,7 +1783,7 @@ body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-
                   <button class="mgx__hit mgx__hit--pick" type="button" aria-label="Open the Fancy Restaurant date"></button>
                   <button class="mgx__hit mgx__hit--close" type="button" aria-label="Close the Fancy Restaurant date"></button>
                   <span class="mgx__tap" aria-hidden="true"></span>
-                  <span class="mgx__call mgx__call--a">Clear title and a way back</span>
+                  <span class="mgx__call mgx__call--a">Clear title and a way out</span>
                   <span class="mgx__call mgx__call--b">Choices for what to play</span>
                   <span class="mgx__call mgx__call--c">Leave anytime</span>
                 </div>
@@ -1982,7 +1985,7 @@ body.mg-page .mg-solution{padding-top:48px;padding-bottom:48px}body.mg-page .mg-
   </footer>
 
   <script src="../../script.js"></script>
-  <script src="../../home-thumbs.js?v=12"></script>
+  <script src="../../home-thumbs.js?v=13"></script>
   <script src="mel-ai.js"></script>
   <script src="mel-try.js" defer></script>
 
