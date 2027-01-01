@@ -406,6 +406,10 @@
   .beyond-card__photo, .moments__arrow { transition: none; }
 }
 .beyond-card figcaption { margin-top: 20px; font-size: 15px; line-height: 1.5; color: var(--color-muted); text-wrap: pretty; }
+/* links in a caption keep the caption's gray; only a thin underline marks them */
+.beyond-card figcaption a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.beyond-card figcaption a:hover,
+.beyond-card figcaption a:focus-visible { color: var(--color-text); }
 @media (max-width: 768px) {
   .moments { --gap: 20px; --card: 78%; --edge: 20px; }
   .moments__arrow { width: 36px; height: 36px; margin-top: -18px; }
